@@ -60,3 +60,51 @@ test("componer: los botones del encabezado (2 como mucho), la banda de la portad
   assert.equal(botonFijo("whatsapp", opciones)?.texto, "Escríbenos por WhatsApp");
   assert.equal(botonFijo("ninguno", opciones), undefined);
 });
+
+// ── Task 2: el tema de la página ─────────────────────────────────────────────────────────────────────────────────────
+import { readFileSync } from "node:fs";
+import { createElement as h } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { TemaArmazon, variablesArmazon } from "../src/armazon/TemaArmazon";
+import { estilosTemaArmazon } from "../src/armazon/tema-css";
+import { PALETAS, TEMAS } from "../src/entradas/temas";
+
+const tema = (id: string) => TEMAS.find((t) => t.id === id)!;
+const paleta = (id: string) => PALETAS.find((p) => p.id === id)!;
+
+test("tema: los colores salen de la paleta, y la base de colores la pisa", () => {
+  const v = variablesArmazon({ tema: tema("clasico"), paleta: paleta("bosque") });
+  assert.equal(v["--mk-acento"], paleta("bosque").colores.acento);
+  assert.equal(variablesArmazon({ tema: tema("clasico"), paleta: paleta("bosque") }, { colores: { acento: "#123456" } })["--mk-acento"], "#123456");
+  assert.equal(v["--mk-fuente-texto"], "'Inter', system-ui, sans-serif", "el texto, siempre Inter (como el front)");
+  assert.equal(v["--mk-fuente-titulo"], "'Outfit', 'Inter', system-ui, sans-serif", "el clásico, con Outfit");
+});
+
+test("tema: la forma de los botones de la marca, las esquinas y los títulos del tema (rock)", () => {
+  const rock = variablesArmazon({ tema: tema("rock"), paleta: paleta("rock") }, { marca: { botones: "pildora" } });
+  assert.equal(rock["--mk-radio-boton"], "9999px");
+  assert.equal(rock["--mk-esquina"], "0px");
+  assert.equal(rock["--mk-titulo-mayusculas"], "uppercase");
+  assert.equal(rock["--mk-titulo-peso"], "400");
+  assert.equal(variablesArmazon({ tema: tema("rock") })["--mk-radio-boton"], "0px", "sin elegir, la del tema");
+  assert.equal(variablesArmazon({ tema: tema("clasico") })["--mk-radio-boton"], "9999px");
+  assert.equal(variablesArmazon({ tema: tema("clasico") })["--mk-esquina"], "initial", "el clásico deja las esquinas de siempre");
+});
+
+test("tema: el <article> lleva el tema, la paleta, la forma de los botones y mide el ancho de la página", () => {
+  const a = renderToStaticMarkup(h(TemaArmazon, { estilo: { tema: tema("rock"), paleta: paleta("rock") }, marca: { botones: "dura" }, sinLetras: true }, "hola"));
+  assert.match(a, /^<article[^>]*data-tema="rock"/);
+  assert.match(a, /data-paleta="rock"/);
+  assert.match(a, /data-botones="dura"/);
+  assert.match(a, /container-type:inline-size/);
+});
+
+test("tema: el CSS del armazón solo anima opacity o transform, y no trae los datos de los temas", () => {
+  const css = estilosTemaArmazon();
+  for (const k of css.match(/@keyframes[^{]+\{([^@]*?\}\s*)\}/g) ?? []) {
+    const props = [...k.matchAll(/([a-z-]+)\s*:/g)].map((m) => m[1]);
+    assert.deepEqual(props.filter((p) => !["transform", "opacity"].includes(p)), [], k);
+  }
+  assert.match(css, /\[data-botones=dura\]/);
+  for (const f of ["src/armazon/TemaArmazon.tsx", "src/armazon/tema-css.ts"]) assert.ok(!/temas\/datos|temas\/aplicar|entradas\/temas/.test(readFileSync(f, "utf8")), f);
+});

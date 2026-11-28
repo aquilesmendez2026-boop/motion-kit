@@ -1,0 +1,75 @@
+// El tema de la página entera: el <article> que mide el ancho de la página (container query) y declara las --mk-* del
+// tema, la paleta, la base de colores y la marca. Del front: TemaPagina.tsx. Recibe el tema y la paleta ya resueltos
+// (el front los toma de su copia del contrato): así el armazón no trae los datos de todos los temas.
+import { useEffect, type CSSProperties, type HTMLAttributes, type ReactNode } from "react";
+import { useStyles } from "../utils/styles";
+import { cargarLetra } from "../temas/letras";
+import { variablesDe } from "../temas/variables";
+import type { Colores, Paleta, Tema } from "../temas/tipos";
+import { estilosTemaArmazon } from "./tema-css";
+import type { BotonesMarca, DisenoPagina } from "./tipos";
+
+/** La forma de los botones de la marca (del front, TemaPagina.tsx). */
+export const BOTONES: Record<BotonesMarca, string> = { pildora: "9999px", redondo: "12px", cuadrado: "0px", dura: "6px", doble: "10px", neon: "10px", sello: "8px", subrayado: "0px" };
+const LETRA_TEXTO = "'Inter', system-ui, sans-serif";
+const LETRA_TITULO = "'Outfit', 'Inter', system-ui, sans-serif";
+
+export interface EstiloPagina {
+  tema: Tema;
+  /** La paleta del diseño (o, si no eligió, la del tema). Sin ella, los colores propios del tema. */
+  paleta?: Pick<Paleta, "id" | "colores">;
+}
+
+/** Las variables de la página: las del tema (variablesDe, que corta lo heredado) más lo que el front hace distinto. */
+export function variablesArmazon({ tema, paleta }: EstiloPagina, { colores, marca }: { colores?: Partial<Colores>; marca?: DisenoPagina["marca"] } = {}): Record<string, string> {
+  const conPaleta = colores ? { colores: { ...(paleta?.colores ?? tema.colores ?? {}), ...colores } as Colores } : paleta;
+  const v = variablesDe(tema, { para: "pagina", paleta: conPaleta });
+  // Con letra y forma, el tema tiene «estilo» (como lo arma el front); el clásico no.
+  const estilo = tema.letra && tema.forma ? { letra: tema.letra, forma: tema.forma } : undefined;
+  return {
+    ...v,
+    "--mk-fuente-texto": LETRA_TEXTO,
+    "--mk-fuente-titulo": estilo?.letra.fuenteTitulo ?? LETRA_TITULO,
+    "--mk-radio-boton": marca?.botones ? BOTONES[marca.botones] : (estilo?.forma.radioBoton ?? "9999px"),
+    "--mk-esquina": estilo?.forma.radioTarjeta ?? "initial",
+    "--mk-esquina-redonda": estilo?.forma.radioBoton ?? "initial",
+    "--mk-titulo-mayusculas": estilo ? (estilo.letra.mayusculas ? "uppercase" : "none") : "initial",
+    "--mk-titulo-espaciado": estilo ? (estilo.letra.espaciado ?? "normal") : "initial",
+    "--mk-titulo-peso": estilo ? String(estilo.letra.peso ?? 800) : "initial",
+    "--mk-titulo-brillo": estilo?.letra.brillo ? `0 0 0.35em color-mix(in srgb,var(--mk-acento) 75%,transparent),0 0 1.2em color-mix(in srgb,var(--mk-acento) 45%,transparent)` : "none",
+  };
+}
+
+export interface TemaArmazonProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
+  estilo: EstiloPagina;
+  colores?: Partial<Colores>;
+  marca?: DisenoPagina["marca"];
+  /** No cargar la letra del tema (quien usa la página la carga por su cuenta). */
+  sinLetras?: boolean;
+  children: ReactNode;
+}
+
+export function TemaArmazon({ estilo, colores, marca, sinLetras = false, className, style, children, ...resto }: TemaArmazonProps) {
+  useStyles("armazon-tema", estilosTemaArmazon());
+  const { tema, paleta } = estilo;
+  useEffect(() => {
+    if (!sinLetras && tema.letra && tema.forma) cargarLetra(tema.letra);
+  }, [tema, sinLetras]);
+  const vars = variablesArmazon(estilo, { colores, marca }) as CSSProperties;
+  return (
+    <article
+      {...resto}
+      className={className ? `mk-armazon ${className}` : "mk-armazon"}
+      data-mk-tema={tema.id}
+      data-mk-para="pagina"
+      data-tema={tema.id}
+      data-paleta={paleta?.id}
+      data-base={colores ? "" : undefined}
+      data-botones={marca?.botones}
+      data-estilo={tema.letra && tema.forma ? "" : undefined}
+      style={{ ...vars, containerType: "inline-size", ...style }}
+    >
+      {children}
+    </article>
+  );
+}
