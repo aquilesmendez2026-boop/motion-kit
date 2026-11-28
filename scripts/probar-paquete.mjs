@@ -156,6 +156,15 @@ import { variablesDe } from "motion-kit/variables";
 
 console.log(variablesDe({ id: "x", nombre: "X", para: ["pagina"], colores: { acento: "#123456" } }, { para: "pagina" }));
 `);
+writeFileSync(join(P, "pagina-armazon.tsx"), `
+import { createRoot } from "react-dom/client";
+import { Pagina, precargarPagina } from "motion-kit/armazon";
+
+const diseno = { bloques: [{ tipo: "encabezado", version: "centrado", visible: true }, { tipo: "buzon", version: "boton", visible: true }, { tipo: "cotizaciones", version: "boton", visible: true }] };
+precargarPagina(diseno as never).then(() =>
+  createRoot(document.getElementById("raiz")!).render(<Pagina diseno={diseno as never} estilo={{ tema: { id: "clasico", nombre: "C", para: ["pagina"] } }} negocio={{ nombre: "C", slug: "c" }} bloques={{ buzon: { datos: {} }, cotizaciones: { datos: {} } }} />),
+);
+`);
 writeFileSync(join(P, "panel-completo.tsx"), `
 import { createRoot } from "react-dom/client";
 import { Cargando, SubirImagen, ToastProvider, useToast } from "motion-kit/interfaz";
@@ -354,6 +363,21 @@ const textoVars = vars.outputFiles[0].text;
 ok(!/Hamburguesería|Clásica|Bosque/.test(textoVars), "motion-kit/variables no trae los datos de los temas");
 const pesoVars = gzipSync(textoVars, { level: 9 }).length / 1000;
 ok(pesoVars < 1.5, `variablesDe pesa ${pesoVars.toFixed(1)} KB comprimidos (menos de 1,5)`);
+
+// 15. Una página entera (motion-kit/armazon): al cargar trae el armazón; los bloques, el encabezado del equipo, los
+// relatos y la carta se bajan aparte.
+const arm = await build({
+  entryPoints: [join(P, "pagina-armazon.tsx")], absWorkingDir: P, bundle: true, splitting: true, format: "esm", minify: true,
+  outdir: join(P, "salida-armazon"), metafile: true, write: true, jsx: "automatic", external: ["react", "react-dom", "react-dom/client", "react/jsx-runtime"], logLevel: "error",
+});
+const salA = arm.metafile.outputs;
+const raizA = Object.keys(salA).find((f) => salA[f].entryPoint?.endsWith("pagina-armazon.tsx"));
+const alCargarA = new Set([raizA]);
+for (const pend = [raizA]; pend.length; ) for (const i of salA[pend.pop()].imports) if (i.kind === "import-statement" && !i.external && !alCargarA.has(i.path)) alCargarA.add(i.path), pend.push(i.path);
+const delKitA = [...alCargarA].flatMap((f) => Object.keys(salA[f].inputs)).filter((f) => f.includes("node_modules/motion-kit/"));
+ok(delKitA.length > 0 && !delKitA.some((f) => /\/(bloques-todos|momentos|encabezado|pagina|carta|temas)\.js$|\/Bloque[A-Z][A-Za-z]*-[^/]*\.js$/.test(f)), "una página entera trae el armazón; los bloques, los momentos, el encabezado, los relatos y la carta van aparte" + delKitA.filter((f) => /\/(bloques-todos|momentos|encabezado|pagina|carta|temas)\.js$|\/Bloque[A-Z]/.test(f)).join(", "));
+const pesoA = gzipSync([...alCargarA].map((f) => readFileSync(join(P, f), "utf8")).join(""), { level: 9 }).length / 1000;
+console.log(`      (una página entera con el armazón pesa ${pesoA.toFixed(1)} KB comprimidos al cargar, sin los bloques)`);
 
 console.log(fallos ? `\n${fallos} fallas` : "\ntodo bien");
 process.exit(fallos ? 1 : 0);

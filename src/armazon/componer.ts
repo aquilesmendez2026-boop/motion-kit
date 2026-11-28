@@ -2,8 +2,8 @@
 // encabezado, la banda de la portada y el botón fijo. Del front: PaginaNegocio.tsx (93-336) y BarraNegocio.tsx (datosBarra).
 import { BLOQUES, FIJOS, type BloqueGuardado, type TipoBloque } from "../diseno";
 import { versionDe } from "../bloques/comun";
-import { enlacesDeContacto } from "../bloques/BloqueContacto";
-import { esLinkResenaGoogle } from "../bloques/BotonResenaGoogle";
+import { enlacesDeContacto } from "../bloques/contacto-enlaces";
+import { esLinkResenaGoogle } from "../bloques/resena-google";
 import type { Enlace } from "../bloques/tipos";
 import type { Franja } from "../pagina/MarcoBloque";
 import type { Accion, BloquesPagina, BotonFijoMarca, DatoPortada, EnlaceBarra, EnlacesPagina, NegocioPagina } from "./tipos";

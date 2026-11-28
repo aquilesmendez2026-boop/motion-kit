@@ -35,6 +35,7 @@ export default defineConfig(({ command, mode }) => ({
               marco: fileURLToPath(new URL("./src/entradas/marco.ts", import.meta.url)),
               bloques: fileURLToPath(new URL("./src/entradas/bloques.ts", import.meta.url)),
               variables: fileURLToPath(new URL("./src/entradas/variables.ts", import.meta.url)),
+              armazon: fileURLToPath(new URL("./src/entradas/armazon.ts", import.meta.url)),
               "bloques-todos": fileURLToPath(new URL("./src/entradas/bloques-todos.ts", import.meta.url)),
               carta: fileURLToPath(new URL("./src/entradas/carta.ts", import.meta.url)),
               receta: fileURLToPath(new URL("./src/receta/index.ts", import.meta.url)),

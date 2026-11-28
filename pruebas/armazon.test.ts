@@ -147,3 +147,39 @@ test("botón fijo: un enlace lleno, marcado como el fijo", () => {
   assert.match(a, /data-boton-fijo=""/);
   assert.match(a, /<a[^>]*href="\/p"[^>]*data-boton="fijo"|data-boton="fijo"[^>]*href="\/p"/);
 });
+
+// ── Task 5: Pagina y precargarPagina ─────────────────────────────────────────────────────────────────────────────────
+import { Pagina, precargarPagina } from "../src/armazon/Pagina";
+import { EJEMPLOS } from "../src/bloques/ejemplos";
+
+const COMIDA3 = JSON.parse(readFileSync("pruebas/casos-diseno/comida-3.json", "utf8"));
+const disenoComida = (COMIDA3.diseno ?? COMIDA3) as { tema: string; paleta: string; bloques: BloqueGuardado[] };
+const BLOQUES_MUESTRA = Object.fromEntries(Object.entries(EJEMPLOS).filter(([t]) => !["contacto", "ubicacion", "cinta", "encabezado"].includes(t)));
+const NEGOCIO_COMPLETO = { ...NEGOCIO, nombre: "Café La Esquina", descripcion: "Café de especialidad.", direccion: "Av. Italia 1234", mapsUrl: "https://maps.google.com/?q=x", contacto: { whatsapp: "+56900000000", instagram: "cafe" } };
+const ESTILO = { tema: tema("hamburgueseria"), paleta: paleta("noche") };
+
+test("pagina: arma avisos, la barra, cada bloque visible en orden y el pie", async () => {
+  await precargarPagina(disenoComida);
+  const a = renderToStaticMarkup(h(Pagina, { diseno: disenoComida, estilo: ESTILO, negocio: NEGOCIO_COMPLETO, bloques: BLOQUES_MUESTRA as never, enlaces: { reservar: "/r", privacidad: "/privacidad" } }));
+  assert.match(a, /<article[^>]*class="mk-armazon"/);
+  assert.ok(a.indexOf('data-bloque="avisos"') < a.indexOf("data-barra"), "avisos va antes de la barra");
+  const orden = [...a.matchAll(/<section[^>]*data-bloque="([a-z]+)"/g)].map((m) => m[1]);
+  const esperado = disenoComida.bloques.filter((b) => b.visible && b.tipo !== "avisos").map((b) => b.tipo);
+  assert.deepEqual(orden, esperado);
+  assert.match(a, /Ver precios/, "los botones del encabezado");
+  assert.match(a, /data-sello-la-mente=""/);
+});
+
+test("pagina: los bloques «junto» van en una fila, y el botón fijo marca la página", async () => {
+  const diseno = { bloques: [b("encabezado"), b("buzon", { version: "boton", junto: true }), b("cotizaciones", { version: "boton" })], marca: { botonFijo: "whatsapp" as const } };
+  await precargarPagina(diseno);
+  const a = renderToStaticMarkup(h(Pagina, { diseno, estilo: ESTILO, negocio: NEGOCIO_COMPLETO, bloques: { buzon: EJEMPLOS.buzon, cotizaciones: EJEMPLOS.cotizaciones } as never }));
+  assert.match(a, /data-fila=""[^>]*>(?:(?!data-fila).)*data-bloque="buzon"(?:(?!data-fila).)*data-bloque="cotizaciones"/);
+  assert.match(a, /data-con-boton-fijo=""/);
+  assert.match(a, /Escríbenos por WhatsApp/);
+});
+
+test("pagina: si un bloque no baja, la precarga lo dice y no rechaza", async () => {
+  const fallaron = await precargarPagina(disenoComida, { cargar: (t) => (t === "precios" ? Promise.reject(new Error("red")) : Promise.resolve()) });
+  assert.deepEqual(fallaron, ["precios"]);
+});

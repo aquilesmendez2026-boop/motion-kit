@@ -68,6 +68,11 @@
       "import": "./dist/marco.js",
       "require": "./dist/marco.cjs"
     },
+    "./armazon": {
+      "types": "./dist/entradas/armazon.d.ts",
+      "import": "./dist/armazon.js",
+      "require": "./dist/armazon.cjs"
+    },
     "./variables": {
       "types": "./dist/entradas/variables.d.ts",
       "import": "./dist/variables.js",

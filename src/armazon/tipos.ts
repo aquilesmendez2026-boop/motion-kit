@@ -2,7 +2,7 @@
 import type { BloqueGuardado, TipoBloque } from "../diseno";
 import type { Colores } from "../temas/tipos";
 import type { Enlace } from "../bloques/tipos";
-import type { DatosContacto } from "../bloques/BloqueContacto";
+import type { DatosContacto } from "../bloques/contacto-enlaces";
 import type { Aire } from "../pagina/MarcoBloque";
 
 export type BotonesMarca = "pildora" | "redondo" | "cuadrado" | "dura" | "doble" | "neon" | "sello" | "subrayado";

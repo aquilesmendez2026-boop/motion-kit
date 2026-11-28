@@ -96,6 +96,8 @@ const REGLAS = [
   [/^(src\/temas\/|src\/entradas\/(temas|variables)|demo\/Temas|scripts\/temas-del-front)/, ["temas", "panel:vivo"]],
   // El catálogo de página y el marco de cada bloque (fase 4): su vitrina.
   [/^(src\/pagina\/|src\/diseno\/|src\/entradas\/marco|demo\/Marco)/, ["marco", "bloques"]],
+  // El armazón de la página (motion-kit/armazon): su vitrina y su prueba.
+  [/^(src\/armazon\/|src\/entradas\/armazon|demo\/Armazon)/, ["armazon"]],
   // Los bloques de la página (motion-kit/bloques): su vitrina.
   // (src/bloques/ cubre src/bloques/carta/: la carta de precios, motion-kit/carta, y su parte `carta`.)
   [/^(src\/bloques\/carta\/|src\/entradas\/carta|demo\/Carta)/, ["bloques:carta"]],

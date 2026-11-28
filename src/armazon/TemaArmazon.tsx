@@ -1,7 +1,7 @@
 // El tema de la página entera: el <article> que mide el ancho de la página (container query) y declara las --mk-* del
 // tema, la paleta, la base de colores y la marca. Del front: TemaPagina.tsx. Recibe el tema y la paleta ya resueltos
 // (el front los toma de su copia del contrato): así el armazón no trae los datos de todos los temas.
-import { useEffect, type CSSProperties, type HTMLAttributes, type ReactNode } from "react";
+import { useEffect, type CSSProperties, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { useStyles } from "../utils/styles";
 import { cargarLetra } from "../temas/letras";
 import { variablesDe } from "../temas/variables";
@@ -44,6 +44,7 @@ export interface TemaArmazonProps extends Omit<HTMLAttributes<HTMLElement>, "chi
   estilo: EstiloPagina;
   colores?: Partial<Colores>;
   marca?: DisenoPagina["marca"];
+  ref?: Ref<HTMLElement>;
   /** No cargar la letra del tema (quien usa la página la carga por su cuenta). */
   sinLetras?: boolean;
   children: ReactNode;

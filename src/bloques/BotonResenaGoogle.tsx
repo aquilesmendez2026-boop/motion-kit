@@ -4,10 +4,9 @@ import { useStyles } from "../utils/styles";
 import { ACENTO, BORDE, RADIO_BOTON, SOBRE_ACENTO, TEXTO } from "./comun";
 import { Icono, icoEstrella } from "./iconos";
 
-const LINK_GOOGLE = /^https:\/\/(g\.page\/r\/[A-Za-z0-9_-]+\/review|search\.google\.com\/local\/writereview\?placeid=[A-Za-z0-9_-]+)$/;
+import { esLinkResenaGoogle } from "./resena-google";
 
-/** ¿Es un link de Google para escribir una reseña? */
-export const esLinkResenaGoogle = (url?: string): url is string => typeof url === "string" && LINK_GOOGLE.test(url);
+export { esLinkResenaGoogle };
 
 let css: string | undefined;
 const estilos = () =>
