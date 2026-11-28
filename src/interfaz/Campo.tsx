@@ -32,12 +32,12 @@ const estilos = () =>
 .mk-campo-etiqueta{font-weight:600}
 .mk-campo-ayuda{margin:0;font-size:.85rem;color:${c("suave")}}
 .mk-campo-error{margin:0;font-size:.88rem;font-weight:700;color:${c("mal")}}
-.mk-campo-error::before{content:"!";display:inline-grid;place-items:center;width:1.05rem;height:1.05rem;margin-inline-end:.35rem;border-radius:999px;background:${c("mal")};color:#fff;font-size:.7rem;font-weight:800}
+.mk-campo-error::before{content:"!";display:inline-grid;place-items:center;width:1.05rem;height:1.05rem;margin-inline-end:.35rem;border-radius:999px;background:${c("mal")};color:var(--mk-superficie,#fff);font-size:.7rem;font-weight:800}
 ${C()}{box-sizing:border-box;border-radius:${f("radioCampo", "12px")};border:var(--mk-campo-borde,2px solid color-mix(in srgb,${T} 78%,transparent));background-color:var(--mk-campo-fondo,var(--mk-superficie,#fff));color:${T};caret-color:var(--mk-acento,#a855f7);transition:transform .15s ease}
 .mk-campo :is(input:not([type=checkbox]):not([type=radio]),select),:is(input:not([type=checkbox]):not([type=radio]),select).mk-control{min-height:var(--mk-campo-alto,2.75rem)}
 .mk-campo textarea,textarea.mk-control{min-height:5.5rem;resize:vertical}
 ${C("::placeholder")}{color:color-mix(in srgb,var(--mk-suave,#5E5A68) 75%,transparent)}
-${C(":hover:not(:disabled):not(:focus-visible)")}{border-color:${T};box-shadow:var(--mk-campo-pasar,2px 2px 0 color-mix(in srgb,${T} 22%,transparent))}
+${C(":hover:not(:disabled):not(:focus-visible):not([aria-invalid=true])")}{border-color:${T};box-shadow:var(--mk-campo-pasar,2px 2px 0 color-mix(in srgb,${T} 22%,transparent))}
 ${C(":focus-visible")}{outline:2px solid transparent;border-color:${T};background-color:var(--mk-superficie,#fff);box-shadow:var(--mk-campo-foco,4px 4px 0 #a855f7);transform:var(--mk-campo-levantar,translate(-2px,-2px))}
 ${C("[aria-invalid=true]")}{border-color:${c("mal")};box-shadow:var(--mk-campo-error,3px 3px 0 color-mix(in srgb,${c("mal")} 45%,transparent))}
 ${C(":disabled")}{border-style:dashed;background-color:color-mix(in srgb,var(--mk-fondo,#FAF7F2) 70%,var(--mk-borde,#E7E1D8));color:var(--mk-suave,#5E5A68);cursor:not-allowed;box-shadow:none}

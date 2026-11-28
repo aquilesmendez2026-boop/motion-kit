@@ -62,6 +62,13 @@ export function MarcoVitrina() {
             </div>
           </MarcoBloque>
         ))}
+        {/* v0.10.1: el efecto «letras» sobre una foto o un dibujo, sin el rectángulo del color de la franja. */}
+        <MarcoBloque tipo="letras-sobre-foto" version="muestra" franja="foto" portadaUrl={foto} ajustes={{ efecto: "letras" }} data-prueba="letras-sobre-foto">
+          <h2 style={{ margin: 0, fontSize: "clamp(1.4rem,4vw,2rem)" }}>Efecto «letras» sobre la foto</h2>
+        </MarcoBloque>
+        <MarcoBloque tipo="letras-sobre-dibujo" version="muestra" franja="fondo" ajustes={{ efecto: "letras", dibujo: "malla" }} data-prueba="letras-sobre-dibujo">
+          <h2 style={{ margin: 0, fontSize: "clamp(1.4rem,4vw,2rem)" }}>Efecto «letras» sobre un dibujo</h2>
+        </MarcoBloque>
         {AJUSTES.letras.filter((l) => l !== "ninguno").map((l) => (
           <MarcoBloque key={l} tipo={`letras-${l}`} version="muestra" franja="fondo" ajustes={{ letras: l }} data-prueba={`letras-${l}`}>
             <h2 style={{ margin: 0, fontSize: "clamp(1.8rem,7vw,3rem)" }}>

@@ -1,0 +1,25 @@
+{
+  "paleta": "terracota",
+  "bloques": [
+    {
+      "tipo": "encabezado",
+      "version": "editorial",
+      "visible": true
+    },
+    {
+      "tipo": "precios",
+      "version": "tarjetas",
+      "visible": true
+    },
+    {
+      "tipo": "contacto",
+      "version": "partido",
+      "visible": true
+    },
+    {
+      "tipo": "ubicacion",
+      "version": "tarjeta",
+      "visible": true
+    }
+  ]
+}

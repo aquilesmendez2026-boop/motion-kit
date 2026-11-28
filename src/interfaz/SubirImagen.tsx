@@ -72,13 +72,13 @@ const estilos = () => (css ??= `
 .mk-subir[data-estado=subiendo] .mk-subir-foto{opacity:.5}
 .mk-subir-vacia{display:grid;justify-items:center;gap:6px;padding:10px;text-align:center;font-size:.85rem;line-height:1.3;color:var(--u)}
 .mk-subir-vacia svg{box-sizing:content-box;width:22px;height:22px;padding:7px;border:2px solid var(--t);border-radius:var(--mk-radio-icono,10px);
-  background:var(--mk-cartel,#ffc83d);color:var(--mk-sobre-sol,#10223f);transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+  background:var(--mk-cartel,#ffc83d);color:var(--mk-sobre-sol,var(--mk-texto,#10223f));transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
 .mk-subir-caja:hover .mk-subir-vacia svg{transform:translateY(-3px) rotate(-6deg)}
 .mk-subir[data-forma=redonda] .mk-subir-vacia span{display:none}
 .mk-subir-anillo{position:absolute;width:48px;height:48px}
 .mk-subir-anillo[data-gira]{animation:mk-subir-gira 1s linear infinite}
 .mk-subir-listo{position:absolute;display:grid;place-items:center;box-sizing:border-box;width:48px;height:48px;border-radius:50%;border:${f("trazo", "2.5px solid var(--t)")};
-  background:var(--mk-cartel,#ffc83d);color:var(--mk-sobre-sol,#10223f);box-shadow:${f("sombraSuave", "3px 3px 0 var(--t)")}}
+  background:var(--mk-cartel,#ffc83d);color:var(--mk-sobre-sol,var(--mk-texto,#10223f));box-shadow:${f("sombraSuave", "3px 3px 0 var(--t)")}}
 @media (prefers-reduced-motion:no-preference){.mk-subir-listo{animation:mk-subir-listo ${tiempo(360)} ease-out}}
 @keyframes mk-subir-listo{0%{opacity:0;transform:scale(calc(1 - ${fuerza(0.6)}))}60%{opacity:1;transform:scale(calc(1 + ${fuerza(0.08)}))}}
 .mk-subir-lado{display:grid;gap:6px;min-width:0}
@@ -248,11 +248,11 @@ export function SubirImagen({
       {forma === "redonda" && !foto && !estaSubiendo && <p className="mk-subir-pista">{arrastrando ? t.arrastrar : t.elegir}</p>}
       {conFoto && (
         <div className="mk-subir-acciones">
-          <button type="button" className="mk-subir-cambiar" disabled={deshabilitada} onClick={() => input.current?.click()}>
+          <button type="button" className="mk-subir-cambiar" data-mk-adorno="boton" disabled={deshabilitada} onClick={() => input.current?.click()}>
             {t.cambiar}
           </button>
           {alQuitar && (
-            <button type="button" className="mk-subir-quitar" disabled={deshabilitada} onClick={() => { soltarVista(); setErrorPropio(undefined); setAnuncio(""); alQuitar(); }}>
+            <button type="button" className="mk-subir-quitar" data-mk-adorno="boton" disabled={deshabilitada} onClick={() => { soltarVista(); setErrorPropio(undefined); setAnuncio(""); alQuitar(); }}>
               {t.quitar}
             </button>
           )}

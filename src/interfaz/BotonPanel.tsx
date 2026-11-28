@@ -17,13 +17,13 @@ const estilos = () =>
 .mk-bp{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:44px;cursor:pointer;text-decoration:none;border:var(--mk-trazo,2.5px solid ${T});transition:transform 120ms ease-out}
 .mk-bp:is(:focus-visible,:has(:focus-visible)){outline:3px solid var(--mk-acento,#9333ea);outline-offset:2px}
 .mk-bp:is(:disabled,[aria-disabled=true]){opacity:.55;cursor:not-allowed}
-.mk-bp[data-tamano=grande]{font-family:var(--mk-fuente-cartel,inherit);font-size:1rem;font-weight:400;padding:10px 18px;background:var(--mk-cartel,#ffc83d);color:var(--mk-sobre-sol,#10223f);border-radius:var(--mk-boton-radio-grande,12px);box-shadow:var(--mk-sombra,4px 4px 0 ${T})}
+.mk-bp[data-tamano=grande]{font-family:var(--mk-fuente-cartel,inherit);font-size:1rem;font-weight:400;padding:10px 18px;background:var(--mk-cartel,#ffc83d);color:var(--mk-sobre-sol,var(--mk-texto,#10223f));border-radius:var(--mk-boton-radio-grande,12px);box-shadow:var(--mk-sombra,4px 4px 0 ${T})}
 .mk-bp[data-tamano=grande]:hover:not(:disabled):not([aria-disabled=true]){transform:var(--mk-levantar,translate(-1px,-1px));box-shadow:var(--mk-sombra-pasar,5px 5px 0 ${T})}
 .mk-bp[data-tamano=grande]:active:not(:disabled):not([aria-disabled=true]){transform:var(--mk-hundir-grande,translate(3px,3px));box-shadow:var(--mk-sombra-hundida,1px 1px 0 ${T})}
 .mk-bp[data-tamano=chico]{font:inherit;font-size:.9rem;font-weight:600;padding:6px 14px;background:var(--mk-superficie,#fff);color:${T};border-radius:var(--mk-pildora,999px)}
 .mk-bp[data-tamano=chico]:hover:not(:disabled):not([aria-disabled=true]){background:var(--mk-cielo,#eef8fd)}
 .mk-bp[data-tamano=chico]:active:not(:disabled):not([aria-disabled=true]){transform:translateY(1px)}
-.mk-bp[data-tono=principal]{background:var(--mk-cartel,#ffc83d);color:var(--mk-sobre-sol,#10223f)}
+.mk-bp[data-tono=principal]{background:var(--mk-cartel,#ffc83d);color:var(--mk-sobre-sol,var(--mk-texto,#10223f))}
 .mk-bp[data-tono=principal]:hover:not(:disabled):not([aria-disabled=true]){background:var(--mk-cartel,#ffc83d)}
 .mk-bp[data-tono=peligro]{border-color:var(--mk-mal,#b42318);color:var(--mk-mal,#b42318)}
 @media (prefers-reduced-motion:reduce){.mk-bp{transition:none}.mk-bp:is(:hover,:active){transform:none!important}}`);

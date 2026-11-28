@@ -683,6 +683,17 @@ if (parte("vivo")) {
     revisar(punto.punto && !punto.insignia, `${d}: contraída, la novedad queda como un punto (${JSON.stringify(punto)})`);
     revisar(contraida.every((x) => x.ancho >= 44 && x.alto >= 44), `${d}: contraída, cada ícono mide al menos 44 px (${Math.min(...contraida.map((x) => Math.round(x.alto)))} de alto)`);
     revisar(await pagina.$eval(`${barra} .mk-barra-contraer`, (b) => b.getAttribute("aria-expanded") === "false"), `${d}: el botón de contraer dice que está contraída`);
+    // v0.10.1: con «barbería» y la barra contraída, el ícono de la elegida entra entero (la firma le ponía relleno).
+    await pagina.selectOption("[data-prueba=tema]", "barberia");
+    await pagina.waitForTimeout(500);
+    const recorte = await pagina.$eval(`${barra} [aria-current=page]`, (b) => {
+      const r = b.getBoundingClientRect();
+      const i = b.querySelector(".mk-icono-caja").getBoundingClientRect();
+      return { dentro: i.left >= r.left - 0.5 && i.right <= r.right + 0.5, i: Math.round(i.right), b: Math.round(r.right) };
+    });
+    revisar(recorte.dentro, `${d}: con «barbería» y la barra contraída, el ícono de la elegida entra entero (${recorte.i} de ${recorte.b})`);
+    await pagina.selectOption("[data-prueba=tema]", "lamente");
+    await pagina.waitForTimeout(300);
     await pagina.click(`${barra} .mk-barra-contraer`);
     await pagina.waitForTimeout(200);
     // La firma de «taller»: la cinta de peligro arriba de la barra.

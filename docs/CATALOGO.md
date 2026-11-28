@@ -101,6 +101,16 @@ Ordenado por cuánto aportan a una plantilla.
 | `Cursor` personalizado | Sitios de portafolio | Solo con puntero fino |
 | `BrowserFrame` | Marco de navegador para capturas | Par de `DeviceFrame` |
 
+## Paquete v0.10.1 (28-11-2026)
+
+Etiqueta `v0.10.1`: la tanda de menores del grupo 1, lo que se ve (ver el CHANGELOG). El contrato de temas cambia sus
+colores en «pastel», «calma», «patitas» (el texto sobre el acento) y «cancha» (la tinta sobre el cartel), para que se lean
+(AA) en los 14 temas. Ningún id cambia, y los otros contratos tampoco. Se instala con
+`github:aquilesmendez2026-boop/motion-kit#v0.10.1`.
+
+**Antes de la etiqueta:** `verificar --desde=v0.10.0` y la pasada rápida; la suite, los tipos, los pesos y
+`probar-paquete`. Revisión en Sonnet, por ser una tanda chica.
+
 ## Paquete v0.10.0 (28-11-2026)
 
 Etiqueta `v0.10.0`: fase 4 de «Un solo motor», **el catálogo de página** (ver «Catálogo de página»).
@@ -1382,7 +1392,7 @@ Fase 3 de «Un solo motor» (plan `docs/superpowers/plans/2026-11-28-un-solo-mot
 |---|---|
 | `IconoCaja` | El ícono de una sección en su cuadradito de cartel (36, 44 o 56 px). |
 | `BotonPanel` | El grande, para la acción principal de una sección. El chico, en píldora, para una tarjeta (`tono`: principal o peligro). Al menos 44 px. Para lo que se ve como botón sin serlo (un enlace, una etiqueta): `useEstilosBotonPanel()` y `className="mk-bp"` con `data-tamano` (v0.9.1). |
-| `Pastilla` | El estado de algo (verde, gris, naranjo, morado, rojo). Su texto lee `--mk-estado-texto`, no `--mk-sobre-sol` (que puede ser blanco). |
+| `Pastilla` | El estado de algo (verde, gris, naranjo, morado, rojo). Su texto lee `--mk-estado-texto`, no `--mk-sobre-sol` (que puede ser clara en un tema). |
 | `CabezaSeccion` | La cabecera de una sección: ícono, título en letra de cartel, bajada y acción. Bajo 768 px, la acción baja. |
 | `GrillaTarjetas` | Una columna; dos desde 1024 px. |
 | `TarjetaFila` | Lo que el negocio tiene (una lista, un producto): foto o ícono, título `h3`, estado, detalle, acciones y pie. |

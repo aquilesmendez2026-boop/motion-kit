@@ -1,0 +1,146 @@
+{
+  "tema": "rustico",
+  "paleta": "terracota",
+  "colores": {
+    "fondo": "#fff8ef",
+    "superficie": "#f6e7d3",
+    "texto": "#2b1a0e",
+    "textoSuave": "#6b4a2f",
+    "acento": "#9a3412",
+    "sobreAcento": "#ffffff",
+    "borde": "#e7cfb0"
+  },
+  "bloques": [
+    {
+      "tipo": "avisos",
+      "version": "franja",
+      "visible": true
+    },
+    {
+      "tipo": "encabezado",
+      "version": "centrado",
+      "visible": true
+    },
+    {
+      "tipo": "precios",
+      "version": "tarjetas",
+      "visible": true
+    },
+    {
+      "tipo": "galeria",
+      "version": "carrusel",
+      "visible": true
+    },
+    {
+      "tipo": "resenas",
+      "version": "viva",
+      "visible": true
+    },
+    {
+      "tipo": "novedades",
+      "version": "tarjetas",
+      "visible": true
+    },
+    {
+      "tipo": "agenda",
+      "version": "boton",
+      "visible": true
+    },
+    {
+      "tipo": "sellos",
+      "version": "boton",
+      "visible": true
+    },
+    {
+      "tipo": "pedidos",
+      "version": "boton",
+      "visible": true
+    },
+    {
+      "tipo": "buzon",
+      "version": "boton",
+      "visible": true
+    },
+    {
+      "tipo": "encuestas",
+      "version": "tarjeta",
+      "visible": true
+    },
+    {
+      "tipo": "sorteos",
+      "version": "tarjeta",
+      "visible": true
+    },
+    {
+      "tipo": "eventos",
+      "version": "lista",
+      "visible": true
+    },
+    {
+      "tipo": "enlaces",
+      "version": "botones",
+      "visible": true
+    },
+    {
+      "tipo": "episodios",
+      "version": "lista",
+      "visible": true
+    },
+    {
+      "tipo": "secciones",
+      "version": "apiladas",
+      "visible": true
+    },
+    {
+      "tipo": "clases",
+      "version": "semana",
+      "visible": true
+    },
+    {
+      "tipo": "calendario",
+      "version": "proximas",
+      "visible": true
+    },
+    {
+      "tipo": "cotizaciones",
+      "version": "boton",
+      "visible": true
+    },
+    {
+      "tipo": "cinta",
+      "version": "corre",
+      "visible": true
+    },
+    {
+      "tipo": "contacto",
+      "version": "botones",
+      "visible": true
+    },
+    {
+      "tipo": "ubicacion",
+      "version": "simple",
+      "visible": true
+    }
+  ],
+  "partitura": {
+    "dato": {
+      "escenas": [
+        {
+          "con": "puntero",
+          "pasos": [
+            {
+              "a": {
+                "inclinaX": 10,
+                "inclinaY": 14
+              },
+              "actor": "titulo",
+              "resorte": "suave"
+            }
+          ]
+        }
+      ],
+      "version": 1
+    },
+    "casa": "titulo-con-volumen"
+  }
+}

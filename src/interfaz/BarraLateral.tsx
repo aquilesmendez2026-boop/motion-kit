@@ -84,7 +84,7 @@ const estilos = () =>
 .mk-barra-item[data-sin-modulo] .mk-icono-caja{border-style:dashed;border-color:currentColor;background-color:transparent}
 .mk-barra-item:hover:not([aria-current=page]) .mk-icono-caja{transform:translate(-1px,-1px);box-shadow:var(--mk-sombra-mini,2px 2px 0 ${T})}
 .mk-barra-item:hover .mk-icono-caja{animation:mk-barra-salto .42s cubic-bezier(.3,1.6,.5,1)}
-.mk-barra-item[aria-current=page] .mk-icono-caja{border-color:var(--mk-fondo,#FAF7F2);background-color:var(--mk-cartel,#ffc83d);color:var(--mk-sobre-sol,#10223f);animation:mk-barra-pop .45s cubic-bezier(.3,1.7,.5,1)}
+.mk-barra-item[aria-current=page] .mk-icono-caja{border-color:var(--mk-fondo,#FAF7F2);background-color:var(--mk-cartel,#ffc83d);color:var(--mk-sobre-sol,var(--mk-texto,#10223f));animation:mk-barra-pop .45s cubic-bezier(.3,1.7,.5,1)}
 .mk-barra-nombre{min-width:0;overflow-wrap:anywhere}
 .mk-barra-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .mk-barra-insignia{margin-inline-start:auto;font-size:.75rem;font-weight:800}
@@ -95,6 +95,8 @@ const estilos = () =>
 .mk-barra-item[data-sin-modulo]:hover::after{color:${G};opacity:1}
 .mk-barra[data-contraida] .mk-barra-grupos{align-items:center;padding:8px 6px 12px}
 .mk-barra[data-contraida] .mk-barra-item{justify-content:center;width:44px;height:44px;padding:0}
+.mk-barra[data-contraida] .mk-barra-item[aria-current=page]{padding-inline:0!important}
+.mk-barra[data-contraida] .mk-barra-item[aria-current=page]::before{left:1px!important}
 .mk-barra[data-contraida] .mk-barra-nombre{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .mk-barra[data-contraida] .mk-barra-item::after{display:none}
 .mk-barra[data-contraida] .mk-barra-item[data-sin-modulo] .mk-icono-caja{opacity:.55}

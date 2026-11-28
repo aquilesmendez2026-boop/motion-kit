@@ -12,7 +12,7 @@ export const TONOS: Record<TonoEstado, string> = {
 
 /**
  * La tinta sobre los estados. Tiene su propia variable (`--mk-estado-texto`): los fondos son siempre pastel, y la tinta
- * de sobre el cartel (`--mk-sobre-sol`) puede ser blanca («cancha»; revisión de la v0.9.0).
+ * de sobre el cartel (`--mk-sobre-sol`) puede ser clara en un tema (revisión de la v0.9.0).
  */
 export const TEXTO_TONO = "#10223f";
 

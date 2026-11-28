@@ -509,7 +509,7 @@ export const TEMAS: Tema[] = [
       "suave": "#8b6a7c",
       "borde": "#f4d2de",
       "acento": "#d9467f",
-      "sobreAcento": "#ffffff"
+      "sobreAcento": "#111111"
     },
     "forma": {
       "trazo": "2px solid color-mix(in srgb, var(--mk-acento) 24%, var(--mk-superficie))",
@@ -753,7 +753,7 @@ export const TEMAS: Tema[] = [
       "suave": "#6f7c86",
       "borde": "#d8e1de",
       "acento": "#4e8a82",
-      "sobreAcento": "#ffffff"
+      "sobreAcento": "#111111"
     },
     "forma": {
       "trazo": "1px solid color-mix(in srgb, var(--mk-texto) 14%, transparent)",
@@ -995,7 +995,7 @@ export const TEMAS: Tema[] = [
       "suave": "#6a6987",
       "borde": "#f0e2c6",
       "acento": "#1a9fae",
-      "sobreAcento": "#ffffff"
+      "sobreAcento": "#111111"
     },
     "forma": {
       "trazo": "2.5px solid var(--mk-texto)",
@@ -1169,7 +1169,7 @@ export const TEMAS: Tema[] = [
       "radioCampo": "4px"
     },
     "detalle": {
-      "sobre-sol": "#ffffff",
+      "sobre-sol": "#0c1a33",
       "fila-borde": "1.5px solid color-mix(in srgb, var(--mk-texto) 25%, transparent)",
       "fila-radio": "4px",
       "boton-ancho": "2px",

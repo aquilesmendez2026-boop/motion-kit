@@ -15,7 +15,7 @@ export const CSS_PRECIO =
   ".mk-m-precio-cifras{display:inline-flex}" +
   // Cada columna mide lo que mide su cifra final (con letras de números de ancho variable, el «1» no deja hueco); el
   // rodillo va centrado encima y se recorta.
-  ".mk-m-rueda{position:relative;display:inline-block;height:1em;overflow:hidden}" +
+  ".mk-m-rueda{position:relative;display:inline-block;height:1em;overflow:hidden;overflow-x:visible;overflow-y:clip}" +
   ".mk-m-ancho{visibility:hidden}" +
   ".mk-m-tira{position:absolute;top:0;left:0;right:0;display:flex;flex-direction:column;align-items:center;transform:translateY(calc(var(--d)*-10%))}" +
   ".mk-m-tira span{height:1em}" +

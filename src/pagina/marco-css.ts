@@ -57,6 +57,9 @@ export const estilosMarco = () =>
 .mk-marco[data-efecto=letras] :is(h1,h2){position:relative;overflow:hidden}
 .mk-marco[data-efecto=letras] :is(h1,h2)::after{content:"";position:absolute;inset:0;background:var(--mk-marco-fondo);pointer-events:none;animation:mk-marco-letras 1.4s steps(18,end) both}
 @keyframes mk-marco-letras{from{transform:translateX(0)}to{transform:translateX(101%)}}
+.mk-marco[data-efecto=letras]:is([data-franja=foto],[data-dibujo]) :is(h1,h2){overflow:visible;animation:mk-marco-letras-entra .9s cubic-bezier(.2,.8,.2,1) both}
+.mk-marco[data-efecto=letras]:is([data-franja=foto],[data-dibujo]) :is(h1,h2)::after{display:none}
+@keyframes mk-marco-letras-entra{from{opacity:0;transform:translateX(-.4em)}}
 .mk-marco[data-efecto=flotar] :is(img,[data-portada-foto],[data-escena],[data-logo-protagonista]){animation:mk-marco-flotar 5s ease-in-out infinite}
 @keyframes mk-marco-flotar{0%,100%{translate:0 0}50%{translate:0 -10px}}
 @supports (animation-timeline:view()){.mk-marco[data-efecto=parallax] :is([data-portada-foto],img,[data-escena]){animation:mk-marco-parallax linear both;animation-timeline:view();animation-range:cover}}
@@ -68,7 +71,7 @@ export const estilosMarco = () =>
 .mk-marco[data-tarjetas=borde] [data-tarjeta]{border-width:2px;border-color:${col("borde", "borde", "#e4e4e7")}!important;box-shadow:none}
 .mk-marco[data-tarjetas=sombra] [data-tarjeta]{border-color:transparent!important;box-shadow:0 14px 34px -16px rgba(0,0,0,.35),0 2px 6px -2px rgba(0,0,0,.12)}
 @media (hover:hover) and (pointer:fine){.mk-marco[data-tarjetas=inclinacion] [data-tarjeta]{transition:transform 250ms cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}.mk-marco[data-tarjetas=inclinacion] [data-tarjeta]:hover{transform:perspective(700px) rotateX(5deg) rotateY(-6deg) translateY(-3px)}}
-@media (prefers-reduced-motion:reduce){.mk-marco[data-entrada],.mk-marco[data-entrada]:not([data-visto]){transition:none;opacity:1;translate:none}.mk-marco[data-tarjetas=inclinacion] [data-tarjeta]:hover{transform:none}.mk-marco :is(img,[data-portada-foto],[data-escena],[data-logo-protagonista],[data-tarjeta]){animation:none!important;transition:none!important}.mk-marco[data-efecto=letras] :is(h1,h2)::after{display:none}}`);
+@media (prefers-reduced-motion:reduce){.mk-marco[data-entrada],.mk-marco[data-entrada]:not([data-visto]){transition:none;opacity:1;translate:none}.mk-marco[data-tarjetas=inclinacion] [data-tarjeta]:hover{transform:none}.mk-marco :is(img,[data-portada-foto],[data-escena],[data-logo-protagonista],[data-tarjeta]){animation:none!important;transition:none!important}.mk-marco[data-efecto=letras] :is(h1,h2)::after{display:none}.mk-marco[data-efecto=letras] :is(h1,h2){animation:none!important}}`);
 
 /**
  * Las letras del título (el ajuste `letras`): van con LetrasTitulo, que arma las letras. Un bloque sin letras no las

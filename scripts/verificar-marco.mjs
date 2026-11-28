@@ -130,6 +130,14 @@ for (const [d, tamano] of TAMANOS) {
     const mueve = r.e !== "foco";
     revisar((!conCapa || r.capa) && (!mueve || r.anims > 0) && r.malas.length === 0, `${d}: el efecto «${r.e}» ${conCapa ? "pone su capa y " : ""}${mueve ? "se mueve " : ""}solo con transform u opacity (${r.anims} anim.${r.malas.length ? `, anima ${r.malas.join(", ")}` : ""})`);
   }
+  // v0.10.1: sobre una foto o un dibujo, el efecto «letras» no tapa con un rectángulo liso: el título entra solo.
+  const sobreFoto = await pagina.evaluate(() => ["letras-sobre-foto", "letras-sobre-dibujo"].map((id) => {
+    const h = document.querySelector(`[data-prueba="${id}"] h2`);
+    const capa = getComputedStyle(h, "::after");
+    const anims = document.getAnimations().filter((a) => a.effect?.target === h);
+    return { id, capa: capa.content !== "none" && capa.display !== "none", anims: anims.length };
+  }));
+  revisar(sobreFoto.every((r) => !r.capa && r.anims > 0), `${d}: sobre una foto o un dibujo, «letras» entra sin rectángulo (${JSON.stringify(sobreFoto)})`);
   // Las letras del título: las que se mueven, se mueven; las quietas cambian su dibujo.
   const letras = await pagina.evaluate(() => ["suben", "maquina", "onda", "brillo", "neon", "falla", "contorno", "sombra", "degradado"].map((l) => {
     const s = document.querySelector(`[data-prueba="letras-${l}"]`);

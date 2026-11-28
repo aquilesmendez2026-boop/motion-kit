@@ -13,7 +13,7 @@ export interface IconoCajaProps extends HTMLAttributes<HTMLSpanElement> {
 let css: string | undefined;
 const estilos = () =>
   (css ??= `
-.mk-icono-caja{display:grid;place-items:center;flex-shrink:0;box-sizing:border-box;border:var(--mk-trazo,2.5px solid var(--mk-texto,#1C1A22));border-radius:var(--mk-radio-icono,10px);background:var(--mk-cartel,#ffc83d);color:var(--mk-sobre-sol,#10223f)}
+.mk-icono-caja{display:grid;place-items:center;flex-shrink:0;box-sizing:border-box;border:var(--mk-trazo,2.5px solid var(--mk-texto,#1C1A22));border-radius:var(--mk-radio-icono,10px);background:var(--mk-cartel,#ffc83d);color:var(--mk-sobre-sol,var(--mk-texto,#10223f))}
 .mk-icono-caja>svg{width:48%;height:48%}`);
 
 export function IconoCaja({ tamano = 44, className, style, children, ...resto }: IconoCajaProps) {

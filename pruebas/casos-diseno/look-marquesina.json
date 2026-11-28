@@ -1,0 +1,113 @@
+{
+  "tema": "papel",
+  "paleta": "arena",
+  "bloques": [
+    {
+      "tipo": "avisos",
+      "version": "franja",
+      "visible": true
+    },
+    {
+      "tipo": "precios",
+      "version": "carta",
+      "visible": true,
+      "fondo": "superficie",
+      "corte": "ola"
+    },
+    {
+      "tipo": "agenda",
+      "version": "boton",
+      "visible": true
+    },
+    {
+      "tipo": "sellos",
+      "version": "boton",
+      "visible": true
+    },
+    {
+      "tipo": "pedidos",
+      "version": "boton",
+      "visible": true
+    },
+    {
+      "tipo": "buzon",
+      "version": "boton",
+      "visible": true
+    },
+    {
+      "tipo": "encuestas",
+      "version": "tarjeta",
+      "visible": true
+    },
+    {
+      "tipo": "resenas",
+      "version": "tarjetas",
+      "visible": true
+    },
+    {
+      "tipo": "sorteos",
+      "version": "tarjeta",
+      "visible": true
+    },
+    {
+      "tipo": "eventos",
+      "version": "lista",
+      "visible": true
+    },
+    {
+      "tipo": "novedades",
+      "version": "tarjetas",
+      "visible": true
+    },
+    {
+      "tipo": "enlaces",
+      "version": "botones",
+      "visible": true
+    },
+    {
+      "tipo": "episodios",
+      "version": "lista",
+      "visible": true
+    },
+    {
+      "tipo": "galeria",
+      "version": "mosaico",
+      "visible": true
+    },
+    {
+      "tipo": "secciones",
+      "version": "apiladas",
+      "visible": true
+    },
+    {
+      "tipo": "clases",
+      "version": "semana",
+      "visible": true
+    },
+    {
+      "tipo": "calendario",
+      "version": "proximas",
+      "visible": true
+    },
+    {
+      "tipo": "cotizaciones",
+      "version": "boton",
+      "visible": true
+    },
+    {
+      "tipo": "cinta",
+      "version": "corre",
+      "visible": true
+    },
+    {
+      "tipo": "contacto",
+      "version": "botones",
+      "visible": true
+    },
+    {
+      "tipo": "ubicacion",
+      "version": "simple",
+      "visible": true
+    }
+  ]
+}

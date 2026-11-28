@@ -364,6 +364,17 @@ if (parte("confirmar")) {
     await pagina.fill("[data-prueba=nombre-descartar]", "Raíz");
     await pagina.waitForTimeout(100);
     revisar((await pagina.$eval("[role=alertdialog] .mk-confirmar-si", (b) => b.disabled).catch(() => null)) === false, `${d}: al escribir el nombre, «Sí» se habilita`);
+    // v0.10.1: si «Sí» tiene el foco y se deshabilita (borran una letra), el foco pasa a «No» y no cae a la página.
+    await pagina.focus("[role=alertdialog] .mk-confirmar-si");
+    await pagina.$eval("[data-prueba=nombre-descartar]", (i) => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(i, "Ra");
+      i.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await pagina.waitForTimeout(150);
+    const focoTras = await pagina.evaluate(() => (document.activeElement?.className ?? "").toString() || document.activeElement?.tagName);
+    revisar(/mk-confirmar-no/.test(focoTras), `${d}: si «Sí» se deshabilita con el foco encima, el foco pasa a «No» (${focoTras})`);
+    await pagina.fill("[data-prueba=nombre-descartar]", "Raíz");
+    await pagina.waitForTimeout(100);
     await pagina.click("[role=alertdialog] .mk-confirmar-si");
     await pagina.waitForTimeout(150);
     revisar((await cuenta(pagina, "confirmados")) === antesDescartar + 1, `${d}: y entonces confirma`);

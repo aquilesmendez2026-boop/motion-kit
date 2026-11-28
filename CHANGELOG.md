@@ -1,5 +1,33 @@
 # Cambios
 
+## 0.10.1 (28-11-2026)
+
+Tanda de menores (grupo 1: lo que se ve), anotados en los registros de las fases de «Un solo motor». El contrato de
+temas cambia sus colores en cuatro temas del panel (solo valores; ningún id).
+
+- **Contraste (AA) en los 14 temas del panel**, con una prueba que los recorre todos:
+  - el texto sobre el acento (la sección elegida, los botones de acento) pasa a `#111111` en «pastel» (4,09 → 4,62),
+    «calma» (3,98 → 4,75) y «patitas» (3,17 → 5,95);
+  - la tinta sobre el cartel de «cancha» pasa a la del tema, `#0c1a33` (3,45 → 5,02).
+- **`IconoCaja` y `BotonPanel`:** sin `--mk-sobre-sol`, usan la tinta del tema (`--mk-texto`) y no un azul marino fijo.
+- **`Campo`:**
+  - el «!» del error va en el color de la superficie, y se distingue de su círculo rojo (3:1) en los 14 temas;
+  - al pasar el mouse sobre un campo con error, el borde sigue rojo.
+- **`SubirImagen`:** Cambiar y Quitar llevan `data-mk-adorno="boton"` y toman la firma del tema.
+- **`Confirmar`:** si «Sí» tiene el foco y se deshabilita, el foco pasa a «No» y no cae a la página.
+- **`BarraLateral`:** contraída, la elegida no lleva relleno extra (en «barbería», el ícono se recortaba).
+- **`PrecioQueRueda`:** la cifra que rueda ya no se recorta de lado (solo en vertical).
+- **`Globo`:** la cola mide lo mismo con cualquier trazo (de 1 a 4 px) y queda alineada con el borde.
+- **`MarcoBloque`:** sobre una foto o un dibujo, el efecto «letras» entra solo (aparece y se desliza), sin el rectángulo
+  del color de la franja.
+- **`PrecioQueRueda`, respaldo:** `overflow:hidden` antes del recorte nuevo, para que en un navegador viejo (Safari < 16)
+  la tira no quede a la vista entera.
+- **`BarraLateral` y `SubirImagen`:** la misma tinta de respaldo que `IconoCaja` y `BotonPanel`. Contraída, el poste de
+  «barbería» ya no tapa el ícono.
+- **Los diseños guardados de dev** (29, del backend, `93ba3b9`) están en `pruebas/casos-diseno/`: cumplen el contrato de
+  diseño y la vitrina `#marco` los dibuja sin errores ni desbordes. La última prueba saltada ya corre.
+- **Topes:** `motion-kit` 109 KB; `motion-kit/marco { MarcoBloque, LetrasTitulo }` 7,2.
+
 ## 0.10.0 (28-11-2026)
 
 Fase 4 de «Un solo motor»: **el catálogo de página**. El diseño de la página (bloques, versiones, ajustes, fijos y lo

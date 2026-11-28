@@ -84,6 +84,16 @@ export function Confirmar({ abierto, pregunta, detalle, children, textoSi = "Sí
   if (ocupadoRef.current && !ocupado) yaConfirmo.current = false;
   ocupadoRef.current = ocupado;
 
+  // Si «Sí» tenía el foco y se deshabilita (siHabilitado pasa a falso), Chrome manda el foco a la página sin avisar: se
+  // lleva a «No», que sigue dentro del globo.
+  const ultimoFoco = useRef<Element | null>(null);
+  useEffect(() => {
+    if (siHabilitado) return;
+    const si = caja.current?.querySelector(".mk-confirmar-si");
+    const activo = document.activeElement;
+    if (si && ultimoFoco.current === si && (activo === si || activo === document.body || activo === null)) no.current?.focus();
+  }, [siHabilitado]);
+
   useEffect(() => {
     if (typeof matchMedia === "undefined") return;
     const m = matchMedia(TELEFONO);
@@ -132,7 +142,7 @@ export function Confirmar({ abierto, pregunta, detalle, children, textoSi = "Sí
   };
 
   const contenido = (
-    <div ref={caja} className="mk-confirmar-contenido" onKeyDown={atrapar}>
+    <div ref={caja} className="mk-confirmar-contenido" onKeyDown={atrapar} onFocus={(e) => (ultimoFoco.current = e.target)}>
       <p className="mk-confirmar-pregunta">{pregunta}</p>
       {detalle && <p id={`${id}-detalle`} className="mk-confirmar-detalle">{detalle}</p>}
       {children && <div id={`${id}-cuerpo`}>{children}</div>}
