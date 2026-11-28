@@ -143,6 +143,14 @@ createRoot(document.getElementById("raiz")!).render(
   </MarcoBloque>,
 );
 `);
+writeFileSync(join(P, "pagina-bloques.tsx"), `
+import { createRoot } from "react-dom/client";
+import { Bloque, precargarBloques } from "motion-kit/bloques";
+
+precargarBloques(["buzon"]).then(() =>
+  createRoot(document.getElementById("raiz")!).render(<Bloque tipo={"buzon" as never} franja="fondo" datos={{}} />),
+);
+`);
 writeFileSync(join(P, "panel-completo.tsx"), `
 import { createRoot } from "react-dom/client";
 import { Cargando, SubirImagen, ToastProvider, useToast } from "motion-kit/interfaz";
@@ -312,6 +320,22 @@ const pesoMarco = gzipSync(textoMarco, { level: 9 }).length / 1000;
 ok(pesoMarco < 7.5, `una página con el marco y las letras pesa ${pesoMarco.toFixed(1)} KB comprimidos al cargar (menos de 7,5; los efectos se bajan aparte)`);
 // esbuild marca cada import() como entrada: lo que importa es que los efectos vayan en un trozo sin el marco.
 ok(Object.values(marco.metafile.outputs).some((o) => Object.keys(o.inputs).some((i) => /EfectoMarco/.test(i)) && !Object.keys(o.inputs).some((i) => /\/marco\.js$/.test(i))), "los efectos del bloque se bajan aparte (EfectoMarco)");
+
+// 13. Una página con bloques (motion-kit/bloques): al cargar trae solo el cargador; cada bloque se baja aparte.
+const bloques = await build({
+  entryPoints: [join(P, "pagina-bloques.tsx")], absWorkingDir: P, bundle: true, splitting: true, format: "esm", minify: true,
+  outdir: join(P, "salida-bloques"), metafile: true, write: true, jsx: "automatic", external: ["react", "react-dom", "react-dom/client", "react/jsx-runtime"], logLevel: "error",
+});
+const salidasB = bloques.metafile.outputs;
+const raizB = Object.keys(salidasB).find((f) => salidasB[f].entryPoint?.endsWith("pagina-bloques.tsx"));
+const alCargarB = new Set([raizB]);
+for (const pend = [raizB]; pend.length; ) for (const i of salidasB[pend.pop()].imports) if (i.kind === "import-statement" && !i.external && !alCargarB.has(i.path)) alCargarB.add(i.path), pend.push(i.path);
+const entradasB = [...alCargarB].flatMap((f) => Object.keys(salidasB[f].inputs));
+const delKitB = entradasB.filter((f) => f.includes("node_modules/motion-kit/"));
+ok(delKitB.length > 0 && !delKitB.some((f) => /\/(bloques-todos|motion-kit|momentos|pagina|interfaz|encabezado)\.js$/.test(f)), "una página con bloques trae motion-kit/bloques, sin bloques-todos ni lo demás");
+ok(!delKitB.some((f) => /\/Bloque[A-Z][A-Za-z]*-[^/]*\.js$/.test(f)), "ningún bloque se baja al cargar: cada uno va aparte" + delKitB.filter((f) => /\/Bloque[A-Z]/.test(f)).join(", "));
+const pesoB = gzipSync([...alCargarB].map((f) => readFileSync(join(P, f), "utf8")).join(""), { level: 9 }).length / 1000;
+ok(pesoB < 2, `una página con bloques pesa ${pesoB.toFixed(1)} KB comprimidos al cargar, sin los bloques (menos de 2)`);
 
 console.log(fallos ? `\n${fallos} fallas` : "\ntodo bien");
 process.exit(fallos ? 1 : 0);

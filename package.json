@@ -68,6 +68,16 @@
       "import": "./dist/marco.js",
       "require": "./dist/marco.cjs"
     },
+    "./bloques": {
+      "types": "./dist/entradas/bloques.d.ts",
+      "import": "./dist/bloques.js",
+      "require": "./dist/bloques.cjs"
+    },
+    "./bloques-todos": {
+      "types": "./dist/entradas/bloques-todos.d.ts",
+      "import": "./dist/bloques-todos.js",
+      "require": "./dist/bloques-todos.cjs"
+    },
     "./receta": {
       "types": "./dist/receta/index.d.ts",
       "import": "./dist/receta.js",
