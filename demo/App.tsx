@@ -103,6 +103,7 @@ export function App() {
           <a href="#growshop">Growshop</a>
           <a href="#temas">Temas</a>
           <a href="#marco">Marco de bloque</a>
+          <a href="#bloques">Bloques de la página</a>
           <a href="#propuesta">Propuesta</a>
           <a href="#guia">Guía del front</a>
           <a href="#profundidad">Foto profunda</a>

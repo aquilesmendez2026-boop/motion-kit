@@ -25,7 +25,7 @@ export function precargarBloques(tipos: string[]): Promise<void> {
 }
 
 /** Un bloque por su tipo, con sus props. Si todavía no está, lo baja (y mientras, no dibuja nada). */
-export type BloqueProps = { [T in keyof PropsPorTipo]: { tipo: T } & PropsPorTipo[T] }[keyof PropsPorTipo];
+export type BloqueProps = { [T in keyof PropsPorTipo]-?: { tipo: T } & PropsPorTipo[T] }[keyof PropsPorTipo];
 
 export function Bloque(props: BloqueProps) {
   const { tipo, ...resto } = props as { tipo: string } & Record<string, unknown>;

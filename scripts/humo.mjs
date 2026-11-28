@@ -38,6 +38,7 @@ const VITRINAS = [
   ["#growshop", ".gs-pagina"],
   ["#temas", "[data-prueba=selector-temas]"],
   ["#marco", "[data-prueba=marco]"],
+  ["#bloques", "[data-prueba=bloques]"],
   ["#pagina", ".pag-vista .mk-pagina"],
 ];
 
