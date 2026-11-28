@@ -21,8 +21,11 @@ export interface EstiloPagina {
 }
 
 /** Las variables de la página: las del tema (variablesDe, que corta lo heredado) más lo que el front hace distinto. */
-export function variablesArmazon({ tema, paleta }: EstiloPagina, { colores, marca }: { colores?: Partial<Colores>; marca?: DisenoPagina["marca"] } = {}): Record<string, string> {
-  const conPaleta = colores ? { colores: { ...(paleta?.colores ?? tema.colores ?? {}), ...colores } as Colores } : paleta;
+export function variablesArmazon({ tema, paleta }: EstiloPagina, { colores, marca }: { colores?: DisenoPagina["colores"]; marca?: DisenoPagina["marca"] } = {}): Record<string, string> {
+  // La base de colores del backend viene con las claves del front (textoSuave): aquí es `suave`.
+  const { textoSuave, ...resto } = (colores ?? {}) as Partial<Colores> & { textoSuave?: string };
+  const base = colores ? { ...resto, ...(textoSuave ? { suave: textoSuave } : {}) } : undefined;
+  const conPaleta = base ? { colores: { ...(paleta?.colores ?? tema.colores ?? {}), ...base } as Colores } : paleta;
   const v = variablesDe(tema, { para: "pagina", paleta: conPaleta });
   // Con letra y forma, el tema tiene «estilo» (como lo arma el front); el clásico no.
   const estilo = tema.letra && tema.forma ? { letra: tema.letra, forma: tema.forma } : undefined;
@@ -42,7 +45,7 @@ export function variablesArmazon({ tema, paleta }: EstiloPagina, { colores, marc
 
 export interface TemaArmazonProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
   estilo: EstiloPagina;
-  colores?: Partial<Colores>;
+  colores?: DisenoPagina["colores"];
   marca?: DisenoPagina["marca"];
   ref?: Ref<HTMLElement>;
   /** No cargar la letra del tema (quien usa la página la carga por su cuenta). */

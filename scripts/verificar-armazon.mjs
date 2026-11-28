@@ -80,6 +80,15 @@ if (!solo || solo === "fijo") {
   }
 }
 
+if (!solo || solo === "relatos") {
+  const { ctx, pagina, errores } = await abrir("?d=comida-3&relato=hilo", { reducido: false });
+  await pagina.waitForTimeout(3000);
+  const r = await pagina.evaluate(() => ({ relatos: document.querySelectorAll("[data-mk-relato], [data-mk-relato-pagina], .mk-relato").length, bloques: document.querySelectorAll("[data-bloque]").length }));
+  revisar(r.bloques > 3 && r.relatos > 0, `con un relato en la receta, la página carga los relatos (${r.relatos}) y dibuja sus bloques (${r.bloques})`);
+  revisar(errores.length === 0, `relatos: sin errores${errores.length ? ": " + errores[0] : ""}`);
+  await ctx.close();
+}
+
 await navegador.close();
 console.log(fallas ? `\n${fallas} fallas` : "\nTodo bien.");
 process.exit(fallas ? 1 : 0);

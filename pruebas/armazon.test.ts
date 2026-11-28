@@ -183,3 +183,31 @@ test("pagina: si un bloque no baja, la precarga lo dice y no rechaza", async () 
   const fallaron = await precargarPagina(disenoComida, { cargar: (t) => (t === "precios" ? Promise.reject(new Error("red")) : Promise.resolve()) });
   assert.deepEqual(fallaron, ["precios"]);
 });
+
+// ── Task 6: los relatos y el encabezado del equipo ───────────────────────────────────────────────────────────────────
+import { tieneRelatos } from "../src/armazon/Relatos";
+
+test("relatos: solo se piden si la receta los trae, y el encabezado del equipo solo con su receta", async () => {
+  const pedidos: string[] = [];
+  const espias = { cargarRelatos: () => (pedidos.push("relatos"), Promise.resolve({})), cargarEncabezado: () => (pedidos.push("encabezado"), Promise.resolve({})), cargar: () => Promise.resolve() };
+  await precargarPagina({ bloques: [b("encabezado")] }, espias);
+  assert.deepEqual(pedidos, []);
+  await precargarPagina({ bloques: [b("encabezado")], motionkit: { relatoPagina: "hilo" } }, espias);
+  assert.deepEqual(pedidos, ["relatos"]);
+  await precargarPagina({ bloques: [b("encabezado")], motionkit: { encabezado: { composicion: "centrada" } } }, espias);
+  assert.deepEqual(pedidos, ["relatos", "encabezado"]);
+  assert.equal(tieneRelatos({ relato: "pila" }), true);
+  assert.equal(tieneRelatos({ encabezado: {} }), false);
+});
+
+test("relatos: con receta del encabezado, mientras carga queda el de siempre guardando su espacio", async () => {
+  const diseno = { bloques: [b("encabezado", { version: "centrado" })], motionkit: { encabezado: { composicion: "centrada" } } };
+  await precargarPagina(diseno, { cargarEncabezado: () => Promise.resolve({}) });
+  const a = renderToStaticMarkup(h(Pagina, { diseno, estilo: ESTILO, negocio: NEGOCIO_COMPLETO }));
+  assert.match(a, /data-encabezado-cargando=""/);
+  assert.match(a, /data-bloque="encabezado"/);
+});
+
+test("tema: la base de colores del front (textoSuave) se lee como suave", () => {
+  assert.equal(variablesArmazon({ tema: tema("clasico"), paleta: paleta("clasica") }, { colores: { textoSuave: "#123456" } as never })["--mk-suave"], "#123456");
+});

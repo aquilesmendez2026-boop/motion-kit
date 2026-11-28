@@ -14,6 +14,8 @@ import { BarraPagina } from "./BarraPagina";
 import { SelloPagina } from "./SelloPagina";
 import { BotonFijo } from "./BotonFijo";
 import { perezoso } from "./perezoso";
+import { ConRelatos, RelatoDeBloque, cargarRelatos as cargarRelatosMk, tieneRelatos } from "./Relatos";
+import { EncabezadoDelEquipo, cargarDirector, cargarEncabezado as cargarEncabezadoMk, type ColoresBase } from "./EncabezadoDelEquipo";
 import type { BloquesPagina, DisenoPagina, EnlacesPagina, NegocioPagina } from "./tipos";
 
 const loMas = perezoso("LoMasPedido", () => import("../bloques/carta/LoMasPedido").then((m) => m.LoMasPedido));
@@ -47,14 +49,32 @@ export interface PaginaProps extends Omit<HTMLAttributes<HTMLElement>, "children
   /** Se cerró el aviso: quien usa la página decide si lo recuerda. */
   alCerrarAviso?: (avisoId: string) => void;
   sinLetras?: boolean;
+  /** La base de los archivos de la página (sin barra final): con ella se arman las fotos de la receta del equipo. */
+  urlArchivos?: string;
 }
 
 /** Deja listo lo que la página va a dibujar (sus bloques y, si se pide, «lo más pedido»). Nunca rechaza: dice qué no bajó. */
-export async function precargarPagina(diseno: Pick<DisenoPagina, "bloques">, { cargar, loMasPedido = false }: { cargar?: (tipo: string) => Promise<unknown>; loMasPedido?: boolean } = {}): Promise<string[]> {
+export async function precargarPagina(
+  diseno: Pick<DisenoPagina, "bloques" | "motionkit" | "partitura">,
+  { cargar, loMasPedido = false, cargarRelatos = cargarRelatosMk, cargarEncabezado = cargarEncabezadoMk }: { cargar?: (tipo: string) => Promise<unknown>; loMasPedido?: boolean; cargarRelatos?: () => Promise<unknown>; cargarEncabezado?: () => Promise<unknown> } = {},
+): Promise<string[]> {
   const tipos = diseno.bloques.filter((b) => b.visible).map((b) => b.tipo as string);
-  const [fallaron] = await Promise.all([precargarBloques(tipos, cargar), loMasPedido ? loMas.precargar() : undefined]);
+  const nada = () => undefined;
+  const [fallaron] = await Promise.all([
+    precargarBloques(tipos, cargar),
+    loMasPedido ? loMas.precargar() : undefined,
+    tieneRelatos(diseno.motionkit) ? cargarRelatos().catch(nada) : undefined,
+    recetaDelEquipo(diseno) ? cargarEncabezado().catch(nada) : undefined,
+    diseno.partitura ? cargarDirector().catch(nada) : undefined,
+  ]);
   return fallaron;
 }
+
+/** La receta del encabezado del equipo, si el diseño la trae. */
+const recetaDelEquipo = (diseno: Pick<DisenoPagina, "motionkit">) => {
+  const r = diseno.motionkit?.encabezado;
+  return r && typeof r === "object" ? (r as Record<string, unknown>) : undefined;
+};
 
 /** Marca con data-quieto lo que sale de la pantalla: ahí nada se mueve. */
 function usePausa(raiz: React.RefObject<HTMLElement | null>) {
@@ -67,7 +87,7 @@ function usePausa(raiz: React.RefObject<HTMLElement | null>) {
   });
 }
 
-export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, destacados = [], enlaceLista, sello = {}, pantallaCompleta = false, alEditarDescripcion, alCerrarAviso, sinLetras, ...resto }: PaginaProps) {
+export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, destacados = [], enlaceLista, sello = {}, pantallaCompleta = false, alEditarDescripcion, alCerrarAviso, sinLetras, urlArchivos, ...resto }: PaginaProps) {
   useStyles("armazon-pagina", estilos());
   const raiz = useRef<HTMLElement>(null);
   usePausa(raiz);
@@ -78,6 +98,8 @@ export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, de
   const fijo = botonFijo(diseno.marca?.botonFijo, barra);
   const aire = diseno.marca?.aire ?? "normal";
   const avisos = diseno.bloques.find((x) => x.tipo === "avisos" && x.visible);
+  const conRelatos = tieneRelatos(diseno.motionkit);
+  const receta = recetaDelEquipo(diseno);
 
   const propsDe = (b: BloqueGuardado, franja: string, dibujo?: string): BloqueProps => {
     const { tipo, version, visible: _v, junto: _j, fondo: _f, ...ajustes } = b;
@@ -91,7 +113,7 @@ export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, de
       case "ubicacion":
         return { ...base, ...dado, datos: dado?.datos ?? { direccion: negocio.direccion, mapsUrl: negocio.mapsUrl, horario: negocio.horario, resenaGoogle: negocio.resenaGoogle } } as BloqueProps;
       case "cinta":
-        return { ...base, ...dado, datos: dado?.datos ?? { lema: negocio.lema ?? "" } } as BloqueProps;
+        return { ...base, ...dado, datos: dado?.datos ?? { lema: negocio.lema ?? "", palabras: conRelatos } } as BloqueProps;
       default: {
         const datos = CON_SEMILLA.has(tipo) ? { semilla: negocio.slug, ...(dado?.datos as object) } : dado?.datos;
         return { ...base, ...dado, datos } as BloqueProps;
@@ -112,10 +134,25 @@ export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, de
     <TemaArmazon {...resto} ref={raiz} estilo={estilo} colores={diseno.colores} marca={diseno.marca} sinLetras={sinLetras} data-con-boton-fijo={fijo ? "" : undefined}>
       {avisos && bloques.avisos && <Bloque {...({ tipo: "avisos", version: avisos.version, ...bloques.avisos, alCerrar: alCerrarAviso } as unknown as BloqueProps)} />}
       <BarraPagina nombre={negocio.nombre} logoUrl={negocio.logoUrl} enlaces={barra.enlaces} destacado={barra.destacado} cuenta={enlaces.cuenta} fija={pantallaCompleta} />
+      <ConRelatos receta={diseno.motionkit} semilla={negocio.slug}>
       {filas.map((fila) => {
         const bloquesFila = fila.map(({ b, props }) => (
           <Fragment key={b.tipo}>
-            <Bloque {...props} />
+            <RelatoDeBloque tipo={b.tipo}>
+              {b.tipo === "encabezado" && receta ? (
+                <EncabezadoDelEquipo
+                  receta={{ ...receta, ...(receta.logo === undefined && negocio.logoUrl ? { logo: negocio.logoUrl } : {}), ...(receta.nombre === undefined ? { nombre: negocio.nombre } : {}) }}
+                  tema={estilo.tema.id}
+                  paleta={estilo.paleta?.id ?? diseno.paleta}
+                  urlArchivos={urlArchivos}
+                  colores={diseno.colores as ColoresBase | undefined}
+                  partitura={diseno.partitura?.dato}
+                  respaldo={<Bloque {...props} />}
+                />
+              ) : (
+                <Bloque {...props} />
+              )}
+            </RelatoDeBloque>
             {b.tipo === "encabezado" && destacados.length > 0 && <loMas.Perezoso items={destacados} enlaceLista={enlaceLista ?? (() => undefined)} />}
           </Fragment>
         ));
@@ -127,6 +164,7 @@ export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, de
           </div>
         );
       })}
+      </ConRelatos>
       <SelloPagina registro={enlaces.registro} privacidad={enlaces.privacidad} seguridad={enlaces.seguridad} terminos={enlaces.terminos} sinMarca={sello.sinMarca} contacto={sello.contacto} negocio={negocio.nombre} />
       {fijo && <BotonFijo accion={fijo} />}
     </TemaArmazon>

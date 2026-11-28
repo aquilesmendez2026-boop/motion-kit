@@ -13,7 +13,7 @@ export interface DisenoPagina {
   tema?: string;
   paleta?: string;
   /** Una base de colores de La Mente: pisa la paleta. */
-  colores?: Partial<Colores>;
+  colores?: Partial<Colores> & { textoSuave?: string };
   marca?: { aire?: Aire; botones?: BotonesMarca; botonFijo?: BotonFijoMarca };
   bloques: BloqueGuardado[];
   /** La receta de motion-kit (relatos, encabezado del equipo). */
