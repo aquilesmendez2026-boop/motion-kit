@@ -40,7 +40,7 @@ const CSS = ["estilos.css", "estilos-encabezado.css", "estilos-pagina.css", "est
 // SubirImagen, avisos, Cargando y lo que llega).
 // 27-11-2026 (decisiones de Aquiles: «1 sí, 2 sí»): motion-kit 105 (nadie en La Mente importa el paquete entero), interfaz
 // 28 (el grupo 1: botón que guarda, copiar, confirmar, campo) y comic 14 (la entrada nueva con el cómic del panel).
-export const TOPES_KB = { "motion-kit": 109, encabezado: 35, pagina: 22.7, momentos: 17, escena: 16, receta: 10, director: 10, partitura: 9, luz: 8, interfaz: 28, comic: 14, temas: 8, marco: 6.3, bloques: 0.8, "bloques-todos": 4.3 }; // bloques: el cargador liviano (sube con cada tanda, por la lista de import()); bloques-todos: todos por su nombre (sube con cada bloque) // temas: el catálogo, aprobado por Aquiles el 28-11. Fase 4: pagina 17 → 22,5 y motion-kit 105 → 108,5 por el marco de bloque (lo medido + 0,3, como dice el plan); marco, la entrada liviana del marco
+export const TOPES_KB = { "motion-kit": 109, encabezado: 35, pagina: 22.7, momentos: 17, escena: 16, receta: 10, director: 10, partitura: 9, luz: 8, interfaz: 28, comic: 14, temas: 8, marco: 6.3, bloques: 1.7, "bloques-todos": 13.7 }; // bloques: el cargador liviano (sube con cada tanda, por la lista de import()); bloques-todos: todos por su nombre (sube con cada bloque) // temas: el catálogo, aprobado por Aquiles el 28-11. Fase 4: pagina 17 → 22,5 y motion-kit 105 → 108,5 por el marco de bloque (lo medido + 0,3, como dice el plan); marco, la entrada liviana del marco
 /** Lo que importa el panel desde `motion-kit/interfaz`, con su tope (KB gzip, al cargar y con lo que no usa descartado). */
 const USOS = [
   { nombre: "motion-kit/interfaz { Accordion, CountUp }", entrada: "interfaz", piezas: ["Accordion", "CountUp"], tope: 5 },
@@ -59,6 +59,12 @@ const USOS = [
   { nombre: "motion-kit/marco { MarcoBloque }", entrada: "marco", piezas: ["MarcoBloque"], tope: 5.6 }, // fase 4: el marco solo (los efectos y las letras van aparte)
   { nombre: "motion-kit/marco { MarcoBloque, LetrasTitulo }", entrada: "marco", piezas: ["MarcoBloque", "LetrasTitulo"], tope: 7.2 }, // 7,2 por los menores de la v0.10.1 (letras sobre foto o dibujo)
   { nombre: "motion-kit/interfaz { BarraLateral }", entrada: "interfaz", piezas: ["BarraLateral"], tope: 3 }, // con IconoCaja (0,8 de eso); 3 por insignia, nombre corto, atributos y la receta del front (fase 3)
+  // Los bloques de la página, cada uno solo (con el marco y lo común): lo medido + 0,3.
+  { nombre: "motion-kit/bloques: BloqueCotizaciones (solo)", fuente: "src/bloques/BloqueCotizaciones.tsx", tope: 9.3 },
+  { nombre: "motion-kit/bloques: BloqueBuzon (solo)", fuente: "src/bloques/BloqueBuzon.tsx", tope: 9.2 },
+  { nombre: "motion-kit/bloques: BloqueEncuestas (solo)", fuente: "src/bloques/BloqueEncuestas.tsx", tope: 9.4 },
+  { nombre: "motion-kit/bloques: BloqueCinta (solo)", fuente: "src/bloques/BloqueCinta.tsx", tope: 7.6 },
+  { nombre: "motion-kit/bloques: BloqueEnlaces (solo)", fuente: "src/bloques/BloqueEnlaces.tsx", tope: 7.8 },
   { nombre: "motion-kit/comic { Mano }", entrada: "comic", piezas: ["Mano"], tope: 3 },
   { nombre: "motion-kit/comic { Vacio }", entrada: "comic", piezas: ["Vacio"], tope: 4 },
   { nombre: "motion-kit/comic { Guia }", entrada: "comic", piezas: ["Guia"], tope: 7 },
@@ -105,6 +111,20 @@ for (const e of ENTRADAS) {
 }
 // Lo que usa de verdad una app que importa solo algunas piezas (el resto se descarta).
 for (const u of USOS) {
+  // Un bloque de la página, solo y desde su fuente: con el marco y lo común; lo que se baja aparte (import(): los momentos
+  // de «viva») no cuenta.
+  if (u.fuente) {
+    const r = await build({
+      entryPoints: [u.fuente], bundle: true, format: "esm", minify: true, write: false, platform: "browser", logLevel: "error",
+      external: ["react", "react-dom", "react-dom/client", "react/jsx-runtime"],
+      plugins: [{ name: "aparte", setup: (b) => b.onResolve({ filter: /entradas\/momentos$/ }, (a) => ({ path: a.path, external: true })) }],
+    });
+    const peso = gz(r.outputFiles[0].contents);
+    const pasa = kb(peso) > u.tope;
+    if (pasa) pasados++;
+    filas.push([u.nombre, `${kb(peso).toFixed(1)} KB`, "—", `${u.tope} KB${pasa ? "  ← se pasa" : ""}`]);
+    continue;
+  }
   const r = await build({
     stdin: { contents: `import { ${u.piezas.join(", ")} } from "./${DIST}/${u.entrada}.js";\nconsole.log(${u.piezas.join(", ")});`, resolveDir: process.cwd() },
     bundle: true, format: "esm", minify: true, write: false, platform: "browser", external: ["react", "react-dom", "react-dom/client", "react/jsx-runtime"], logLevel: "error",

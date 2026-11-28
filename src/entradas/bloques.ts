@@ -7,3 +7,10 @@ export { CargarMomentosBloques } from "../bloques/ConVida";
 export { EJEMPLOS } from "../bloques/ejemplos";
 export type { Enlace, PropsBloque } from "../bloques/tipos";
 export type { PropsPorTipo } from "../bloques/registro";
+
+// Los tipos de cada bloque (tanda 1).
+export type { DatosCotizaciones, EnlacesCotizaciones, PropsCotizaciones } from "../bloques/BloqueCotizaciones";
+export type { DatosBuzon, EnlacesBuzon, PropsBuzon } from "../bloques/BloqueBuzon";
+export type { DatosEncuestas, EnlacesEncuestas, PropsEncuestas } from "../bloques/BloqueEncuestas";
+export type { DatosCinta, PropsCinta } from "../bloques/BloqueCinta";
+export type { DatosEnlaces, EnlaceBloque, PropsEnlaces } from "../bloques/BloqueEnlaces";

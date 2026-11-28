@@ -3,3 +3,14 @@
 export * from "./bloques";
 export { EncabezadoSeccion, MarcaEjemplo, BotonBloque, versionDe, enlaceDe } from "../bloques/comun";
 export * from "../bloques/iconos";
+
+// Tanda 1.
+export { BloqueCotizaciones } from "../bloques/BloqueCotizaciones";
+export { BloqueBuzon } from "../bloques/BloqueBuzon";
+export { BloqueEncuestas } from "../bloques/BloqueEncuestas";
+export { BloqueCinta } from "../bloques/BloqueCinta";
+export { BloqueEnlaces } from "../bloques/BloqueEnlaces";
+export { TEXTOS_COTIZACIONES } from "../bloques/BloqueCotizaciones";
+export { TEXTOS_BUZON } from "../bloques/BloqueBuzon";
+export { TEXTOS_ENCUESTAS } from "../bloques/BloqueEncuestas";
+export { nombreDeRed } from "../bloques/BloqueEnlaces";

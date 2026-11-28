@@ -1,5 +1,33 @@
 # Cambios
 
+## 0.11.0 (28-11-2026)
+
+Los bloques de la página pasan a motion-kit (diseño: `docs/superpowers/specs/2026-11-28-bloques-en-motion-kit-design.md`).
+Tanda 1 de 6.
+
+- **Entrada nueva, `motion-kit/bloques`:**
+  - `Bloque({ tipo, … })` baja cada bloque aparte con `import()`, así una página trae solo los suyos;
+  - `precargarBloques(tipos)` los deja listos antes del primer dibujo, para que la página no se arme a saltos;
+  - también trae `cargarBloque`, `CargarMomentosBloques` (lo cambian las pruebas), `EJEMPLOS` (los datos de muestra) y
+    los tipos de cada bloque.
+- **`motion-kit/bloques-todos`:** cada bloque por su nombre, más `EncabezadoSeccion`, `BotonBloque`, `MarcaEjemplo` y
+  los íconos.
+- **Bloques de esta tanda:** `cotizaciones`, `buzon`, `encuestas`, `cinta` y `enlaces`, con todas sus versiones de hoy.
+  - Se rehicieron sin Chakra ni `lucide-react`. Reciben `datos`, `enlaces` (las URL ya armadas) y `textos` (los de hoy,
+    por defecto). Una versión desconocida cae a la primera.
+  - Se ven igual que en el front: 288 casos bajo el 0,5 % en 1280 y 390 px, en «clásico», «neón» y «rústico».
+- **Íconos:** los 22 que usan los bloques, con los trazos de lucide (licencia ISC), cada uno en su constante.
+- **Diferencia a propósito:** en la franja de acento, la etiqueta y la rayita del encabezado de cada sección van en el
+  color sobre el acento. En el front quedaban del color del acento y no se veían.
+- **La vitrina `#bloques`** y su prueba, `verificar-bloques`:
+  - revisa sin errores, nada que se corra de lado en 390 px, 44 px, AA en el texto de enlaces y botones, y nada sin fin
+    con movimiento reducido;
+  - con `?disenos`, dibuja los 29 diseños de dev.
+- **Topes:**
+  - `bloques` 1,7 KB y `bloques-todos` 13,7;
+  - cada bloque solo, con el marco: cotizaciones 9,3, buzón 9,2, encuestas 9,4, cinta 7,6 y enlaces 7,8;
+  - `pagina` 22,7 y `marco` 6,3 (+0,1-0,2 por el pedazo que comparten con los bloques).
+
 ## 0.10.1 (28-11-2026)
 
 Tanda de menores (grupo 1: lo que se ve), anotados en los registros de las fases de «Un solo motor». El contrato de

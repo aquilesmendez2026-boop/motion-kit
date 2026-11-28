@@ -334,6 +334,9 @@ const entradasB = [...alCargarB].flatMap((f) => Object.keys(salidasB[f].inputs))
 const delKitB = entradasB.filter((f) => f.includes("node_modules/motion-kit/"));
 ok(delKitB.length > 0 && !delKitB.some((f) => /\/(bloques-todos|motion-kit|momentos|pagina|interfaz|encabezado)\.js$/.test(f)), "una página con bloques trae motion-kit/bloques, sin bloques-todos ni lo demás");
 ok(!delKitB.some((f) => /\/Bloque[A-Z][A-Za-z]*-[^/]*\.js$/.test(f)), "ningún bloque se baja al cargar: cada uno va aparte" + delKitB.filter((f) => /\/Bloque[A-Z]/.test(f)).join(", "));
+// Y el buzón se baja aparte, en su propio pedazo, solo cuando se pide.
+const perezososB = Object.keys(salidasB).filter((f) => !alCargarB.has(f) && f.endsWith(".js"));
+ok(perezososB.some((f) => Object.keys(salidasB[f].inputs).some((i) => /\/BloqueBuzon-[^/]*\.js$/.test(i))), "el buzón se baja aparte, en su propio pedazo");
 const pesoB = gzipSync([...alCargarB].map((f) => readFileSync(join(P, f), "utf8")).join(""), { level: 9 }).length / 1000;
 ok(pesoB < 2, `una página con bloques pesa ${pesoB.toFixed(1)} KB comprimidos al cargar, sin los bloques (menos de 2)`);
 

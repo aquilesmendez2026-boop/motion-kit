@@ -1459,6 +1459,22 @@ de La Mente sale de motion-kit.
 - **Pruebas:** `pruebas/diseno.test.ts`, `pruebas/contratos.test.ts`, `scripts/verificar-marco.mjs` (`#marco`) y
   `probar-paquete` (una página con el marco solo trae `motion-kit/marco`).
 
+## Bloques de la página (desde el 28-11-2026)
+
+Los 22 bloques de la página pública de La Mente salen de `motion-kit/bloques` (diseño:
+`docs/superpowers/specs/2026-11-28-bloques-en-motion-kit-design.md`; plan: `docs/superpowers/plans/2026-11-28-bloques-en-motion-kit.md`).
+
+- **Cómo se usa:** el front pasa `datos` y `enlaces` (las URL ya armadas). El bloque se dibuja dentro de `MarcoBloque`.
+  `Bloque({ tipo })` lo baja aparte. `precargarBloques(tipos)` va antes del primer dibujo.
+- **Cómo se prueba:**
+  - con la vitrina `#bloques` y `verificar-bloques`;
+  - antes de entregar, con la comparación contra el front: `.superpowers/comparar-bloques/`, en el puerto 5197, con
+    `SOLO=<tipo> node comparar.mjs <tema> <paleta> <ancho>`. Usa una copia fija de `packages/ui` y `casos.tsx` del front
+    en `.superpowers/front-copia/`.
+- **Tandas:**
+  - **v0.11.0:** cotizaciones, buzón, encuestas, cinta y enlaces. 288 casos bajo el 0,5 %.
+- **Lo que sigue:** las versiones nuevas y los bloques de cba y Ni Tan Mal (`docs/superpowers/specs/2026-11-28-inventario-cba-nitanmal.md`).
+
 ## Regla de los contratos (28-11-2026)
 
 Si un contrato cambia el nombre o el sentido de un campo, sube su `version` (y la de `contrato/indice.json`) y el

@@ -41,9 +41,10 @@ export function enlaceDe(e: Enlace | undefined, ejemplo?: boolean): { as: "a" | 
 let css: string | undefined;
 const estilos = () =>
   (css ??= `
+.mk-bq{line-height:1.5}
 .mk-bq-cabeza{display:flex;flex-direction:column;align-items:center;gap:.5rem;margin-bottom:1.5rem;text-align:center}
 ${MD}{.mk-bq-cabeza{margin-bottom:2rem}}
-.mk-bq-etiqueta{margin:0;font-size:.75rem;line-height:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:${ACENTO}}
+.mk-bq-etiqueta{margin:0;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:${ACENTO}}
 .mk-bq-titulo{margin:0;font-size:1.5rem;font-weight:800;line-height:1.1;font-family:${FUENTE_TITULO}}
 ${MD}{.mk-bq-titulo{font-size:2.25rem}}
 .mk-bq-frase{margin:0;max-width:60ch;color:${SUAVE}}
@@ -54,11 +55,14 @@ ${MD}{.mk-bq-titulo{font-size:2.25rem}}
 .mk-marco[data-franja=acento] .mk-bq-etiqueta{color:${SOBRE_ACENTO}}
 .mk-marco[data-franja=acento] .mk-bq-raya{background:${SOBRE_ACENTO}}
 .mk-bq-pila{display:flex;flex-direction:column;gap:.5rem}
-.mk-bq-ejemplo{margin:0;font-size:.75rem;line-height:1rem;font-weight:600;text-transform:uppercase;letter-spacing:.025em;text-align:center;color:${SUAVE}}
+.mk-bq-ejemplo{margin:0;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.025em;text-align:center;color:${SUAVE}}
 .mk-bq-boton{display:flex;align-items:center;justify-content:center;gap:.5rem;padding-block:.75rem;border-radius:${esquina("xl", ".75rem")};background:${ACENTO};color:${SOBRE_ACENTO};font-weight:600;text-decoration:none}
 .mk-bq-boton:hover{opacity:.9;text-decoration:none}
 .mk-bq-boton:focus-visible{outline:2px solid ${SOBRE_ACENTO};outline-offset:2px;box-shadow:0 0 0 4px ${ACENTO}}
 `);
+
+/** La clase de cada bloque (la altura de línea del front, 1,5, que en el front pone Chakra), más la que traiga. */
+export const claseBloque = (otra?: string) => (otra ? `mk-bq ${otra}` : "mk-bq");
 
 /** El CSS común: cada bloque lo pide (una sola vez por página). */
 export const useEstilosBloques = () => useStyles("bloques-comun", estilos());

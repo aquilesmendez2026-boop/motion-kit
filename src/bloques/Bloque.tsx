@@ -6,7 +6,14 @@ import type { PropsPorTipo } from "./registro";
 type Componente = ComponentType<Record<string, unknown>>;
 
 /** Cómo se baja cada bloque. Cada tanda suma los suyos. */
-const CARGAS: Record<string, () => Promise<Componente>> = {};
+const CARGAS: Record<string, () => Promise<Componente>> = {
+  // Tanda 1.
+  cotizaciones: () => import("./BloqueCotizaciones").then((m) => m.BloqueCotizaciones as unknown as Componente),
+  buzon: () => import("./BloqueBuzon").then((m) => m.BloqueBuzon as unknown as Componente),
+  encuestas: () => import("./BloqueEncuestas").then((m) => m.BloqueEncuestas as unknown as Componente),
+  cinta: () => import("./BloqueCinta").then((m) => m.BloqueCinta as unknown as Componente),
+  enlaces: () => import("./BloqueEnlaces").then((m) => m.BloqueEnlaces as unknown as Componente),
+};
 
 const listos = new Map<string, Componente>();
 
@@ -28,7 +35,7 @@ export function precargarBloques(tipos: string[]): Promise<void> {
 export type BloqueProps = { [T in keyof PropsPorTipo]-?: { tipo: T } & PropsPorTipo[T] }[keyof PropsPorTipo];
 
 export function Bloque(props: BloqueProps) {
-  const { tipo, ...resto } = props as { tipo: string } & Record<string, unknown>;
+  const { tipo, ...resto } = props as unknown as { tipo: string } & Record<string, unknown>;
   const Comp = listos.get(tipo);
   const [, refrescar] = useState(0);
   useEffect(() => {
