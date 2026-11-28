@@ -14,3 +14,13 @@ export { TEXTOS_COTIZACIONES } from "../bloques/BloqueCotizaciones";
 export { TEXTOS_BUZON } from "../bloques/BloqueBuzon";
 export { TEXTOS_ENCUESTAS } from "../bloques/BloqueEncuestas";
 export { nombreDeRed } from "../bloques/BloqueEnlaces";
+
+// Tanda 2.
+export { BloqueEpisodios, TEXTOS_EPISODIOS } from "../bloques/BloqueEpisodios";
+export { BloqueSellos, TEXTOS_SELLOS } from "../bloques/BloqueSellos";
+export { BloqueEventos, TEXTOS_EVENTOS } from "../bloques/BloqueEventos";
+export { BloqueNovedades, TEXTOS_NOVEDADES } from "../bloques/BloqueNovedades";
+export { BloqueSorteos, TEXTOS_SORTEOS } from "../bloques/BloqueSorteos";
+export { TarjetaSellos } from "../bloques/TarjetaSellos";
+export { VerTodos } from "../bloques/comun";
+export * from "../bloques/fechas";

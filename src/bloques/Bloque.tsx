@@ -13,6 +13,12 @@ const CARGAS: Record<string, () => Promise<Componente>> = {
   encuestas: () => import("./BloqueEncuestas").then((m) => m.BloqueEncuestas as unknown as Componente),
   cinta: () => import("./BloqueCinta").then((m) => m.BloqueCinta as unknown as Componente),
   enlaces: () => import("./BloqueEnlaces").then((m) => m.BloqueEnlaces as unknown as Componente),
+  // Tanda 2.
+  episodios: () => import("./BloqueEpisodios").then((m) => m.BloqueEpisodios as unknown as Componente),
+  sellos: () => import("./BloqueSellos").then((m) => m.BloqueSellos as unknown as Componente),
+  eventos: () => import("./BloqueEventos").then((m) => m.BloqueEventos as unknown as Componente),
+  novedades: () => import("./BloqueNovedades").then((m) => m.BloqueNovedades as unknown as Componente),
+  sorteos: () => import("./BloqueSorteos").then((m) => m.BloqueSorteos as unknown as Componente),
 };
 
 const listos = new Map<string, Componente>();

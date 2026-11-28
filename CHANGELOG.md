@@ -1,5 +1,26 @@
 # Cambios
 
+## 0.12.0 (28-11-2026)
+
+Los bloques de la página en motion-kit, tanda 2 de 6.
+
+- **Bloques:** `episodios`, `sellos` (con `TarjetaSellos`), `eventos`, `novedades` y `sorteos`, con todas sus versiones de
+  hoy y los datos por props.
+  - **Se ven igual:** 576 casos de las tandas 1 y 2 quedan bajo el 0,5 % en 1280 y 390 px, comparados contra la fase 4
+    terminada del front.
+  - **Los enlaces de cada entrada de novedades** van como función: `enlaces.entrada(id)`.
+- **Piezas comunes nuevas:**
+  - `VerTodos`: el enlace de texto al pie, con 44 px de toque sin mover nada;
+  - `fechas`: `etiquetaFechaHora`, `fechaCorta`, `duracionLegible`, `cupos`, `textoGanador` y las de calendario.
+- **Diferencias a propósito:**
+  - «Ver todos» y «Ver todas» miden 44 px de toque (en el front, 24);
+  - sobre la franja de acento, esos enlaces y «Ver mi tarjeta» van en el color sobre el acento (en el front, acento sobre
+    acento);
+  - una fecha de calendario sola («2026-11-20») sale con su día: en el front salía el anterior. El front ya lo arregló.
+- **Topes:**
+  - episodios 8,4, sellos 10, eventos 9,6, novedades 8,5 y sorteos 9,6;
+  - `bloques` 2,2 (por las muestras; una página que solo usa `Bloque` las descarta) y `bloques-todos` 21,2.
+
 ## 0.11.0 (28-11-2026)
 
 Los bloques de la página pasan a motion-kit (diseño: `docs/superpowers/specs/2026-11-28-bloques-en-motion-kit-design.md`).

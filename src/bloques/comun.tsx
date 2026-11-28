@@ -3,7 +3,7 @@
 // de Chakra van como valores (letras, espacios, el corte md = 48rem) y los colores leen --mk-* con respaldo --lm-*.
 import type { ReactNode } from "react";
 import { useStyles } from "../utils/styles";
-import { ACENTO, SOBRE_ACENTO, col } from "../pagina/marco-css";
+import { ACENTO, FONDO, SOBRE_ACENTO, SUPERFICIE, col } from "../pagina/marco-css";
 import { BLOQUES, type TipoBloque } from "../diseno";
 import type { Enlace } from "./tipos";
 
@@ -55,6 +55,17 @@ ${MD}{.mk-bq-titulo{font-size:2.25rem}}
 .mk-marco[data-franja=acento] .mk-bq-etiqueta{color:${SOBRE_ACENTO}}
 .mk-marco[data-franja=acento] .mk-bq-raya{background:${SOBRE_ACENTO}}
 .mk-bq-pila{display:flex;flex-direction:column;gap:.5rem}
+.mk-bq-centro{display:flex;flex-direction:column;align-items:center;gap:1.25rem}
+.mk-bq-col{width:100%;max-width:36rem;margin-inline:auto}
+.mk-bq-tarjeta{border:1px solid ${BORDE};border-radius:${esquina("2xl", "1rem")};background:${SUPERFICIE}}
+.mk-marco[data-franja=superficie] .mk-bq-tarjeta{background:${FONDO}}
+.mk-bq-ver{margin:0;font-weight:600}
+a.mk-bq-ver{display:inline-flex;align-items:center;padding-block:10px;margin-block:-10px;color:${ACENTO};text-decoration:none}
+a.mk-bq-ver:hover{text-decoration:underline}
+.mk-marco[data-franja=acento] a.mk-bq-ver{color:${SOBRE_ACENTO}}
+.mk-bq-suave{margin:0;color:${SUAVE}}
+.mk-bq-chico{font-size:.875rem}
+.mk-bq-titulo-tarjeta{margin:0;font-weight:700;overflow-wrap:anywhere;font-family:${FUENTE_TITULO}}
 .mk-bq-ejemplo{margin:0;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.025em;text-align:center;color:${SUAVE}}
 .mk-bq-boton{display:flex;align-items:center;justify-content:center;gap:.5rem;padding-block:.75rem;border-radius:${esquina("xl", ".75rem")};background:${ACENTO};color:${SOBRE_ACENTO};font-weight:600;text-decoration:none}
 .mk-bq-boton:hover{opacity:.9;text-decoration:none}
@@ -100,5 +111,21 @@ export function BotonBloque({ enlace, ejemplo, icono, children }: { enlace?: Enl
       {icono}
       {children}
     </Como>
+  );
+}
+
+/**
+ * «Ver todos» y los demás enlaces de texto al pie de un bloque. Lleva 10 px arriba y abajo de toque (44 px) sin mover nada
+ * (márgenes negativos): en el front medía 24 px (diferencia a propósito).
+ */
+export function VerTodos({ enlace, ejemplo, children }: { enlace?: Enlace; ejemplo?: boolean; children: ReactNode }) {
+  useEstilosBloques();
+  const { as: Como, props } = enlaceDe(enlace, ejemplo);
+  return Como === "a" ? (
+    <a className="mk-bq-ver" {...props}>
+      {children}
+    </a>
+  ) : (
+    <p className="mk-bq-ver">{children}</p>
   );
 }

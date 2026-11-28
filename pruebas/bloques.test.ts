@@ -139,3 +139,85 @@ test("tanda 1: Bloque los dibuja en el primer render después de precargar, y ca
     assert.match(html(h(Bloque, { tipo: t, franja: "fondo", ...EJEMPLOS[t] } as never)), new RegExp(`data-bloque="${t}"`));
   }
 });
+
+// ── Tanda 2: episodios, sellos, eventos, novedades y sorteos ─────────────────────────────────────────────────────────
+import { BloqueEpisodios } from "../src/bloques/BloqueEpisodios";
+import { BloqueSellos } from "../src/bloques/BloqueSellos";
+import { BloqueEventos } from "../src/bloques/BloqueEventos";
+import { BloqueNovedades } from "../src/bloques/BloqueNovedades";
+import { BloqueSorteos } from "../src/bloques/BloqueSorteos";
+import { duracionLegible, etiquetaFechaHora, textoGanador, cupos } from "../src/bloques/fechas";
+
+test("tanda 2: los textos de fechas, duraciones, cupos y ganador son los del front", () => {
+  assert.equal(etiquetaFechaHora("2026-11-28", "11:00"), "sábado 28 de noviembre, 11:00");
+  assert.equal(etiquetaFechaHora("2026-11-28", "x"), "sábado 28 de noviembre");
+  assert.equal(etiquetaFechaHora("2026-02-31", "11:00"), "");
+  assert.equal(duracionLegible(2730), "46 min");
+  assert.equal(duracionLegible(3723), "1 h 2 min");
+  assert.equal(duracionLegible(3600), "1 h");
+  assert.equal(textoGanador("Camila P."), "Ganó Camila P. ¡Felicitaciones!");
+  assert.equal(textoGanador("Camila"), "Ganó Camila. ¡Felicitaciones!");
+  assert.deepEqual([cupos(0), cupos(1), cupos(6)], ["Sin cupos", "Queda 1 cupo", "Quedan 6 cupos"]);
+});
+
+const EPIS = [
+  { episodioId: "p1", titulo: "Cómo empezamos", fecha: "2026-11-20", audio: "https://f/1.mp3", duracion: 1830 },
+  { episodioId: "p2", titulo: "Las plantas", audio: "https://f/2.mp3" },
+  { episodioId: "p3", titulo: "Tres", audio: "https://f/3.mp3" },
+  { episodioId: "p4", titulo: "Cuatro", audio: "https://f/4.mp3" },
+];
+
+test("tanda 2: episodios muestra los 3 primeros con su reproductor y «Ver todos»; sin episodios, nada", () => {
+  cadaVersion("episodios", BloqueEpisodios, { datos: { episodios: EPIS }, enlaces: { todos: "/x/episodios" } });
+  const a = html(h(BloqueEpisodios, { franja: "fondo", datos: { podcast: "Ni tan mal", episodios: EPIS }, enlaces: { todos: "/x/episodios" } }));
+  assert.equal((a.match(/<audio/g) ?? []).length, 3);
+  assert.match(a, /Ni tan mal/);
+  assert.match(a, /20 de noviembre · 31 min/);
+  assert.match(a, /href="\/x\/episodios"[^>]*>Ver todos</);
+  assert.ok(!/<audio/.test(html(h(BloqueEpisodios, { franja: "fondo", datos: { episodios: EPIS }, ejemplo: true }))), "de ejemplo, sin reproductor");
+  assert.equal(html(h(BloqueEpisodios, { franja: "fondo", datos: { episodios: [] } })), "");
+});
+
+test("tanda 2: sellos, de botón o de tarjeta con un círculo por sello y el premio", () => {
+  cadaVersion("sellos", BloqueSellos, { datos: { sellosPremio: 8, premio: "un café" }, enlaces: { tarjeta: "/x/sellos" } });
+  const boton = html(h(BloqueSellos, { franja: "fondo", version: "boton", datos: { sellosPremio: 8, premio: "un café" }, enlaces: { tarjeta: "/x/sellos" } }));
+  assert.match(boton, /Junta 8 sellos y llévate un café\./);
+  assert.match(boton, /href="\/x\/sellos"/);
+  const tarjeta = html(h(BloqueSellos, { franja: "fondo", version: "tarjeta", datos: { sellosPremio: 8, premio: "un café" }, enlaces: { tarjeta: "/x/sellos" } }));
+  assert.equal((tarjeta.match(/data-sello="vacio"/g) ?? []).length, 8);
+  assert.match(tarjeta, /aria-label="Tarjeta de 8 sellos"/);
+  assert.match(tarjeta, /aria-label="Ver mi tarjeta"/);
+});
+
+test("tanda 2: eventos muestra hasta 3 con su fecha y sus cupos, y el botón Ver eventos", () => {
+  const proximos = [{ titulo: "Cata", fecha: "2026-12-05", hora: "18:00", libres: 6 }, { titulo: "Taller", fecha: "2026-12-12", hora: "11:00", libres: 0 }];
+  cadaVersion("eventos", BloqueEventos, { datos: { proximos }, enlaces: { eventos: "/x/eventos" } });
+  const a = html(h(BloqueEventos, { franja: "fondo", datos: { proximos }, enlaces: { eventos: "/x/eventos" } }));
+  assert.match(a, /sábado 5 de diciembre, 18:00/);
+  assert.match(a, /Quedan 6 cupos/);
+  assert.match(a, /Sin cupos/);
+  assert.match(a, /href="\/x\/eventos"/);
+  assert.equal((a.match(/<li/g) ?? []).length, 2);
+});
+
+test("tanda 2: novedades enlaza cada entrada y «Ver todas»; sin entradas, nada", () => {
+  const entradas = [{ entradaId: "e1", titulo: "Pan de masa madre", publicada: "2026-11-20T12:00:00Z", resumen: "Llegó." }, { entradaId: "e2", titulo: "Horario", publicada: "2026-11-10T12:00:00Z", portadaUrl: "https://f/p.jpg" }];
+  cadaVersion("novedades", BloqueNovedades, { datos: { entradas }, enlaces: { todas: "/x/novedades" } });
+  const a = html(h(BloqueNovedades, { franja: "fondo", datos: { entradas }, enlaces: { todas: "/x/novedades", entrada: (id: string) => `/x/novedades/${id}` } }));
+  assert.match(a, /href="\/x\/novedades\/e1"/);
+  assert.match(a, /20 de noviembre/);
+  assert.match(a, /<img[^>]*src="https:\/\/f\/p\.jpg"/);
+  assert.match(a, /href="\/x\/novedades"[^>]*>Ver todas</);
+  assert.equal(html(h(BloqueNovedades, { franja: "fondo", datos: { entradas: [] } })), "");
+});
+
+test("tanda 2: sorteos invita a participar o, con ganador, lo felicita (sin el encabezado)", () => {
+  cadaVersion("sorteos", BloqueSorteos, { datos: { titulo: "Sorteo", premio: "Una torta" }, enlaces: { participar: "/x/sorteo" } });
+  const a = html(h(BloqueSorteos, { franja: "fondo", datos: { titulo: "Sorteo", premio: "Una torta" }, enlaces: { participar: "/x/sorteo" } }));
+  assert.match(a, /Premio: Una torta/);
+  assert.match(a, /href="\/x\/sorteo"/);
+  assert.match(a, /Participa y gana/);
+  const g = sinMomentos(BloqueSorteos, { franja: "fondo", version: "viva", datos: { titulo: "Sorteo", premio: "Una torta", ganador: "Camila" } });
+  assert.match(g, /Ganó Camila\. ¡Felicitaciones!/);
+  assert.ok(!/Participa y gana/.test(g));
+});

@@ -14,3 +14,10 @@ export type { DatosBuzon, EnlacesBuzon, PropsBuzon } from "../bloques/BloqueBuzo
 export type { DatosEncuestas, EnlacesEncuestas, PropsEncuestas } from "../bloques/BloqueEncuestas";
 export type { DatosCinta, PropsCinta } from "../bloques/BloqueCinta";
 export type { DatosEnlaces, EnlaceBloque, PropsEnlaces } from "../bloques/BloqueEnlaces";
+// Tanda 2.
+export type { DatosEpisodios, EnlacesEpisodios, EpisodioBloque, PropsEpisodios } from "../bloques/BloqueEpisodios";
+export type { DatosSellos, EnlacesSellos, PropsSellos } from "../bloques/BloqueSellos";
+export type { TarjetaSellosProps } from "../bloques/TarjetaSellos";
+export type { DatosEventos, EnlacesEventos, EventoProximo, PropsEventos } from "../bloques/BloqueEventos";
+export type { DatosNovedades, EnlacesNovedades, EntradaBloque, PropsNovedades } from "../bloques/BloqueNovedades";
+export type { DatosSorteos, EnlacesSorteos, PropsSorteos } from "../bloques/BloqueSorteos";
