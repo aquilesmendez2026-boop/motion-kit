@@ -1,5 +1,6 @@
 // Los datos de muestra de cada bloque (la vista previa del panel, la vitrina y las comparaciones). Copiados una vez de
 // lamente-front/.superpowers/comparar-marco/casos.tsx (28-11): desde ahí, la fuente es motion-kit.
+// Todo en literales (sin llamar funciones al cargar el módulo): así, una página que no usa EJEMPLOS lo descarta.
 export const EJEMPLOS: Record<string, { datos: Record<string, unknown>; enlaces?: Record<string, unknown>}> = {
   // Tanda 1.
   cotizaciones: { datos: {}, enlaces: { cotizar: "/demo/cotizar" } },
@@ -46,4 +47,23 @@ export const EJEMPLOS: Record<string, { datos: Record<string, unknown>; enlaces?
     enlaces: { todas: "/demo/novedades", entrada: (id: string) => `/demo/novedades/${id}` },
   },
   sorteos: { datos: { titulo: "Sorteo de verano", premio: "Una torta de mil hojas", semilla: "demo" }, enlaces: { participar: "/demo/sorteo" } },
+  // Tanda 3.
+  galeria: { datos: { albumes: [{ albumId: "a1", titulo: "Local", fotos: [{ url: "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'300'%20height%3D'300'%3E%3Crect%20width%3D'300'%20height%3D'300'%20fill%3D'%23c7522a'%2F%3E%3C%2Fsvg%3E" }, { url: "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'300'%20height%3D'300'%3E%3Crect%20width%3D'300'%20height%3D'300'%20fill%3D'%23e5c185'%2F%3E%3C%2Fsvg%3E" }, { url: "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'300'%20height%3D'300'%3E%3Crect%20width%3D'300'%20height%3D'300'%20fill%3D'%2374a892'%2F%3E%3C%2Fsvg%3E" }, { url: "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'300'%20height%3D'300'%3E%3Crect%20width%3D'300'%20height%3D'300'%20fill%3D'%23008585'%2F%3E%3C%2Fsvg%3E" }, { url: "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'300'%20height%3D'300'%3E%3Crect%20width%3D'300'%20height%3D'300'%20fill%3D'%23004343'%2F%3E%3C%2Fsvg%3E" }, { url: "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'300'%20height%3D'300'%3E%3Crect%20width%3D'300'%20height%3D'300'%20fill%3D'%23fbf2c4'%2F%3E%3C%2Fsvg%3E" }] }], semilla: "demo" }, enlaces: { galeria: "/demo/galeria" } },
+  agenda: { datos: { calendarios: [{ calendarioId: "c1", nombre: "Cortes" }, { calendarioId: "c2", nombre: "Barba" }] }, enlaces: { reservar: "/demo/reservar", calendario: (id: string) => `/demo/reservar/${id}` } },
+  pedidos: { datos: {}, enlaces: { pedido: "/demo/pedido" } },
+  calendario: {
+    datos: { proximas: [{ titulo: "Feria del barrio", fecha: "2026-12-05", tipo: "evento" }, { titulo: "Cerrado por feriado", fecha: "2026-12-08", tipo: "cerrado" }] },
+    enlaces: { calendario: "/demo/calendario" },
+  },
+  ubicacion: { datos: { direccion: "Av. Italia 1234, Providencia", mapsUrl: "https://maps.google.com/?q=x", horario: "Lunes a sábado, 8:00 a 20:00" } },
+  clases: {
+    datos: {
+      sesiones: [
+        { claseId: "c1", nombre: "Yoga", hora: "09:00", fecha: "2026-11-25", libres: 3, espera: "no" },
+        { claseId: "c2", nombre: "Pilates", hora: "19:00", fecha: "2026-11-26", libres: 0, espera: "abierta" },
+      ],
+      hoy: "2026-11-25",
+    },
+    enlaces: { horario: "/demo/clases" },
+  },
 };

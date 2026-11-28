@@ -69,6 +69,7 @@ a.mk-bq-ver:hover{text-decoration:underline}
 .mk-bq-ejemplo{margin:0;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.025em;text-align:center;color:${SUAVE}}
 .mk-bq-boton{display:flex;align-items:center;justify-content:center;gap:.5rem;padding-block:.75rem;border-radius:${esquina("xl", ".75rem")};background:${ACENTO};color:${SOBRE_ACENTO};font-weight:600;text-decoration:none}
 .mk-bq-boton:hover{opacity:.9;text-decoration:none}
+.mk-marco[data-franja=acento] .mk-bq-boton[data-invertir]{background:${SOBRE_ACENTO};color:${ACENTO}}
 .mk-bq-boton:focus-visible{outline:2px solid ${SOBRE_ACENTO};outline-offset:2px;box-shadow:0 0 0 4px ${ACENTO}}
 `);
 
@@ -103,11 +104,12 @@ export function MarcaEjemplo({ texto = "Ejemplo" }: { texto?: string }) {
 }
 
 /** El botón lleno de acento de los bloques de botón (buzón, cotizaciones, encuestas…). */
-export function BotonBloque({ enlace, ejemplo, icono, children }: { enlace?: Enlace; ejemplo?: boolean; icono?: ReactNode; children: ReactNode }) {
+/** `invertirEnAcento`: sobre la franja de acento, el botón va en el color sobre el acento (como el del calendario). */
+export function BotonBloque({ enlace, ejemplo, icono, invertirEnAcento, children }: { enlace?: Enlace; ejemplo?: boolean; icono?: ReactNode; invertirEnAcento?: boolean; children: ReactNode }) {
   useEstilosBloques();
   const { as: Como, props } = enlaceDe(enlace, ejemplo);
   return (
-    <Como className="mk-bq-boton" {...props}>
+    <Como className="mk-bq-boton" data-invertir={invertirEnAcento ? "" : undefined} {...props}>
       {icono}
       {children}
     </Como>

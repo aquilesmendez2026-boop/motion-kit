@@ -24,3 +24,14 @@ export { BloqueSorteos, TEXTOS_SORTEOS } from "../bloques/BloqueSorteos";
 export { TarjetaSellos } from "../bloques/TarjetaSellos";
 export { VerTodos } from "../bloques/comun";
 export * from "../bloques/fechas";
+
+// Tanda 3.
+export { BloqueGaleria, TEXTOS_GALERIA } from "../bloques/BloqueGaleria";
+export { BloqueAgenda, TEXTOS_AGENDA } from "../bloques/BloqueAgenda";
+export { BloquePedidos, TEXTOS_PEDIDOS } from "../bloques/BloquePedidos";
+export { BloqueCalendario, TEXTOS_CALENDARIO } from "../bloques/BloqueCalendario";
+export { BloqueUbicacion, TEXTOS_UBICACION } from "../bloques/BloqueUbicacion";
+export { BloqueClases, TEXTOS_CLASES } from "../bloques/BloqueClases";
+export { cuposLegible } from "../bloques/BloqueClases";
+export { ParAntesDespues, paresDe, nombreDelPar } from "../bloques/ParAntesDespues";
+export { BotonResenaGoogle, esLinkResenaGoogle } from "../bloques/BotonResenaGoogle";

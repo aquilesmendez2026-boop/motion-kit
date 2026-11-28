@@ -221,3 +221,95 @@ test("tanda 2: sorteos invita a participar o, con ganador, lo felicita (sin el e
   assert.match(g, /Ganó Camila\. ¡Felicitaciones!/);
   assert.ok(!/Participa y gana/.test(g));
 });
+
+// ── Tanda 3: galería, agenda, pedidos, calendario, ubicación y clases ────────────────────────────────────────────────
+import { BloqueGaleria, paresDe } from "../src/bloques/BloqueGaleria";
+import { BloqueAgenda } from "../src/bloques/BloqueAgenda";
+import { BloquePedidos } from "../src/bloques/BloquePedidos";
+import { BloqueCalendario } from "../src/bloques/BloqueCalendario";
+import { BloqueUbicacion } from "../src/bloques/BloqueUbicacion";
+import { BloqueClases, cuposLegible } from "../src/bloques/BloqueClases";
+import { esLinkResenaGoogle } from "../src/bloques/BotonResenaGoogle";
+
+const fotos = (n: number, pref = "f") => Array.from({ length: n }, (_, i) => ({ url: `https://x/${pref}${i}.jpg` }));
+
+test("tanda 3: galería, hasta 6 fotos (portadas primero) y el primer par «antes y después» arriba; sin fotos, nada", () => {
+  const albumes = [{ albumId: "a", titulo: "A", fotos: fotos(5, "a") }, { albumId: "b", titulo: "B", fotos: fotos(3, "b") }];
+  cadaVersion("galeria", BloqueGaleria, { datos: { albumes }, enlaces: { galeria: "/x/galeria" } });
+  const a = html(h(BloqueGaleria, { franja: "fondo", datos: { albumes }, enlaces: { galeria: "/x/galeria" } }));
+  const urls = [...a.matchAll(/src="https:\/\/x\/([ab]\d)\.jpg"/g)].map((m) => m[1]);
+  assert.deepEqual(urls, ["a0", "b0", "a1", "a2", "a3", "a4"]);
+  assert.match(a, /href="\/x\/galeria"[^>]*>Ver galería</);
+  const conPar = html(h(BloqueGaleria, { franja: "fondo", datos: { albumes: [{ albumId: "p", titulo: "P", antesDespues: true, fotos: [{ url: "https://x/1.jpg", pie: "Corte" }, { url: "https://x/2.jpg" }] }] } }));
+  assert.match(conPar, /aria-label="Antes y después: Corte"/);
+  assert.match(conPar, />Antes</);
+  assert.equal(html(h(BloqueGaleria, { franja: "fondo", datos: { albumes: [] } })), "");
+  assert.deepEqual(paresDe(fotos(3)).suelta, { url: "https://x/f2.jpg" });
+});
+
+test("tanda 3: agenda, un botón o un calendario por tarjeta; sin calendarios, nada", () => {
+  const calendarios = [{ calendarioId: "c1", nombre: "Cortes", descripcion: "30 min" }, { calendarioId: "c2", nombre: "Barba" }];
+  const enlaces = { reservar: "/x/reservar", calendario: (id: string) => `/x/reservar/${id}` };
+  cadaVersion("agenda", BloqueAgenda, { datos: { calendarios }, enlaces });
+  assert.match(html(h(BloqueAgenda, { franja: "fondo", version: "boton", datos: { calendarios }, enlaces })), /href="\/x\/reservar"[^>]*>.*Reservar hora/);
+  const c = html(h(BloqueAgenda, { franja: "fondo", version: "calendarios", datos: { calendarios }, enlaces }));
+  assert.match(c, /href="\/x\/reservar\/c1"/);
+  assert.match(c, /30 min/);
+  assert.equal(html(h(BloqueAgenda, { franja: "fondo", datos: { calendarios: [] } })), "");
+});
+
+test("tanda 3: pedidos, el botón con su aviso, o destacado con el estado", () => {
+  cadaVersion("pedidos", BloquePedidos, { datos: {}, enlaces: { pedido: "/x/pedido" } });
+  const b = html(h(BloquePedidos, { franja: "fondo", datos: { aviso: "Cerrado ahora · abrimos a las 19:00" }, enlaces: { pedido: "/x/pedido" } }));
+  assert.match(b, /Haz tu pedido/);
+  assert.match(b, /Cerrado ahora · abrimos a las 19:00/);
+  const d = html(h(BloquePedidos, { franja: "acento", version: "destacado", datos: { abierto: true }, enlaces: { pedido: "/x/pedido" } }));
+  assert.match(d, /<h2[^>]*>Pide en línea<\/h2>/);
+  assert.match(d, /Abierto ahora/);
+  assert.match(d, /data-boton=""/);
+});
+
+test("tanda 3: calendario, las 5 próximas en orden, el cerrado tachado, y un texto si no hay nada", () => {
+  const proximas = [
+    { titulo: "C", fecha: "2026-12-08", tipo: "cerrado" as const },
+    { titulo: "A", fecha: "2026-12-05", hora: "18:00", tipo: "evento" as const },
+    ...Array.from({ length: 5 }, (_, i) => ({ titulo: `Z${i}`, fecha: "2026-12-20", tipo: "actividad" as const })),
+  ];
+  cadaVersion("calendario", BloqueCalendario, { datos: { proximas }, enlaces: { calendario: "/x/calendario" } });
+  const a = html(h(BloqueCalendario, { franja: "fondo", datos: { proximas }, enlaces: { calendario: "/x/calendario" } }));
+  assert.equal((a.match(/<li/g) ?? []).length, 5);
+  assert.ok(a.indexOf(">A<") < a.indexOf(">C<"));
+  assert.match(a, /data-tipo="cerrado"/);
+  assert.match(a, />Todo el día</);
+  assert.match(a, />Evento</);
+  assert.match(html(h(BloqueCalendario, { franja: "fondo", datos: { proximas: [] } })), /No hay nada próximo por ahora\./);
+});
+
+test("tanda 3: ubicación, dirección con su mapa, horario y la reseña de Google (solo con un link válido)", () => {
+  const datos = { direccion: "Av. Italia 1234", mapsUrl: "https://maps.google.com/?q=x", horario: "Lunes a sábado\n8 a 20" };
+  cadaVersion("ubicacion", BloqueUbicacion, { datos });
+  const a = html(h(BloqueUbicacion, { franja: "fondo", datos: { ...datos, resenaGoogle: "https://g.page/r/abcd/review" } }));
+  assert.match(a, /href="https:\/\/maps\.google\.com\/\?q=x"/);
+  assert.match(a, /Déjanos tu reseña en Google/);
+  assert.ok(!/reseña en Google/.test(html(h(BloqueUbicacion, { franja: "fondo", datos: { ...datos, resenaGoogle: "https://otra.cl" } }))));
+  assert.match(html(h(BloqueUbicacion, { franja: "fondo", version: "tarjeta", datos })), /Cómo llegar/);
+  assert.equal(html(h(BloqueUbicacion, { franja: "fondo", datos: {} })), "");
+  assert.equal(esLinkResenaGoogle("https://search.google.com/local/writereview?placeid=ChIJ1234567890abcdefghij"), true);
+});
+
+test("tanda 3: clases de hoy y de mañana con sus cupos; sin clases, un texto", () => {
+  const sesiones = [
+    { claseId: "c1", nombre: "Yoga", hora: "09:00", fecha: "2026-11-25", libres: 3, espera: "no" as const, profesor: "Ana" },
+    { claseId: "c2", nombre: "Pilates", hora: "19:00", fecha: "2026-11-26", libres: 0, espera: "abierta" as const },
+    { claseId: "c3", nombre: "Lejos", hora: "19:00", fecha: "2026-11-30", libres: 2, espera: "no" as const },
+  ];
+  cadaVersion("clases", BloqueClases, { datos: { sesiones, hoy: "2026-11-25" }, enlaces: { horario: "/x/clases" } });
+  const a = html(h(BloqueClases, { franja: "fondo", datos: { sesiones, hoy: "2026-11-25" }, enlaces: { horario: "/x/clases" } }));
+  assert.match(a, />Hoy</);
+  assert.match(a, />Mañana</);
+  assert.match(a, /Con Ana/);
+  assert.match(a, /Lleno · lista de espera/);
+  assert.ok(!/Lejos/.test(a));
+  assert.deepEqual([cuposLegible({ libres: 1, espera: "no" }), cuposLegible({ libres: 0, espera: "llena" })], ["Queda 1", "Lleno"]);
+  assert.match(html(h(BloqueClases, { franja: "fondo", datos: { sesiones: [], hoy: "2026-11-25" } })), /No hay clases hoy ni mañana\./);
+});

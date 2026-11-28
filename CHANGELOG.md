@@ -1,5 +1,26 @@
 # Cambios
 
+## 0.13.0 (28-11-2026)
+
+Los bloques de la página en motion-kit, tanda 3 de 6.
+
+- **Bloques:** `galeria` (con `ParAntesDespues` y `paresDe`), `agenda`, `pedidos`, `calendario`, `ubicacion` (con
+  `BotonResenaGoogle`) y `clases`, con todas sus versiones de hoy.
+  - **Se ven igual:** 1008 casos de las tandas 1 a 3 quedan bajo el 0,5 % en 1280 y 390 px. En «rústico», los que pasan el
+    umbral son las diferencias a propósito.
+  - **Los enlaces que dependen de un id** van como función: `enlaces.calendario(id)` en agenda.
+- **`BotonBloque`** suma `invertirEnAcento`: sobre la franja de acento va en el color sobre el acento, como el del
+  calendario.
+- **Diferencias a propósito:**
+  - el enlace de la dirección en ubicación mide 44 px de toque, sin mover nada;
+  - en la franja de acento, la etiqueta y la rayita del encabezado se ven (en «rústico» eso pasa el 0,5 % en los bloques
+    chicos).
+- **`LoMasPedido`** no es parte del bloque de pedidos: es una franja aparte que lee las listas de precios. Va en la tanda
+  5, con precios.
+- **Topes:**
+  - galería 8,7, agenda 9,8, pedidos 9,9, calendario 10,2, ubicación 10,1 y clases 10,2;
+  - `bloques` 2,9 y `bloques-todos` 30,9.
+
 ## 0.12.0 (28-11-2026)
 
 Los bloques de la página en motion-kit, tanda 2 de 6.

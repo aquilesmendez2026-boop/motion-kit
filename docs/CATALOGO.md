@@ -1474,6 +1474,7 @@ Los 22 bloques de la página pública de La Mente salen de `motion-kit/bloques` 
 - **Tandas:**
   - **v0.11.0:** cotizaciones, buzón, encuestas, cinta y enlaces. 288 casos bajo el 0,5 %.
   - **v0.12.0:** episodios, sellos, eventos, novedades y sorteos. Con la tanda 1, 576 casos bajo el 0,5 %.
+  - **v0.13.0:** galería, agenda, pedidos, calendario, ubicación y clases. Con las anteriores, 1008 casos bajo el 0,5 %.
 - **Lo que sigue:** las versiones nuevas y los bloques de cba y Ni Tan Mal (`docs/superpowers/specs/2026-11-28-inventario-cba-nitanmal.md`).
 
 ## Regla de los contratos (28-11-2026)

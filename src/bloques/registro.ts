@@ -9,6 +9,12 @@ import type { PropsSellos } from "./BloqueSellos";
 import type { PropsEventos } from "./BloqueEventos";
 import type { PropsNovedades } from "./BloqueNovedades";
 import type { PropsSorteos } from "./BloqueSorteos";
+import type { PropsGaleria } from "./BloqueGaleria";
+import type { PropsAgenda } from "./BloqueAgenda";
+import type { PropsPedidos } from "./BloquePedidos";
+import type { PropsCalendario } from "./BloqueCalendario";
+import type { PropsUbicacion } from "./BloqueUbicacion";
+import type { PropsClases } from "./BloqueClases";
 
 export interface PropsPorTipo {
   cotizaciones: PropsCotizaciones;
@@ -21,4 +27,10 @@ export interface PropsPorTipo {
   eventos: PropsEventos;
   novedades: PropsNovedades;
   sorteos: PropsSorteos;
+  galeria: PropsGaleria;
+  agenda: PropsAgenda;
+  pedidos: PropsPedidos;
+  calendario: PropsCalendario;
+  ubicacion: PropsUbicacion;
+  clases: PropsClases;
 }

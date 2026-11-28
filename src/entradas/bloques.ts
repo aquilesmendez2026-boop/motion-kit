@@ -21,3 +21,11 @@ export type { TarjetaSellosProps } from "../bloques/TarjetaSellos";
 export type { DatosEventos, EnlacesEventos, EventoProximo, PropsEventos } from "../bloques/BloqueEventos";
 export type { DatosNovedades, EnlacesNovedades, EntradaBloque, PropsNovedades } from "../bloques/BloqueNovedades";
 export type { DatosSorteos, EnlacesSorteos, PropsSorteos } from "../bloques/BloqueSorteos";
+// Tanda 3.
+export type { AlbumBloque, DatosGaleria, EnlacesGaleria, PropsGaleria } from "../bloques/BloqueGaleria";
+export type { FotoConPie, ParDeFotos } from "../bloques/ParAntesDespues";
+export type { CalendarioBloque, DatosAgenda, EnlacesAgenda, PropsAgenda } from "../bloques/BloqueAgenda";
+export type { DatosPedidos, EnlacesPedidos, PropsPedidos } from "../bloques/BloquePedidos";
+export type { DatosCalendario, EnlacesCalendario, ProximaBloque, PropsCalendario } from "../bloques/BloqueCalendario";
+export type { DatosUbicacion, PropsUbicacion } from "../bloques/BloqueUbicacion";
+export type { DatosClases, EnlacesClases, SesionBloque, PropsClases } from "../bloques/BloqueClases";
