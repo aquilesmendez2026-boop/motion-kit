@@ -1,6 +1,6 @@
 // Aplicar un tema del catálogo: sus variables `--mk-*` (todas: lo que el tema no define va como «initial», así cada
 // pieza usa su respaldo y se corta lo que viene de afuera, por ejemplo la vista previa de la página dentro del panel).
-import { RITMOS } from "../interfaz/tema";
+import { variablesDe } from "./variables";
 import { PALETAS, TEMAS } from "./datos";
 import type { Colores, Lado, Para, Tema } from "./tipos";
 
@@ -46,21 +46,7 @@ export const adornosDe = (id: string | undefined, para: Para): string[] => lado(
 export function variablesDeTema(id: string | undefined, { para, paleta, oscuro = false }: { para: Para; paleta?: string; oscuro?: boolean }): Record<string, string> {
   const t = buscarTema(id, para);
   const l = lado(t, para);
-  const out: Record<string, string> = Object.fromEntries(VARIABLES_TEMA.map((v) => [v, "initial"]));
   // Una paleta que el catálogo aún no tiene (el backend puede sumarla antes) cae a la del tema.
   const pal = PALETAS.find((p) => p.id === paleta) ?? PALETAS.find((p) => p.id === t.paleta);
-  const colores: Partial<Colores> = { ...(paleta || !l.colores ? pal?.colores : undefined), ...(paleta ? {} : l.colores), ...(oscuro ? t.oscuro : undefined) };
-  for (const c of COLORES) if (colores[c]) out[`--mk-${kebab(c)}`] = colores[c]!;
-  for (const f of FORMAS) if (l.forma?.[f]) out[`--mk-${kebab(f)}`] = l.forma[f]!;
-  for (const le of LETRAS) if (l.letra?.[le]) out[`--mk-${kebab(le)}`] = l.letra[le]!;
-  if (l.letra?.peso) out["--mk-titulo-peso"] = String(l.letra.peso);
-  if (l.letra?.espaciado) out["--mk-titulo-espaciado"] = l.letra.espaciado;
-  if (l.letra?.mayusculas) out["--mk-titulo-mayusculas"] = "uppercase";
-  if (l.letra?.brillo) out["--mk-titulo-brillo"] = "1";
-  if (l.ritmo) {
-    out["--mk-ritmo-tiempo"] = String(RITMOS[l.ritmo].tiempo);
-    out["--mk-ritmo-fuerza"] = String(RITMOS[l.ritmo].fuerza);
-  }
-  for (const [d, v] of Object.entries(l.detalle ?? {})) out[`--mk-${d}`] = v;
-  return out;
+  return variablesDe(t, { para, paleta: paleta || !l.colores ? pal : undefined, oscuro, cortar: VARIABLES_TEMA });
 }

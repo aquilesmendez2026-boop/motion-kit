@@ -151,6 +151,11 @@ precargarBloques(["buzon"]).then(() =>
   createRoot(document.getElementById("raiz")!).render(<Bloque tipo={"buzon" as never} franja="fondo" datos={{}} />),
 );
 `);
+writeFileSync(join(P, "pagina-variables.tsx"), `
+import { variablesDe } from "motion-kit/variables";
+
+console.log(variablesDe({ id: "x", nombre: "X", para: ["pagina"], colores: { acento: "#123456" } }, { para: "pagina" }));
+`);
 writeFileSync(join(P, "panel-completo.tsx"), `
 import { createRoot } from "react-dom/client";
 import { Cargando, SubirImagen, ToastProvider, useToast } from "motion-kit/interfaz";
@@ -339,6 +344,16 @@ const perezososB = Object.keys(salidasB).filter((f) => !alCargarB.has(f) && f.en
 ok(perezososB.some((f) => Object.keys(salidasB[f].inputs).some((i) => /\/BloqueBuzon-[^/]*\.js$/.test(i))), "el buzón se baja aparte, en su propio pedazo");
 const pesoB = gzipSync([...alCargarB].map((f) => readFileSync(join(P, f), "utf8")).join(""), { level: 9 }).length / 1000;
 ok(pesoB < 2, `una página con bloques pesa ${pesoB.toFixed(1)} KB comprimidos al cargar, sin los bloques (menos de 2)`);
+
+// 14. variablesDe (motion-kit/variables): las variables de un tema sin los datos de los temas.
+const vars = await build({
+  entryPoints: [join(P, "pagina-variables.tsx")], absWorkingDir: P, bundle: true, format: "esm", minify: true, write: false,
+  external: ["react", "react-dom", "react/jsx-runtime"], logLevel: "error",
+});
+const textoVars = vars.outputFiles[0].text;
+ok(!/Hamburguesería|Clásica|Bosque/.test(textoVars), "motion-kit/variables no trae los datos de los temas");
+const pesoVars = gzipSync(textoVars, { level: 9 }).length / 1000;
+ok(pesoVars < 1.5, `variablesDe pesa ${pesoVars.toFixed(1)} KB comprimidos (menos de 1,5)`);
 
 console.log(fallos ? `\n${fallos} fallas` : "\ntodo bien");
 process.exit(fallos ? 1 : 0);

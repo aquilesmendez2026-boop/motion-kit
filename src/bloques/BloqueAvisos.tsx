@@ -4,7 +4,7 @@
 // bloques/BloqueAvisos.tsx.
 import { useState, type HTMLAttributes } from "react";
 import { useStyles } from "../utils/styles";
-import { ACENTO, BORDE, FONDO, SOBRE_ACENTO, SUPERFICIE, TEXTO, versionDe } from "./comun";
+import { ACENTO, BORDE, FONDO, REDONDA, SOBRE_ACENTO, SUPERFICIE, TEXTO, versionDe } from "./comun";
 import { ConVida } from "./ConVida";
 import { Icono, icoCerrar } from "./iconos";
 import type { Enlace } from "./tipos";
@@ -37,7 +37,7 @@ const estilos = () =>
 .mk-bq-aviso-fila{display:flex;align-items:center;justify-content:center;gap:.75rem;max-width:60rem;margin-inline:auto}
 .mk-bq-aviso-texto{flex:1;margin:0;text-align:center;font-weight:600;overflow-wrap:anywhere}
 .mk-bq-aviso-texto a{display:inline-block;box-sizing:border-box;min-height:44px;margin-inline-start:.5rem;padding-block:12px;margin-block:-12px;font-weight:700;color:inherit;text-decoration:underline}
-.mk-bq-aviso-cerrar{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;box-sizing:content-box;width:2rem;height:2rem;padding:.375rem;margin:-.375rem;border:0;border-radius:9999px;background:transparent;color:inherit;cursor:pointer}
+.mk-bq-aviso-cerrar{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;box-sizing:content-box;width:2rem;height:2rem;padding:.375rem;margin:-.375rem;border:0;border-radius:${REDONDA};background:transparent;color:inherit;cursor:pointer}
 .mk-bq-aviso-cerrar:hover{opacity:.7}
 .mk-bq-aviso-cerrar:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
 `);

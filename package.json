@@ -68,6 +68,11 @@
       "import": "./dist/marco.js",
       "require": "./dist/marco.cjs"
     },
+    "./variables": {
+      "types": "./dist/entradas/variables.d.ts",
+      "import": "./dist/variables.js",
+      "require": "./dist/variables.cjs"
+    },
     "./bloques": {
       "types": "./dist/entradas/bloques.d.ts",
       "import": "./dist/bloques.js",

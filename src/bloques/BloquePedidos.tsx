@@ -3,7 +3,7 @@
 // al otro; en el teléfono, uno debajo del otro). Del front: bloques/BloquePedidos.tsx.
 import { MarcoBloque } from "../pagina/MarcoBloque";
 import { useStyles } from "../utils/styles";
-import { ACENTO, BotonBloque, EncabezadoSeccion, FUENTE_TITULO, MD, MarcaEjemplo, RADIO_BOTON, SOBRE_ACENTO, SUAVE, claseBloque, enlaceDe, useEstilosBloques, versionDe } from "./comun";
+import { ACENTO, BotonBloque, EncabezadoSeccion, FUENTE_TITULO, MD, MarcaEjemplo, RADIO_BOTON, REDONDA, SOBRE_ACENTO, SUAVE, claseBloque, enlaceDe, useEstilosBloques, versionDe } from "./comun";
 import { Llamado } from "./ConVida";
 import { Icono, icoBolsa } from "./iconos";
 import type { Enlace, PropsBloque } from "./tipos";
@@ -37,7 +37,7 @@ ${MD}{.mk-bq-destacado{padding-block:1rem}}
 .mk-bq-destacado-frase{font-size:1rem;opacity:.9}
 ${MD}{.mk-bq-destacado :where(h2){font-size:3rem}.mk-bq-destacado-frase{font-size:1.125rem}}
 .mk-bq-destacado-estado{display:flex;align-items:center;gap:.5rem;margin-top:.25rem!important;font-size:.875rem;font-weight:600}
-.mk-bq-destacado-punto{width:.5rem;height:.5rem;border-radius:9999px;background:currentColor;opacity:.5}
+.mk-bq-destacado-punto{width:.5rem;height:.5rem;border-radius:${REDONDA};background:currentColor;opacity:.5}
 .mk-bq-destacado-punto[data-abierto]{opacity:1}
 .mk-bq-destacado-boton{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;gap:.5rem;padding:1rem 2rem;border-radius:${RADIO_BOTON};background:${SOBRE_ACENTO};color:${ACENTO};font-size:1.125rem;font-weight:700;text-decoration:none}
 .mk-bq-destacado-boton:hover{opacity:.9;text-decoration:none}

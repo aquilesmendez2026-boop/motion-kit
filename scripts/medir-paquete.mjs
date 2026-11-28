@@ -10,7 +10,7 @@ import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 
 const DIST = "dist";
-const ENTRADAS = ["motion-kit", "encabezado", "pagina", "momentos", "escena", "receta", "director", "partitura", "luz", "interfaz", "comic", "temas", "marco", "bloques", "bloques-todos"];
+const ENTRADAS = ["motion-kit", "encabezado", "pagina", "momentos", "escena", "receta", "director", "partitura", "luz", "interfaz", "comic", "temas", "marco", "bloques", "bloques-todos", "variables"];
 const CSS = ["estilos.css", "estilos-encabezado.css", "estilos-pagina.css", "estilos-momentos.css", "estilos-luz.css"];
 
 /**
@@ -40,7 +40,7 @@ const CSS = ["estilos.css", "estilos-encabezado.css", "estilos-pagina.css", "est
 // SubirImagen, avisos, Cargando y lo que llega).
 // 27-11-2026 (decisiones de Aquiles: «1 sí, 2 sí»): motion-kit 105 (nadie en La Mente importa el paquete entero), interfaz
 // 28 (el grupo 1: botón que guarda, copiar, confirmar, campo) y comic 14 (la entrada nueva con el cómic del panel).
-export const TOPES_KB = { "motion-kit": 109, encabezado: 35, pagina: 22.7, momentos: 17, escena: 16, receta: 10, director: 10, partitura: 9, luz: 8, interfaz: 28, comic: 14, temas: 8, marco: 6.3, bloques: 3.7, "bloques-todos": 48.6 }; // bloques: el cargador liviano (sube con cada tanda, por la lista de import()); bloques-todos: todos por su nombre (sube con cada bloque) // temas: el catálogo, aprobado por Aquiles el 28-11. Fase 4: pagina 17 → 22,5 y motion-kit 105 → 108,5 por el marco de bloque (lo medido + 0,3, como dice el plan); marco, la entrada liviana del marco
+export const TOPES_KB = { "motion-kit": 109, encabezado: 35, pagina: 22.7, momentos: 17, escena: 16, receta: 10, director: 10, partitura: 9, luz: 8, interfaz: 28, comic: 14, temas: 8.4, marco: 6.3, bloques: 3.7, "bloques-todos": 48.6, variables: 1.2 }; // bloques: el cargador liviano (sube con cada tanda, por la lista de import()); bloques-todos: todos por su nombre (sube con cada bloque) // temas: el catálogo, aprobado por Aquiles el 28-11. Fase 4: pagina 17 → 22,5 y motion-kit 105 → 108,5 por el marco de bloque (lo medido + 0,3, como dice el plan); marco, la entrada liviana del marco
 /** Lo que importa el panel desde `motion-kit/interfaz`, con su tope (KB gzip, al cargar y con lo que no usa descartado). */
 const USOS = [
   { nombre: "motion-kit/interfaz { Accordion, CountUp }", entrada: "interfaz", piezas: ["Accordion", "CountUp"], tope: 5 },

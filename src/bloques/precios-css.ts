@@ -1,5 +1,5 @@
 // El CSS del bloque de precios (sus nueve versiones). Perezoso, como todo el de motion-kit.
-import { ACENTO, BORDE, FONDO, FUENTE_TITULO, MD, RADIO_BOTON, SOBRE_ACENTO, SUPERFICIE, TEXTO, esquina } from "./comun";
+import { ACENTO, BORDE, FONDO, FUENTE_TITULO, MD, RADIO_BOTON, REDONDA, SOBRE_ACENTO, SUPERFICIE, TEXTO, esquina } from "./comun";
 
 const tarjeta = (pct: number, fondo: string) => `color-mix(in srgb,${ACENTO} ${pct}%,${fondo})`;
 
@@ -49,7 +49,7 @@ a.mk-bq-pr-grande:hover{opacity:.94}
 ${MD}{.mk-bq-pr-iconos{gap:2rem}}
 .mk-bq-pr-app{display:flex;flex-direction:column;align-items:center;gap:.5rem;width:6.5rem;color:${TEXTO}}
 a.mk-bq-pr-app:hover{color:${ACENTO}}
-.mk-bq-pr-circulo{display:flex;align-items:center;justify-content:center;width:4.5rem;height:4.5rem;border:1px solid ${BORDE};border-radius:9999px;background:${tarjeta(14, SUPERFICIE)};color:${ACENTO}}
+.mk-bq-pr-circulo{display:flex;align-items:center;justify-content:center;width:4.5rem;height:4.5rem;border:1px solid ${BORDE};border-radius:${REDONDA};background:${tarjeta(14, SUPERFICIE)};color:${ACENTO}}
 .mk-marco[data-franja=superficie] .mk-bq-pr-circulo{background:${tarjeta(14, FONDO)}}
 .mk-bq-pr-app p{margin:0;font-size:.875rem;font-weight:600;text-align:center}
 .mk-bq-pr-tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),20rem));justify-content:center;gap:1rem}

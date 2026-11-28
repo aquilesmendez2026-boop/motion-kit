@@ -53,7 +53,8 @@ test("bloques: ConVida dibuja el respaldo si motion-kit/momentos no carga", () =
 });
 
 test("bloques: nada en src/bloques trae Chakra ni lucide-react", () => {
-  for (const f of readdirSync("src/bloques")) {
+  for (const f of readdirSync("src/bloques", { recursive: true }) as string[]) {
+    if (!/\.tsx?$/.test(f)) continue;
     const t = readFileSync(`src/bloques/${f}`, "utf8");
     assert.ok(!/@chakra-ui|lucide-react/.test(t.replace(/\/\/.*$/gm, "")), f);
   }
