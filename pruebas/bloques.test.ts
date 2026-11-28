@@ -313,3 +313,74 @@ test("tanda 3: clases de hoy y de mañana con sus cupos; sin clases, un texto", 
   assert.deepEqual([cuposLegible({ libres: 1, espera: "no" }), cuposLegible({ libres: 0, espera: "llena" })], ["Queda 1", "Lleno"]);
   assert.match(html(h(BloqueClases, { franja: "fondo", datos: { sesiones: [], hoy: "2026-11-25" } })), /No hay clases hoy ni mañana\./);
 });
+
+// ── Tanda 4: reseñas, avisos, contacto y secciones ───────────────────────────────────────────────────────────────────
+import { BloqueResenas, promedioLegible, totalLegible } from "../src/bloques/BloqueResenas";
+import { BloqueAvisos } from "../src/bloques/BloqueAvisos";
+import { BloqueContacto, enlacesDeContacto, numeroLegible } from "../src/bloques/BloqueContacto";
+import { BloqueSecciones } from "../src/bloques/BloqueSecciones";
+
+test("tanda 4: reseñas, el promedio con coma, las estrellas, hasta 3 tarjetas y el botón", () => {
+  const resenas = [1, 2, 3, 4].map((i) => ({ resenaId: `r${i}`, creado: "2026-11-20", estrellas: 5 - (i % 2), nombre: `N${i}`, texto: `T${i}` }));
+  cadaVersion("resenas", BloqueResenas, { datos: { promedio: 4.6, total: 3, resenas }, enlaces: { resenas: "/x/resenas" } });
+  const a = html(h(BloqueResenas, { franja: "fondo", datos: { promedio: 4.6, total: 3, resenas }, enlaces: { resenas: "/x/resenas" } }));
+  assert.match(a, />4,6</);
+  assert.match(a, /aria-label="4,6 de 5 estrellas"/);
+  assert.match(a, /3 reseñas/);
+  assert.equal((a.match(/data-mk-parte="tarjeta"/g) ?? []).length, 3);
+  assert.match(a, /Ver todas y dejar la tuya/);
+  const vacia = html(h(BloqueResenas, { franja: "fondo", datos: { promedio: null, total: 0, resenas: [] } }));
+  assert.match(vacia, /Sé el primero en dejar una reseña\./);
+  assert.match(vacia, /Dejar una reseña/);
+  assert.deepEqual([promedioLegible(4), totalLegible(1), totalLegible(1200)], ["4,0", "1 reseña", "1.200 reseñas"]);
+});
+
+test("tanda 4: avisos, una franja que se cierra y avisa a quien la usa; sin aviso, nada", () => {
+  const aviso = { avisoId: "a1", texto: "Hoy cerramos a las 18:00", tono: "importante" as const, hasta: "2026-12-01" };
+  cadaVersion("avisos", BloqueAvisos, { datos: { aviso } });
+  const a = html(h(BloqueAvisos, { datos: { aviso }, enlaces: { verMas: "/x/reservar" } }));
+  assert.match(a, /<aside[^>]*aria-label="Aviso"/);
+  assert.match(a, /data-tono="importante"/);
+  assert.match(a, /href="\/x\/reservar"[^>]*>Ver más</);
+  assert.match(a, /aria-label="Cerrar aviso"/);
+  assert.equal(html(h(BloqueAvisos, { datos: { aviso: null } })), "");
+  assert.ok(!/href=/.test(html(h(BloqueAvisos, { datos: { aviso }, enlaces: { verMas: "/x" }, ejemplo: true }))));
+});
+
+test("tanda 4: contacto, los canales en orden con su enlace y el número legible; sin ninguno, nada", () => {
+  const contacto = { correo: "hola@x.cl", whatsapp: "+56912345678", instagram: "cafe", telefono: "+56222222222" };
+  cadaVersion("contacto", BloqueContacto, { datos: contacto });
+  const e = enlacesDeContacto(contacto);
+  assert.deepEqual(e.map((x) => x.tipo), ["whatsapp", "instagram", "telefono", "correo"]);
+  assert.equal(e[0].href, "https://wa.me/56912345678");
+  const p = html(h(BloqueContacto, { franja: "fondo", version: "partido", datos: contacto }));
+  assert.match(p, /\+56 9 1234 5678/);
+  assert.match(p, /@cafe/);
+  assert.match(p, /href="mailto:hola@x\.cl"/);
+  assert.equal(numeroLegible("+56322123456"), "+56 32 212 3456");
+  assert.equal(html(h(BloqueContacto, { franja: "fondo", datos: {} })), "");
+});
+
+test("tanda 4: secciones, preguntas en acordeón, equipo con inicial, pasos numerados y texto en párrafos", () => {
+  const secciones = [
+    { seccionId: "s1", titulo: "Preguntas", tipo: "preguntas" as const, items: [{ pregunta: "¿Abren?", respuesta: "Sí.\n\nTodos los días." }] },
+    { seccionId: "s2", titulo: "Equipo", tipo: "equipo" as const, items: [{ nombre: "ana", cargo: "Barista" }] },
+    { seccionId: "s3", titulo: "Cómo", tipo: "pasos" as const, items: [{ titulo: "Elige" }, { titulo: "Paga" }] },
+    { seccionId: "s4", titulo: "Info", tipo: "texto" as const, texto: "Uno.\n\nDos." },
+  ];
+  cadaVersion("secciones", BloqueSecciones, { datos: { secciones } });
+  const a = html(h(BloqueSecciones, { franja: "fondo", datos: { secciones } }));
+  assert.match(a, /<details/);
+  assert.match(a, /<summary/);
+  assert.match(a, /aria-hidden="true"[^>]*>A</);
+  assert.match(a, />01</);
+  assert.match(a, />02</);
+  assert.equal((a.match(/data-mk-parte="linea"/g) ?? []).length, 4, "dos párrafos de la respuesta y dos del texto");
+  assert.match(a, /id="s1"/);
+  assert.equal(html(h(BloqueSecciones, { franja: "fondo", datos: { secciones: [] } })), "");
+});
+
+test("tanda 4: el aviso no pasa al <aside> lo del marco que trae Bloque (franja, portada, ajustes)", () => {
+  const a = html(h(BloqueAvisos, { datos: { aviso: { avisoId: "a", texto: "Hola", tono: "info" } }, franja: "fondo", portadaUrl: "x", ajustes: {}, aire: "normal" } as never));
+  assert.ok(!/portada|franja=|ajustes|aire=/i.test(a), a);
+});

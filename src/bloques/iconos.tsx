@@ -8,12 +8,14 @@ export interface IconoProps {
   trazo: string;
   /** Ancho y alto, en px (lucide: 24; los bloques usan 18). */
   tamano?: number;
+  /** Relleno del color del texto (la estrella llena de las reseñas). */
+  relleno?: boolean;
 }
 
 /** Un ícono de línea, escondido para el lector de pantalla (va siempre con un texto al lado). */
-export function Icono({ trazo, tamano = 18 }: IconoProps) {
+export function Icono({ trazo, tamano = 18, relleno = false }: IconoProps) {
   return (
-    <svg aria-hidden="true" width={tamano} height={tamano} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }} dangerouslySetInnerHTML={{ __html: trazo }} />
+    <svg aria-hidden="true" width={tamano} height={tamano} viewBox="0 0 24 24" fill={relleno ? "currentColor" : "none"} stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }} dangerouslySetInnerHTML={{ __html: trazo }} />
   );
 }
 

@@ -26,6 +26,11 @@ const CARGAS: Record<string, () => Promise<Componente>> = {
   calendario: () => import("./BloqueCalendario").then((m) => m.BloqueCalendario as unknown as Componente),
   ubicacion: () => import("./BloqueUbicacion").then((m) => m.BloqueUbicacion as unknown as Componente),
   clases: () => import("./BloqueClases").then((m) => m.BloqueClases as unknown as Componente),
+  // Tanda 4.
+  resenas: () => import("./BloqueResenas").then((m) => m.BloqueResenas as unknown as Componente),
+  avisos: () => import("./BloqueAvisos").then((m) => m.BloqueAvisos as unknown as Componente),
+  contacto: () => import("./BloqueContacto").then((m) => m.BloqueContacto as unknown as Componente),
+  secciones: () => import("./BloqueSecciones").then((m) => m.BloqueSecciones as unknown as Componente),
 };
 
 const listos = new Map<string, Componente>();

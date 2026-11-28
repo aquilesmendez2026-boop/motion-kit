@@ -66,4 +66,19 @@ export const EJEMPLOS: Record<string, { datos: Record<string, unknown>; enlaces?
     },
     enlaces: { horario: "/demo/clases" },
   },
+  // Tanda 4.
+  resenas: {
+    datos: {
+      promedio: 4.6,
+      total: 3,
+      resenas: [
+        { resenaId: "r1", creado: "2026-11-20", estrellas: 5, nombre: "Ana", texto: "El mejor café del barrio." },
+        { resenaId: "r2", creado: "2026-11-18", estrellas: 4, nombre: "Luis", texto: "Muy rico, algo lento." },
+      ],
+    },
+    enlaces: { resenas: "/demo/resenas" },
+  },
+  avisos: { datos: { aviso: { avisoId: "demo", texto: "Este sábado abrimos hasta las 22:00", tono: "importante" } }, enlaces: { verMas: "/demo/eventos" } },
+  contacto: { datos: { whatsapp: "+56900000000", instagram: "cafe_demo", telefono: "+56222222222", correo: "hola@ejemplo.cl" } },
+  secciones: { datos: { secciones: [{ seccionId: "s1", titulo: "Preguntas frecuentes", tipo: "texto", texto: "Abrimos todos los días de 8 a 20. Tenemos opciones sin lactosa." }] } },
 };

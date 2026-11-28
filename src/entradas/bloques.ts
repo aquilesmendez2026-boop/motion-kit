@@ -29,3 +29,8 @@ export type { DatosPedidos, EnlacesPedidos, PropsPedidos } from "../bloques/Bloq
 export type { DatosCalendario, EnlacesCalendario, ProximaBloque, PropsCalendario } from "../bloques/BloqueCalendario";
 export type { DatosUbicacion, PropsUbicacion } from "../bloques/BloqueUbicacion";
 export type { DatosClases, EnlacesClases, SesionBloque, PropsClases } from "../bloques/BloqueClases";
+// Tanda 4.
+export type { DatosResenas, EnlacesResenas, ResenaBloque, PropsResenas } from "../bloques/BloqueResenas";
+export type { AvisoBloque, DatosAvisos, EnlacesAvisos, PropsAvisos } from "../bloques/BloqueAvisos";
+export type { DatosContacto, PropsContacto } from "../bloques/BloqueContacto";
+export type { DatosSecciones, SeccionBloque, PropsSecciones } from "../bloques/BloqueSecciones";

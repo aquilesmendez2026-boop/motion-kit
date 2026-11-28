@@ -15,6 +15,10 @@ import type { PropsPedidos } from "./BloquePedidos";
 import type { PropsCalendario } from "./BloqueCalendario";
 import type { PropsUbicacion } from "./BloqueUbicacion";
 import type { PropsClases } from "./BloqueClases";
+import type { PropsResenas } from "./BloqueResenas";
+import type { PropsAvisos } from "./BloqueAvisos";
+import type { PropsContacto } from "./BloqueContacto";
+import type { PropsSecciones } from "./BloqueSecciones";
 
 export interface PropsPorTipo {
   cotizaciones: PropsCotizaciones;
@@ -33,4 +37,8 @@ export interface PropsPorTipo {
   calendario: PropsCalendario;
   ubicacion: PropsUbicacion;
   clases: PropsClases;
+  resenas: PropsResenas;
+  avisos: PropsAvisos;
+  contacto: PropsContacto;
+  secciones: PropsSecciones;
 }

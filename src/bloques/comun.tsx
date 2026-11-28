@@ -105,11 +105,11 @@ export function MarcaEjemplo({ texto = "Ejemplo" }: { texto?: string }) {
 
 /** El botón lleno de acento de los bloques de botón (buzón, cotizaciones, encuestas…). */
 /** `invertirEnAcento`: sobre la franja de acento, el botón va en el color sobre el acento (como el del calendario). */
-export function BotonBloque({ enlace, ejemplo, icono, invertirEnAcento, children }: { enlace?: Enlace; ejemplo?: boolean; icono?: ReactNode; invertirEnAcento?: boolean; children: ReactNode }) {
+export function BotonBloque({ enlace, ejemplo, icono, invertirEnAcento, className, children }: { enlace?: Enlace; ejemplo?: boolean; icono?: ReactNode; invertirEnAcento?: boolean; className?: string; children: ReactNode }) {
   useEstilosBloques();
   const { as: Como, props } = enlaceDe(enlace, ejemplo);
   return (
-    <Como className="mk-bq-boton" data-invertir={invertirEnAcento ? "" : undefined} {...props}>
+    <Como className={className ? `mk-bq-boton ${className}` : "mk-bq-boton"} data-invertir={invertirEnAcento ? "" : undefined} {...props}>
       {icono}
       {children}
     </Como>

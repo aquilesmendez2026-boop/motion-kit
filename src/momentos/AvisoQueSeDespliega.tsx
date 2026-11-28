@@ -30,7 +30,8 @@ export const CSS_AVISO =
   // Cada palabra va entera a la línea siguiente; una más ancha que la franja (una dirección web) se parte por dentro.
   ".mk-m-aviso-palabra{display:inline-block;max-width:100%}" +
   ".mk-m-aviso-texto .mk-tc-l{display:inline-block}" +
-  ".mk-m-aviso-enlace{color:inherit;font-weight:700;text-underline-offset:3px;padding:10px 4px}" +
+  // 44 px de toque sin mover la línea: el relleno se compensa con margen negativo.
+  ".mk-m-aviso-enlace{display:inline-block;box-sizing:border-box;min-height:44px;color:inherit;font-weight:700;text-underline-offset:3px;padding:12px 4px;margin:-12px 0}" +
   ".mk-m-aviso-cerrar{position:absolute;right:4px;top:50%;translate:0 -50%;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:inherit;font:inherit;font-size:1.3rem;line-height:1;cursor:pointer}" +
   ".mk-m-aviso :is(a,button):focus-visible{outline:3px solid currentColor;outline-offset:1px}" +
   ".mk-m-aviso-confeti{position:absolute;left:0;right:0;top:0;height:300px;pointer-events:none}" +

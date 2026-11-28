@@ -61,7 +61,7 @@ const revisarCasos = () => {
   const problemas = [];
   for (const caso of document.querySelectorAll("[data-caso]")) {
     const id = caso.dataset.caso;
-    const s = caso.querySelector("section[data-bloque]");
+    const s = caso.querySelector("[data-bloque]");
     if (!s) continue;
     if (s.scrollWidth > s.clientWidth + 1 || s.getBoundingClientRect().right > ancho + 1) problemas.push(`${id}: se corre de lado (${s.scrollWidth} > ${s.clientWidth})`);
     for (const el of s.querySelectorAll("a[href], button")) {
@@ -74,7 +74,7 @@ const revisarCasos = () => {
       if (c < 4.5) problemas.push(`${id}: «${el.textContent.trim().slice(0, 30)}» con contraste ${c.toFixed(2)}`);
     }
   }
-  return { casos: document.querySelectorAll("[data-caso] section[data-bloque]").length, problemas, ancho: document.documentElement.scrollWidth <= ancho + 1 };
+  return { casos: document.querySelectorAll("[data-caso] [data-bloque]").length, problemas, ancho: document.documentElement.scrollWidth <= ancho + 1 };
 };
 
 const TEMAS = [["", "clásico"], ["&tema=neon", "neón"], ["&tema=rustico", "rústico"]];

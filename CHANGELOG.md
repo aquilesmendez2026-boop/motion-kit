@@ -1,5 +1,27 @@
 # Cambios
 
+## 0.14.0 (28-11-2026)
+
+Los bloques de la página en motion-kit, tanda 4 de 6.
+
+- **Bloques:** `resenas` (con `Estrellas`), `avisos`, `contacto` y `secciones` (preguntas, equipo, pasos y texto), con
+  todas sus versiones de hoy.
+  - **Se ven igual:** 1200 casos de las tandas 1 a 4 quedan bajo el 0,5 % en 1280 y 390 px.
+  - **Avisos** va sin marco (es su propio `<aside>`):
+    - recuerda que se cerró mientras dure la visita;
+    - entre visitas lo recuerda quien lo usa, con `alCerrar(avisoId)`;
+    - el enlace llega armado en `enlaces.verMas`.
+- **`Icono`** suma `relleno` (la estrella llena) y **`BotonBloque`**, `className`.
+- **Diferencias a propósito:**
+  - «Ver más» del aviso mide 44 px de toque, también en `AvisoQueSeDespliega` de `motion-kit/momentos`;
+  - el botón de cerrar el aviso mide 44 px;
+  - el cargo del equipo y el texto de los pasos se leen sobre la franja de acento;
+  - la versión «viva» del aviso no repite el id `avisos`.
+- **`verificar-bloques`** revisa cualquier `[data-bloque]`, no solo `section`: así cubre el aviso.
+- **Topes:**
+  - reseñas 10,1, avisos 4,2, contacto 10 y secciones 10,1;
+  - `bloques` 3,3 y `bloques-todos` 37,9.
+
 ## 0.13.0 (28-11-2026)
 
 Los bloques de la página en motion-kit, tanda 3 de 6.

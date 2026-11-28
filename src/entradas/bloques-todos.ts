@@ -35,3 +35,11 @@ export { BloqueClases, TEXTOS_CLASES } from "../bloques/BloqueClases";
 export { cuposLegible } from "../bloques/BloqueClases";
 export { ParAntesDespues, paresDe, nombreDelPar } from "../bloques/ParAntesDespues";
 export { BotonResenaGoogle, esLinkResenaGoogle } from "../bloques/BotonResenaGoogle";
+
+// Tanda 4.
+export { BloqueResenas, TEXTOS_RESENAS } from "../bloques/BloqueResenas";
+export { BloqueAvisos, TEXTOS_AVISOS } from "../bloques/BloqueAvisos";
+export { BloqueContacto, TEXTOS_CONTACTO } from "../bloques/BloqueContacto";
+export { BloqueSecciones, TEXTOS_SECCIONES } from "../bloques/BloqueSecciones";
+export { Estrellas, promedioLegible, totalLegible } from "../bloques/BloqueResenas";
+export { enlacesDeContacto, numeroLegible } from "../bloques/BloqueContacto";

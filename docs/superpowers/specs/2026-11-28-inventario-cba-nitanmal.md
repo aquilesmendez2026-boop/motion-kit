@@ -39,7 +39,7 @@ Fuera de esto quedan:
 
 | Bloque | Qué es | De dónde | Qué pide al backend |
 |---|---|---|---|
-| equipo | personas: foto o inicial, nombre, rol y bio | NTM `organisms/ConductoresSection.tsx:21` | la lista del equipo (podría salir de `turnos`, que ya tiene nombre y cargo) |
+| equipo | personas: foto o inicial, nombre, rol y bio. **Ya existe** como tipo «equipo» de `secciones` (inicial, nombre, cargo y descripción): lo de Ni Tan Mal sería una versión nueva de secciones, con foto | NTM `organisms/ConductoresSection.tsx:21` | la foto de cada persona (el resto ya está en `secciones`) |
 | servicios | tarjetas con ícono, etiqueta, descripción y «Reservar hora» (abre la agenda), en 5 formas: grilla, mosaico, lista, escalonado y foco que sigue al cursor | cba `ServicesSection.tsx:20`, `blocks/Servicios*.tsx` | los servicios con su agenda (cba: `ServicioHome`) |
 | envivo | reproductor de YouTube con su chat cuando hay señal; si no, la cuenta regresiva al próximo show | NTM `LiveSection.tsx:57`, `blocks/Live*.tsx` | el estado en vivo (videoId) y el próximo evento |
 | articulo | una guía o entrada con bloques de texto, imagen y video (YouTube, Instagram, TikTok) | cba `molecules/ArticuloRender.tsx:28`; NTM `pages/BlogPostPage.tsx:19` | un cuerpo por bloques en `novedades` |
