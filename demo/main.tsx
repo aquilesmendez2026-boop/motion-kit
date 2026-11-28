@@ -23,6 +23,7 @@ import { Growshop } from "./Growshop";
 import { TemasVitrina } from "./Temas";
 import { MarcoVitrina } from "./Marco";
 import { BloquesVitrina } from "./Bloques";
+import { ArmazonVitrina } from "./Armazon";
 import { CartaVitrina } from "./Carta";
 import { ComicVitrina } from "./Comic";
 import { PropuestaVitrina } from "./Propuesta";
@@ -32,7 +33,7 @@ import "./demo.css";
 
 // Navegación mínima por hash: "#landing" muestra la plantilla de ejemplo.
 // Sin hash o con «#» solo es la portada (los enlaces «← Demo» y el botón atrás del navegador llegan así).
-const RUTAS = /^(#(landing|efectos|piezas|estudio|encabezados(?:\?id=[\w-]+)?|biblioteca|relatos|hilos|momentos|profundidad|director(?:\?d=[\w-]*)?|luz(?:\?d=[\w-]*)?|panel-piezas|panel(?:\?s=[\w-]+)?|comic|growshop|temas|marco|bloques(?:\?[\w=&-]*)?|carta-precios(?:\?[\w=&-]*)?|propuesta|guia|pagina(?:\?d=[\w-]*)?|vista\?d=[\w-]*|banco\?d=[\w-]*|plantilla\/[\w-]+)?)?$/;
+const RUTAS = /^(#(landing|efectos|piezas|estudio|encabezados(?:\?id=[\w-]+)?|biblioteca|relatos|hilos|momentos|profundidad|director(?:\?d=[\w-]*)?|luz(?:\?d=[\w-]*)?|panel-piezas|panel(?:\?s=[\w-]+)?|comic|growshop|temas|marco|bloques(?:\?[\w=&-]*)?|armazon(?:\?[\w=&-]*)?|carta-precios(?:\?[\w=&-]*)?|propuesta|guia|pagina(?:\?d=[\w-]*)?|vista\?d=[\w-]*|banco\?d=[\w-]*|plantilla\/[\w-]+)?)?$/;
 
 // Navegación mínima por hash. Los enlaces internos de una página (#carta, #contacto) solo desplazan.
 function Root() {
@@ -68,6 +69,7 @@ function Root() {
   if (ruta === "#temas") return <TemasVitrina />;
   if (ruta === "#marco") return <MarcoVitrina />;
   if (ruta.startsWith("#bloques")) return <BloquesVitrina key={ruta} />;
+  if (ruta.startsWith("#armazon")) return <ArmazonVitrina key={ruta} />;
   if (ruta.startsWith("#carta-precios")) return <CartaVitrina key={ruta} />;
   if (ruta === "#comic") return <ComicVitrina />;
   if (ruta === "#propuesta") return <PropuestaVitrina />;

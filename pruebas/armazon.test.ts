@@ -108,3 +108,20 @@ test("tema: el CSS del armazón solo anima opacity o transform, y no trae los da
   assert.match(css, /\[data-botones=dura\]/);
   for (const f of ["src/armazon/TemaArmazon.tsx", "src/armazon/tema-css.ts"]) assert.ok(!/temas\/datos|temas\/aplicar|entradas\/temas/.test(readFileSync(f, "utf8")), f);
 });
+
+// ── Task 3: la barra de arriba ───────────────────────────────────────────────────────────────────────────────────────
+import { BarraPagina } from "../src/armazon/BarraPagina";
+
+test("barra: los enlaces en un nav, el botón del menú cerrado, el destacado y «Mi cuenta» solo si hay", () => {
+  const enlaces = [{ texto: "Precios", href: "#precios" }, { texto: "Reservar", href: "#agenda" }, { texto: "Contacto", href: "#contacto" }];
+  const a = renderToStaticMarkup(h(BarraPagina, { nombre: "Café", logoUrl: "https://x/l.png", enlaces, destacado: { texto: "Reservar hora", href: "/r" }, fija: true }));
+  assert.match(a, /<header[^>]*data-barra=""/);
+  assert.match(a, /data-fija="true"/);
+  assert.match(a, /<nav[^>]*aria-label="Secciones"/);
+  assert.equal((a.match(/href="#(precios|agenda|contacto)"/g) ?? []).length, 6, "en el nav y en el menú del teléfono");
+  assert.match(a, /<button[^>]*aria-expanded="false"[^>]*aria-controls="[^"]+"|aria-controls="[^"]+"[^>]*aria-expanded="false"/);
+  assert.match(a, /href="\/r"[^>]*data-boton=""|data-boton=""[^>]*href="\/r"/);
+  assert.ok(!/Mi cuenta/.test(a));
+  assert.match(renderToStaticMarkup(h(BarraPagina, { nombre: "Café", enlaces, fija: false, cuenta: "/c" })), /href="\/c"[^>]*>Mi cuenta</);
+  assert.ok(!/<button/.test(renderToStaticMarkup(h(BarraPagina, { nombre: "Café", enlaces: [], fija: false }))), "sin enlaces, sin menú");
+});
