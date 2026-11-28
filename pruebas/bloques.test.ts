@@ -384,3 +384,24 @@ test("tanda 4: el aviso no pasa al <aside> lo del marco que trae Bloque (franja,
   const a = html(h(BloqueAvisos, { datos: { aviso: { avisoId: "a", texto: "Hola", tono: "info" } }, franja: "fondo", portadaUrl: "x", ajustes: {}, aire: "normal" } as never));
   assert.ok(!/portada|franja=|ajustes|aire=/i.test(a), a);
 });
+
+// ── Tanda 5: precios ─────────────────────────────────────────────────────────────────────────────────────────────────
+import { BloquePrecios } from "../src/bloques/BloquePrecios";
+
+test("tanda 5: precios, sus 9 versiones llevan a cada lista; el botón, a la lista sola o al índice; sin listas, nada", () => {
+  const listas = [{ listaId: "cafes", titulo: "Cafés", formato: "lista" as const }, { listaId: "tortas", titulo: "Tortas", formato: "tabla" as const }];
+  const enlaces = { precios: "/x/precios", lista: (id: string) => `/x/precios/${id}` };
+  cadaVersion("precios", BloquePrecios, { datos: { listas }, enlaces });
+  for (const v of ["tarjetas", "lista", "mosaico", "pestanas", "carta", "destacada", "iconos"]) {
+    const a = html(h(BloquePrecios, { franja: "fondo", version: v, datos: { listas }, enlaces }));
+    assert.match(a, /href="\/x\/precios\/cafes"/, v);
+    assert.match(a, /href="\/x\/precios\/tortas"/, v);
+  }
+  assert.match(html(h(BloquePrecios, { franja: "fondo", version: "boton", datos: { listas }, enlaces })), /href="\/x\/precios"[^>]*>.*Ver precios/);
+  assert.match(html(h(BloquePrecios, { franja: "fondo", version: "boton", datos: { listas: listas.slice(0, 1) }, enlaces })), /href="\/x\/precios\/cafes"/);
+  assert.match(html(h(BloquePrecios, { franja: "fondo", version: "carta", datos: { listas }, enlaces })), /LA CARTA/);
+  assert.match(html(h(BloquePrecios, { franja: "fondo", version: "pestanas", datos: { listas }, enlaces })), /<nav[^>]*aria-label="Listas de precios"/);
+  assert.match(html(h(BloquePrecios, { franja: "fondo", version: "destacada", datos: { listas }, enlaces })), /data-destacada=""/);
+  assert.equal(html(h(BloquePrecios, { franja: "fondo", datos: { listas: [] } })), "");
+  assert.ok(!/href=/.test(html(h(BloquePrecios, { franja: "fondo", version: "mosaico", datos: { listas }, enlaces, ejemplo: true }))));
+});

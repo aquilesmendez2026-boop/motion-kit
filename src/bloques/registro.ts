@@ -19,6 +19,7 @@ import type { PropsResenas } from "./BloqueResenas";
 import type { PropsAvisos } from "./BloqueAvisos";
 import type { PropsContacto } from "./BloqueContacto";
 import type { PropsSecciones } from "./BloqueSecciones";
+import type { PropsPrecios } from "./BloquePrecios";
 
 export interface PropsPorTipo {
   cotizaciones: PropsCotizaciones;
@@ -41,4 +42,5 @@ export interface PropsPorTipo {
   avisos: PropsAvisos;
   contacto: PropsContacto;
   secciones: PropsSecciones;
+  precios: PropsPrecios;
 }

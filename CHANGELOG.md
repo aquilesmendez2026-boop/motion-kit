@@ -1,5 +1,23 @@
 # Cambios
 
+## 0.15.0 (28-11-2026)
+
+Los bloques de la página en motion-kit, tanda 5: precios.
+
+- **`precios`** con sus 9 versiones: botón, tarjetas, lista, mosaico, pestañas, carta, destacada, íconos y viva.
+  - Lleva a cada lista con `enlaces.lista(id)` y al índice con `enlaces.precios`.
+  - **Se ve igual:** comparado contra el front en las 9 versiones, porque las 6 que `casos.tsx` no trae se dibujaron
+    aparte con los mismos datos.
+  - Con las tandas anteriores son 1368 casos: bajo el 0,5 % en 1280 y en 390 px (clásico), salvo las diferencias a
+    propósito.
+- **La carta completa de cada lista** (`PreciosLista`, `CartaEstilos`, `FichaProducto`) y **`LoMasPedido`** no son
+  parte del bloque: son la página `/precios/<lista>` y el editor del panel. Van en una tanda aparte.
+- **Diferencias a propósito:**
+  - sobre la franja de acento, las pestañas y el «Ver» de la carta van en el color sobre el acento;
+  - el nombre de una lista larga en «carta» se corta en vez de salirse de lado;
+  - los enlaces del índice de «viva» y los renglones de «carta» miden 44 px de toque, sin mover nada.
+- **Topes:** precios 11 y `bloques-todos` 40,6.
+
 ## 0.14.0 (28-11-2026)
 
 Los bloques de la página en motion-kit, tanda 4 de 6.

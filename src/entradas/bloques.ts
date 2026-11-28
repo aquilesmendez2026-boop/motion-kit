@@ -34,3 +34,5 @@ export type { DatosResenas, EnlacesResenas, ResenaBloque, PropsResenas } from ".
 export type { AvisoBloque, DatosAvisos, EnlacesAvisos, PropsAvisos } from "../bloques/BloqueAvisos";
 export type { DatosContacto, PropsContacto } from "../bloques/BloqueContacto";
 export type { DatosSecciones, SeccionBloque, PropsSecciones } from "../bloques/BloqueSecciones";
+// Tanda 5.
+export type { DatosPrecios, EnlacesPrecios, ResumenLista, PropsPrecios } from "../bloques/BloquePrecios";

@@ -1,0 +1,206 @@
+// Precios: el acceso a las listas de precios del negocio, en nueve formas (botón, tarjetas, lista, mosaico, pestañas,
+// carta, destacada, íconos y «viva», con CartaQueSeAbre de motion-kit/momentos). Sin listas no se dibuja. La carta
+// completa de cada lista (la página /precios/<lista>) no es parte del bloque. Del front: bloques/BloquePrecios.tsx.
+import type { ReactNode } from "react";
+import { MarcoBloque } from "../pagina/MarcoBloque";
+import { useStyles } from "../utils/styles";
+import { BotonBloque, EncabezadoSeccion, MarcaEjemplo, claseBloque, enlaceDe, useEstilosBloques, versionDe } from "./comun";
+import { ConVida } from "./ConVida";
+import { Icono, icoDerecha, icoEtiqueta, icoGrilla, icoLista } from "./iconos";
+import { estilosPrecios } from "./precios-css";
+import type { Enlace, PropsBloque } from "./tipos";
+
+export type ResumenLista = { listaId: string; titulo: string; formato: "tabla" | "lista" };
+export type DatosPrecios = { listas: ResumenLista[] };
+/** `precios`: el índice de las listas; `lista(id)`: una lista. */
+export type EnlacesPrecios = { precios: Enlace; lista: (listaId: string) => Enlace };
+export const TEXTOS_PRECIOS = { etiqueta: "PRECIOS", etiquetaCarta: "LA CARTA", titulo: "Nuestros precios", boton: "Ver precios", ver: "Ver", listas: "Listas de precios", ejemplo: "Ejemplo" };
+export type PropsPrecios = PropsBloque<DatosPrecios, EnlacesPrecios, typeof TEXTOS_PRECIOS>;
+
+/** Un enlace a una lista (o un div, de ejemplo), con su clase y lo que lleva adentro. */
+function A({ e, ejemplo, clase, children, ...resto }: { e?: Enlace; ejemplo?: boolean; clase: string; children: ReactNode } & Record<string, unknown>) {
+  const { as: Como, props } = enlaceDe(e, ejemplo);
+  return (
+    <Como className={clase || undefined} {...props} {...resto}>
+      {children}
+    </Como>
+  );
+}
+
+const IconoLista = ({ l, tam = 18 }: { l: ResumenLista; tam?: number }) => <Icono trazo={l.formato === "tabla" ? icoGrilla : icoLista} tamano={tam} />;
+
+export function BloquePrecios({ version, datos, enlaces, ejemplo, textos, ...marco }: PropsPrecios) {
+  useEstilosBloques();
+  useStyles("bloque-precios", estilosPrecios());
+  const listas = datos.listas ?? [];
+  if (listas.length === 0) return null;
+  const v = versionDe("precios", version);
+  const t = { ...TEXTOS_PRECIOS, ...textos };
+  const marcoDe = (amplio: boolean, contenido: ReactNode, extra: Record<string, string> = {}) => (
+    <MarcoBloque {...marco} className={claseBloque(marco.className)} tipo="precios" version={v} amplio={amplio}>
+      <div className="mk-bq-precios" {...extra}>
+        <EncabezadoSeccion etiqueta={v === "carta" ? t.etiquetaCarta : t.etiqueta} titulo={t.titulo} />
+        {ejemplo && <MarcaEjemplo texto={t.ejemplo} />}
+        {contenido}
+      </div>
+    </MarcoBloque>
+  );
+
+  if (v === "viva") {
+    const indice = (
+      <ul className="mk-bq-pr-indice">
+        {listas.map((l) => (
+          <li key={l.listaId}>
+            <A e={enlaces?.lista?.(l.listaId)} ejemplo={ejemplo} clase="">
+              <IconoLista l={l} />
+              {l.titulo}
+            </A>
+          </li>
+        ))}
+      </ul>
+    );
+    const href = (l: ResumenLista) => {
+      const e = enlaces?.lista?.(l.listaId);
+      return ejemplo || !e ? "#" : typeof e === "string" ? e : e.href;
+    };
+    return marcoDe(false, <ConVida pieza="CartaQueSeAbre" props={{ listas: listas.map((l) => ({ titulo: l.titulo, href: href(l) })) }} respaldo={indice} />);
+  }
+  if (v === "lista") {
+    return marcoDe(
+      false,
+      <ul className="mk-bq-pr-filas">
+        {listas.map((l) => (
+          <li key={l.listaId}>
+            <A e={enlaces?.lista?.(l.listaId)} ejemplo={ejemplo} clase="mk-bq-pr-fila">
+              <span className="mk-bq-pr-con-icono">
+                <IconoLista l={l} />
+                {l.titulo}
+              </span>
+              <Icono trazo={icoDerecha} />
+            </A>
+          </li>
+        ))}
+      </ul>,
+    );
+  }
+  if (v === "mosaico") {
+    return marcoDe(
+      true,
+      <div className="mk-bq-pr-mosaico">
+        {listas.map((l) => (
+          <A key={l.listaId} e={enlaces?.lista?.(l.listaId)} ejemplo={ejemplo} clase="mk-bq-pr-baldosa" data-tarjeta="" data-mk-parte="tarjeta">
+            <span className="mk-bq-pr-baldosa-icono">
+              <IconoLista l={l} tam={28} />
+            </span>
+            <span className="mk-bq-pr-baldosa-pie">
+              {l.titulo}
+              <Icono trazo={icoDerecha} />
+            </span>
+          </A>
+        ))}
+      </div>,
+    );
+  }
+  if (v === "pestanas") {
+    return marcoDe(
+      true,
+      <nav className="mk-bq-pr-pestanas" aria-label={t.listas}>
+        {listas.map((l, i) => (
+          <A key={l.listaId} e={enlaces?.lista?.(l.listaId)} ejemplo={ejemplo} clase="mk-bq-pr-pestana" data-boton="" data-primera={i === 0 ? "" : undefined}>
+            <IconoLista l={l} tam={16} />
+            {l.titulo}
+          </A>
+        ))}
+      </nav>,
+      { "data-centro": "" },
+    );
+  }
+  if (v === "carta") {
+    return marcoDe(
+      false,
+      <div className="mk-bq-pr-carta">
+        {listas.map((l) => (
+          <A key={l.listaId} e={enlaces?.lista?.(l.listaId)} ejemplo={ejemplo} clase="mk-bq-pr-renglon">
+            <h3>{l.titulo}</h3>
+            <span className="mk-bq-pr-puntos" aria-hidden="true" />
+            <span className="mk-bq-pr-ver">{t.ver}</span>
+          </A>
+        ))}
+      </div>,
+      { "data-gap": "grande" },
+    );
+  }
+  if (v === "destacada") {
+    const [primera, ...resto] = listas;
+    return marcoDe(
+      true,
+      <div className="mk-bq-pr-destacada" data-resto={resto.length ? "" : undefined}>
+        <A e={enlaces?.lista?.(primera.listaId)} ejemplo={ejemplo} clase="mk-bq-pr-grande" data-destacada="" data-tarjeta="" data-mk-parte="tarjeta">
+          <IconoLista l={primera} tam={28} />
+          <span className="mk-bq-pr-grande-pie">
+            {primera.titulo}
+            <Icono trazo={icoDerecha} tamano={22} />
+          </span>
+        </A>
+        {resto.length > 0 && (
+          <div className="mk-bq-pr-resto">
+            {resto.map((l) => (
+              <A key={l.listaId} e={enlaces?.lista?.(l.listaId)} ejemplo={ejemplo} clase="mk-bq-tarjeta mk-bq-pr-chica" data-tarjeta="" data-mk-parte="tarjeta">
+                <span className="mk-bq-pr-con-icono" data-gap="chico">
+                  <IconoLista l={l} />
+                  {l.titulo}
+                </span>
+                <Icono trazo={icoDerecha} />
+              </A>
+            ))}
+          </div>
+        )}
+      </div>,
+    );
+  }
+  if (v === "iconos") {
+    return marcoDe(
+      true,
+      <div className="mk-bq-pr-iconos">
+        {listas.map((l) => (
+          <A key={l.listaId} e={enlaces?.lista?.(l.listaId)} ejemplo={ejemplo} clase="mk-bq-pr-app">
+            <span className="mk-bq-pr-circulo" data-tarjeta="" data-mk-parte="tarjeta">
+              <IconoLista l={l} tam={26} />
+            </span>
+            <p>{l.titulo}</p>
+          </A>
+        ))}
+      </div>,
+      { "data-gap": "grande" },
+    );
+  }
+  if (v === "tarjetas") {
+    return marcoDe(
+      true,
+      <div className="mk-bq-pr-tarjetas" data-columnas="precios">
+        {listas.map((l) => (
+          <A key={l.listaId} e={enlaces?.lista?.(l.listaId)} ejemplo={ejemplo} clase="mk-bq-tarjeta mk-bq-pr-tarjeta" data-tarjeta="" data-mk-parte="tarjeta">
+            <span className="mk-bq-pr-con-icono" data-gap="chico">
+              <IconoLista l={l} />
+              {l.titulo}
+            </span>
+            <Icono trazo={icoDerecha} />
+          </A>
+        ))}
+      </div>,
+    );
+  }
+  // «boton»: a la lista sola o al índice.
+  const uno = listas.length === 1 ? enlaces?.lista?.(listas[0].listaId) : enlaces?.precios;
+  return (
+    <MarcoBloque {...marco} className={claseBloque(marco.className)} tipo="precios" version={v}>
+      <div className="mk-bq-pila">
+        <EncabezadoSeccion etiqueta={t.etiqueta} titulo={t.titulo} />
+        {ejemplo && <MarcaEjemplo texto={t.ejemplo} />}
+        <BotonBloque enlace={uno} ejemplo={ejemplo} icono={<Icono trazo={icoEtiqueta} />}>
+          {t.boton}
+        </BotonBloque>
+      </div>
+    </MarcoBloque>
+  );
+}

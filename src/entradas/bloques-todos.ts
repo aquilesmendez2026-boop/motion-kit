@@ -43,3 +43,6 @@ export { BloqueContacto, TEXTOS_CONTACTO } from "../bloques/BloqueContacto";
 export { BloqueSecciones, TEXTOS_SECCIONES } from "../bloques/BloqueSecciones";
 export { Estrellas, promedioLegible, totalLegible } from "../bloques/BloqueResenas";
 export { enlacesDeContacto, numeroLegible } from "../bloques/BloqueContacto";
+
+// Tanda 5.
+export { BloquePrecios, TEXTOS_PRECIOS } from "../bloques/BloquePrecios";
