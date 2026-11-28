@@ -33,6 +33,8 @@ const CARGAS: Record<string, () => Promise<Componente>> = {
   secciones: () => import("./BloqueSecciones").then((m) => m.BloqueSecciones as unknown as Componente),
   // Tanda 5.
   precios: () => import("./BloquePrecios").then((m) => m.BloquePrecios as unknown as Componente),
+  // Tanda 6.
+  encabezado: () => import("./BloqueEncabezado").then((m) => m.BloqueEncabezado as unknown as Componente),
 };
 
 const listos = new Map<string, Componente>();

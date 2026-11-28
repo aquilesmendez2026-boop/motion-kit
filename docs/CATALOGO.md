@@ -1478,6 +1478,7 @@ Los 22 bloques de la página pública de La Mente salen de `motion-kit/bloques` 
   - **v0.14.0:** reseñas, avisos, contacto y secciones. Con las anteriores, 1200 casos bajo el 0,5 %. `secciones` ya tiene
     «equipo» y «preguntas»: el inventario de cba y Ni Tan Mal los cuenta como versiones, no como bloques nuevos.
   - **v0.15.0:** precios, en sus 9 versiones. La carta de cada lista (`PreciosLista` y lo suyo) va aparte.
+  - **v0.16.0:** el encabezado (9 composiciones), `CapaTema` y `EscenaHamburguesa`. Con esto, los 22 bloques.
   - **Cuidado al comparar:** en zsh, `node comparar.mjs $a` no separa `$a`. Hay que pasar el tema, la paleta y el ancho
     sueltos.
 - **Lo que sigue:** las versiones nuevas y los bloques de cba y Ni Tan Mal (`docs/superpowers/specs/2026-11-28-inventario-cba-nitanmal.md`).

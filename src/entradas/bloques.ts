@@ -36,3 +36,5 @@ export type { DatosContacto, PropsContacto } from "../bloques/BloqueContacto";
 export type { DatosSecciones, SeccionBloque, PropsSecciones } from "../bloques/BloqueSecciones";
 // Tanda 5.
 export type { DatosPrecios, EnlacesPrecios, ResumenLista, PropsPrecios } from "../bloques/BloquePrecios";
+// Tanda 6.
+export type { Accion, DatoPortada, DatosEncabezado, PropsEncabezado } from "../bloques/BloqueEncabezado";

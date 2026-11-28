@@ -1,5 +1,27 @@
 # Cambios
 
+## 0.16.0 (28-11-2026)
+
+Los bloques de la página en motion-kit, tanda 6: el encabezado. Con esto, los 22 bloques salen de `motion-kit/bloques`.
+
+- **`encabezado`,** la portada, en sus 9 composiciones: centrado, editorial, partido, tarjeta, gigante, banda, foto, logo
+  y mínimo. Lleva el nombre con `LetrasTitulo` y hasta dos botones.
+  - Recibe `tema`: pone su capa detrás y el brillo en «clásico».
+  - Recibe `alEditarDescripcion`: en el editor del panel, la descripción se escribe tocándola.
+  - Recibe la franja de datos de «banda» en `datos.banda`.
+  - **Se ve igual:** 756 casos (con las 9 letras), bajo el 0,5 % en clásico (1280 y 390 px), rock y andino.
+- **`CapaTema`,** la capa de efectos de los 11 temas con capa, y **`EscenaHamburguesa`.**
+  - Las capas del front que animaban `background-position` (rock, andino, peruano) o `stroke-dashoffset` (mano, deco)
+    ahora mueven el elemento entero con `translate`, `scale` u `opacity`. Quietas se ven igual.
+  - Rock lleva una capa quieta aparte para el movimiento reducido.
+- **Títulos y temas:** las reglas de los títulos de los bloques usan `:where(h1|h2|h3)`, así el peso, el espaciado y las
+  mayúsculas que pone el tema mandan igual que en el front (en rock, «mínimo» salía con un grueso inventado).
+- **Diferencias a propósito, sobre la franja de acento:**
+  - los dos botones se leen (en el front, el de contorno no se veía);
+  - en «tarjeta», el nombre y la tarjeta se leen (en el front, blanco sobre blanco).
+- **Tabla de nombres:** `--mk-esquina` y `--mk-esquina-redonda` (en el front, las `--chakra-radii-*` que pone el tema).
+- **Topes:** encabezado 13,2, `bloques` 3,7 y `bloques-todos` 48,6.
+
 ## 0.15.0 (28-11-2026)
 
 Los bloques de la página en motion-kit, tanda 5: precios.

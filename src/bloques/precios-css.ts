@@ -34,7 +34,7 @@ a.mk-bq-pr-pestana:hover{opacity:.88}
 .mk-bq-pr-carta{display:flex;flex-direction:column;gap:.75rem}
 .mk-bq-pr-renglon{display:flex;align-items:baseline;gap:.75rem;padding-block:7px;margin-block:-7px;color:${TEXTO}}
 a.mk-bq-pr-renglon:hover{color:${ACENTO}}
-.mk-bq-pr-renglon h3{min-width:0;margin:0;font-size:1.25rem;font-weight:700;line-height:1.875rem;overflow-wrap:anywhere;font-family:${FUENTE_TITULO}}
+.mk-bq-pr-renglon :where(h3){min-width:0;margin:0;font-size:1.25rem;font-weight:700;line-height:1.875rem;overflow-wrap:anywhere;font-family:${FUENTE_TITULO}}
 .mk-bq-pr-puntos{flex:1;border-bottom:2px dotted ${BORDE};transform:translateY(-4px)}
 .mk-bq-pr-ver{font-size:.875rem;font-weight:600;white-space:nowrap;color:${ACENTO}}
 .mk-marco[data-franja=acento] .mk-bq-pr-ver{color:${SOBRE_ACENTO}}

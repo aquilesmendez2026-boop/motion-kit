@@ -46,3 +46,8 @@ export { enlacesDeContacto, numeroLegible } from "../bloques/BloqueContacto";
 
 // Tanda 5.
 export { BloquePrecios, TEXTOS_PRECIOS } from "../bloques/BloquePrecios";
+
+// Tanda 6.
+export { BloqueEncabezado, TEXTOS_ENCABEZADO } from "../bloques/BloqueEncabezado";
+export { CapaTema, TEMAS_CON_CAPA } from "../bloques/CapaTema";
+export { EscenaHamburguesa } from "../bloques/EscenaHamburguesa";

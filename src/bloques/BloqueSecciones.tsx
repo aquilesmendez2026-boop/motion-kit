@@ -42,9 +42,9 @@ ${MD}{.mk-bq-secciones{gap:4rem}}
 .mk-bq-pregunta-respuesta p{color:${SUAVE}}
 .mk-bq-equipo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),20rem));justify-content:center;gap:1rem;width:100%;margin:0;padding:0;list-style:none}
 .mk-bq-persona{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:1.25rem;text-align:center}
-.mk-bq-persona p,.mk-bq-persona h3{margin:0;overflow-wrap:anywhere}
+.mk-bq-persona p,.mk-bq-persona :where(h3){margin:0;overflow-wrap:anywhere}
 .mk-bq-inicial{display:flex;align-items:center;justify-content:center;width:3.5rem;height:3.5rem;border-radius:${REDONDA};background:${ACENTO};color:${SOBRE_ACENTO};font-size:1.25rem;font-weight:800;font-family:${FUENTE_TITULO}}
-.mk-bq-persona h3{font-size:1rem;font-weight:700;line-height:1.875rem}
+.mk-bq-persona :where(h3){font-size:1rem;font-weight:700;line-height:1.875rem}
 .mk-bq-persona-cargo{font-size:.875rem;font-weight:600;color:${ACENTO}}
 .mk-marco[data-franja=acento] .mk-bq-persona-cargo{color:inherit}
 .mk-bq-pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:1.25rem;margin:0;padding:0;list-style:none}

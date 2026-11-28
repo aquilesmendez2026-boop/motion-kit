@@ -16,7 +16,7 @@ const LARGO = "Pastelería-artesanal-de-masa-madre-con-envíos-a-todo-Chile";
 function largo(x: unknown): unknown {
   if (typeof x === "string") return /^(https?:|data:|\/|#|\+?\d|\d{4}-)/.test(x) || x.length < 3 ? x : LARGO;
   if (Array.isArray(x)) return x.map(largo);
-  if (x && typeof x === "object") return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, largo(v)]));
+  if (x && typeof x === "object") return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, /Id$|^(tipo|formato|tono|espera|red)$/.test(k) ? v : largo(v)]));
   return x;
 }
 

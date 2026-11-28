@@ -86,4 +86,14 @@ export const EJEMPLOS: Record<string, { datos: Record<string, unknown>; enlaces?
     datos: { listas: [{ listaId: "cafes", titulo: "Cafés", formato: "lista" }, { listaId: "tortas", titulo: "Tortas", formato: "lista" }] },
     enlaces: { precios: "/demo/precios", lista: (id: string) => `/demo/precios/${id}` },
   },
+  // Tanda 6.
+  encabezado: {
+    datos: {
+      nombre: "Café La Esquina",
+      logoUrl: "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'200'%20height%3D'200'%3E%3Ccircle%20cx%3D'100'%20cy%3D'100'%20r%3D'96'%20fill%3D'%237a3e1d'%2F%3E%3Ctext%20x%3D'100'%20y%3D'125'%20font-size%3D'80'%20text-anchor%3D'middle'%20fill%3D'%23fff'%20font-family%3D'sans-serif'%3ECE%3C%2Ftext%3E%3C%2Fsvg%3E",
+      descripcion: "Café de especialidad, pan de masa madre y tortas por encargo en el corazón de Ñuñoa.",
+      acciones: [{ texto: "Ver la carta", href: "#precios" }, { texto: "Escríbenos", href: "https://wa.me/56900000000", externo: true }],
+      banda: [{ titulo: "Horario", texto: "Lunes a sábado, 8 a 20" }, { titulo: "Dirección", texto: "Av. Italia 1234" }],
+    },
+  },
 };

@@ -33,9 +33,9 @@ ${MD}{.mk-bq-destacado{padding-block:1rem}}
 .mk-bq-destacado-texto{display:flex;flex-direction:column;gap:.5rem}
 .mk-bq-destacado-texto p{margin:0}
 .mk-bq-destacado-ejemplo{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.025em;opacity:.8}
-.mk-bq-destacado h2{margin:0;font-size:1.875rem;font-weight:900;line-height:1;font-family:${FUENTE_TITULO}}
+.mk-bq-destacado :where(h2){margin:0;font-size:1.875rem;font-weight:900;line-height:1;font-family:${FUENTE_TITULO}}
 .mk-bq-destacado-frase{font-size:1rem;opacity:.9}
-${MD}{.mk-bq-destacado h2{font-size:3rem}.mk-bq-destacado-frase{font-size:1.125rem}}
+${MD}{.mk-bq-destacado :where(h2){font-size:3rem}.mk-bq-destacado-frase{font-size:1.125rem}}
 .mk-bq-destacado-estado{display:flex;align-items:center;gap:.5rem;margin-top:.25rem!important;font-size:.875rem;font-weight:600}
 .mk-bq-destacado-punto{width:.5rem;height:.5rem;border-radius:9999px;background:currentColor;opacity:.5}
 .mk-bq-destacado-punto[data-abierto]{opacity:1}

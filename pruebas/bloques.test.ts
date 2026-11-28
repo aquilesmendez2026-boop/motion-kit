@@ -405,3 +405,40 @@ test("tanda 5: precios, sus 9 versiones llevan a cada lista; el botón, a la lis
   assert.equal(html(h(BloquePrecios, { franja: "fondo", datos: { listas: [] } })), "");
   assert.ok(!/href=/.test(html(h(BloquePrecios, { franja: "fondo", version: "mosaico", datos: { listas }, enlaces, ejemplo: true }))));
 });
+
+// ── Tanda 6: encabezado, CapaTema y EscenaHamburguesa ────────────────────────────────────────────────────────────────
+import { BloqueEncabezado } from "../src/bloques/BloqueEncabezado";
+import { CapaTema, TEMAS_CON_CAPA } from "../src/bloques/CapaTema";
+import { EscenaHamburguesa } from "../src/bloques/EscenaHamburguesa";
+import { estilosCapaTema } from "../src/bloques/capa-css";
+
+const ENC = { nombre: "Café La Esquina", logoUrl: "https://x/logo.png", descripcion: "Café de especialidad.", acciones: [{ texto: "Ver la carta", href: "#precios" }, { texto: "Escríbenos", href: "https://wa.me/569", externo: true }], banda: [{ titulo: "Horario", texto: "8 a 20" }] };
+
+test("tanda 6: el encabezado, sus 9 versiones con el nombre en un h1, la última palabra en acento y hasta dos botones", () => {
+  cadaVersion("encabezado", BloqueEncabezado, { datos: ENC });
+  for (const v of BLOQUES.encabezado) {
+    const a = html(h(BloqueEncabezado, { franja: "fondo", version: v, datos: ENC }));
+    assert.match(a, /<h1/, v);
+    assert.match(a, /Esquina/, v);
+  }
+  const c = html(h(BloqueEncabezado, { franja: "fondo", version: "centrado", datos: ENC }));
+  assert.match(c, /data-boton="lleno"[^>]*>Ver la carta|href="#precios"[^>]*data-boton="lleno"/);
+  assert.match(c, /target="_blank"[^>]*>Escríbenos|Escríbenos/);
+  assert.match(c, /alt="Logo de Café La Esquina"/);
+  assert.match(html(h(BloqueEncabezado, { franja: "fondo", version: "banda", datos: ENC })), /data-banda=""[\s\S]*Horario/);
+  assert.match(html(h(BloqueEncabezado, { franja: "fondo", version: "foto", datos: ENC, portadaUrl: "https://x/p.jpg" })), /data-portada-foto=""[^>]*style="[^"]*p\.jpg/);
+  const ed = html(h(BloqueEncabezado, { franja: "fondo", datos: { nombre: "X" }, alEditarDescripcion: () => {} }));
+  assert.match(ed, /contenteditable="true"/i);
+});
+
+test("tanda 6: la capa de cada tema existe y solo anima transform, translate, rotate, scale u opacity", () => {
+  for (const t of TEMAS_CON_CAPA) assert.match(html(h(CapaTema, { tema: t, nombre: "Café" })), new RegExp(`data-capa="${t}"`), t);
+  assert.equal(html(h(CapaTema, { tema: "clasico", nombre: "Café" })), "");
+  const keyframes = estilosCapaTema().match(/@keyframes[^{]+\{([^@]*?\}\s*)\}/g) ?? [];
+  assert.ok(keyframes.length >= 5);
+  for (const k of keyframes) {
+    const props = [...k.matchAll(/([a-z-]+)\s*:/g)].map((m) => m[1]);
+    assert.deepEqual(props.filter((p) => !["transform", "translate", "rotate", "scale", "opacity"].includes(p)), [], k);
+  }
+  assert.match(html(h(EscenaHamburguesa)), /aria-label="Una hamburguesa"/);
+});

@@ -55,6 +55,8 @@ Leído del front el 28-11-2026: `packages/ui/src`, `fronts/pagina-publica/src` y
 | `--lmt-hoja-sombra` | `--mk-sombra` | |
 | `--lmt-boton-radio` | `--mk-radio-boton` | |
 | `--lm-boton` | `--mk-radio-boton` | página: la forma de los botones de la marca |
+| `--chakra-radii-*` (que pone `TemaPagina`) | `--mk-esquina` | página: las esquinas de tarjetas y botones de los bloques (`motion-kit/bloques`, desde la v0.11.0). Mientras dure la transición, los bloques leen `--chakra-radii-*` de respaldo |
+| `--chakra-radii-full` (que pone `TemaPagina`) | `--mk-esquina-redonda` | página: lo redondo de los bloques (rayitas, iniciales, el logo) |
 | `--lmt-boton-sombra` | `--mk-sombra-suave` | `3px 3px 0 <tinta>` |
 | `--lmt-boton-hundir` | `--mk-hundir` | `translate(2px, 2px)` |
 | `--lmt-campo-radio` | `--mk-radio-campo` | borrada del panel del front (fase 3, v0.9.2, 28-11): ya nadie la lee |
