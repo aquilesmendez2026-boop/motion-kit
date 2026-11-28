@@ -89,6 +89,69 @@ if (!solo || solo === "relatos") {
   await ctx.close();
 }
 
+if (!solo || solo === "vitrina") {
+  const { readdirSync } = await import("node:fs");
+  const disenos = readdirSync("pruebas/casos-diseno").filter((f) => f.endsWith(".json")).map((f) => f.replace(".json", ""));
+  /** Lo que se revisa en cada página: se corre de lado, 44 px y AA en enlaces y botones visibles (fuera de fotos). */
+  const revisarPagina = () => {
+    const lienzo = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    const rgba = (c) => {
+      lienzo.clearRect(0, 0, 1, 1);
+      lienzo.fillStyle = "#000";
+      lienzo.fillStyle = c;
+      lienzo.fillRect(0, 0, 1, 1);
+      return [...lienzo.getImageData(0, 0, 1, 1).data];
+    };
+    const lum = ([r, g, b]) => {
+      const f = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+    };
+    const contraste = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+    const fondoDe = (el) => {
+      for (let e = el; e; e = e.parentElement) {
+        const s = getComputedStyle(e);
+        if (s.backgroundImage && s.backgroundImage !== "none" && !/gradient/.test(s.backgroundImage)) return null;
+        const c = rgba(s.backgroundColor);
+        if (c[3] > 200) return c;
+      }
+      return [255, 255, 255, 255];
+    };
+    const problemas = [];
+    const ancho = document.documentElement.clientWidth;
+    if (document.documentElement.scrollWidth > ancho + 1) problemas.push(`se corre de lado (${document.documentElement.scrollWidth} > ${ancho})`);
+    for (const el of document.querySelectorAll("[data-prueba=armazon] a[href], [data-prueba=armazon] button")) {
+      const r = el.getBoundingClientRect();
+      const s = getComputedStyle(el);
+      if (!r.width || s.visibility === "hidden" || el.closest("[hidden],[data-encabezado-cargando],[data-boton-fijo]")) continue;
+      if (r.height < 43.5) problemas.push(`«${el.textContent.trim().slice(0, 24)}» mide ${r.height.toFixed(0)} px`);
+      // Lo que se ve: la píldora de adentro (data-boton) si el enlace solo da el toque.
+      const visto = el.querySelector("[data-boton]") ?? el;
+      const fondo = fondoDe(visto);
+      if (fondo && el.textContent.trim()) {
+        const c = contraste(rgba(getComputedStyle(visto).color), fondo);
+        if (c < 4.5) problemas.push(`«${el.textContent.trim().slice(0, 24)}» con contraste ${c.toFixed(2)}`);
+      }
+    }
+    return problemas;
+  };
+  const malos = [];
+  for (const [ancho, variantes] of [[390, ["", "&v=largo", "&v=vacio"]], [1280, [""]]]) {
+    const { ctx, pagina, errores } = await abrir(`?d=${disenos[0]}`, { ancho });
+    for (const d of disenos)
+      for (const v of variantes) {
+        await pagina.goto(`${base}/#armazon?d=${d}${v}`);
+        await pagina.reload();
+        await pagina.waitForSelector("[data-prueba=armazon] [data-barra]", { timeout: 20000 }).catch(() => {});
+        await pagina.waitForTimeout(400);
+        const p = await pagina.evaluate(revisarPagina);
+        if (p.length) malos.push(`${d}${v} (${ancho}): ${[...new Set(p)].slice(0, 4).join("; ")}`);
+      }
+    revisar(errores.length === 0, `${ancho} px: los ${disenos.length} diseños sin errores${errores.length ? ": " + [...new Set(errores)].slice(0, 2).join(" | ") : ""}`);
+    await ctx.close();
+  }
+  revisar(malos.length === 0, `los diseños se ven bien (sin correrse, 44 px, AA)${malos.length ? ":\n    " + malos.slice(0, 200).join("\n    ") + (malos.length > 15 ? `\n    (y ${malos.length - 15} más)` : "") : ""}`);
+}
+
 await navegador.close();
 console.log(fallas ? `\n${fallas} fallas` : "\nTodo bien.");
 process.exit(fallas ? 1 : 0);

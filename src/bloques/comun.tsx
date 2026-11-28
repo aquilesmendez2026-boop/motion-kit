@@ -9,6 +9,8 @@ import type { Enlace } from "./tipos";
 
 export { ACENTO, FONDO, SUPERFICIE, TEXTO, SOBRE_ACENTO } from "../pagina/marco-css";
 export const SUAVE = col("suave", "textoSuave", "#52525b");
+/** El acento como color de texto: el armazón lo cambia por el texto si el acento no se lee (AA) sobre el fondo o la superficie. */
+export const ACENTO_TEXTO = `var(--mk-acento-texto,${ACENTO})`;
 export const BORDE = col("borde", "borde", "#e4e4e7");
 export const FUENTE_TITULO = "var(--mk-fuente-titulo,var(--lm-fuenteTitulo))";
 /**
@@ -44,7 +46,7 @@ const estilos = () =>
 .mk-bq{line-height:1.5}
 .mk-bq-cabeza{display:flex;flex-direction:column;align-items:center;gap:.5rem;margin-bottom:1.5rem;text-align:center}
 ${MD}{.mk-bq-cabeza{margin-bottom:2rem}}
-.mk-bq-etiqueta{margin:0;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:${ACENTO}}
+.mk-bq-etiqueta{margin:0;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:${ACENTO_TEXTO}}
 .mk-bq-titulo{margin:0;font-size:1.5rem;font-weight:800;line-height:1.1;font-family:${FUENTE_TITULO}}
 ${MD}{.mk-bq-titulo{font-size:2.25rem}}
 .mk-bq-frase{margin:0;max-width:60ch;color:${SUAVE}}
@@ -60,7 +62,7 @@ ${MD}{.mk-bq-titulo{font-size:2.25rem}}
 .mk-bq-tarjeta{border:1px solid ${BORDE};border-radius:${esquina("2xl", "1rem")};background:${SUPERFICIE}}
 .mk-marco[data-franja=superficie] .mk-bq-tarjeta{background:${FONDO}}
 .mk-bq-ver{margin:0;font-weight:600}
-a.mk-bq-ver{display:inline-flex;align-items:center;padding-block:10px;margin-block:-10px;color:${ACENTO};text-decoration:none}
+a.mk-bq-ver{display:inline-flex;align-items:center;padding-block:10px;margin-block:-10px;color:${ACENTO_TEXTO};text-decoration:none}
 a.mk-bq-ver:hover{text-decoration:underline}
 .mk-marco[data-franja=acento] a.mk-bq-ver{color:${SOBRE_ACENTO}}
 .mk-bq-suave{margin:0;color:${SUAVE}}

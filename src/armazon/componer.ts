@@ -79,8 +79,10 @@ export function datosBarra({ negocio, lista, enlaces, base = "" }: { negocio: Ne
         return /^https:\/\//.test(m.url) && m.texto ? [{ texto: m.texto, href: m.url, externo: true }] : [];
       })
     : lista.filter((x) => TEXTO_ENLACE[x.tipo]).map((x) => ({ texto: TEXTO_ENLACE[x.tipo] as string, href: `${base}#${x.tipo}` }));
-  const r = dibujados.has("agenda") ? hrefDe(enlaces.reservar) : undefined;
-  const p = dibujados.has("pedidos") ? hrefDe(enlaces.pedido) : undefined;
+  // Como en el front: reservar y pedir salen si el negocio tiene el módulo (quien usa la página pasa el enlace solo
+  // entonces), aunque el bloque no esté en el diseño.
+  const r = hrefDe(enlaces.reservar);
+  const p = hrefDe(enlaces.pedido);
   const w = enlacesDeContacto(negocio.contacto).find((e) => e.tipo === "whatsapp");
   const reservar = r && { texto: "Reservar hora", ...r };
   const pedir = p && { texto: "Hacer pedido", ...p };

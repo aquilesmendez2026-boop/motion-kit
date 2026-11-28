@@ -3,7 +3,7 @@
 import { useId } from "react";
 import { MarcoBloque } from "../pagina/MarcoBloque";
 import { useStyles } from "../utils/styles";
-import { ACENTO, BotonBloque, EncabezadoSeccion, MarcaEjemplo, SOBRE_ACENTO, SUAVE, claseBloque, esquina, useEstilosBloques, versionDe } from "./comun";
+import { ACENTO, BotonBloque, EncabezadoSeccion, MarcaEjemplo, SOBRE_ACENTO, SUAVE, claseBloque, esquina, useEstilosBloques, versionDe, ACENTO_TEXTO } from "./comun";
 import { ConVida } from "./ConVida";
 import { sumarDias } from "./fechas";
 import { Icono, icoCalendario } from "./iconos";
@@ -34,7 +34,7 @@ const estilos = () =>
 .mk-bq-clase-que p{margin:0;overflow-wrap:anywhere}
 .mk-bq-clase-que p:first-child{font-weight:600}
 .mk-bq-clase-cupos{flex-shrink:0;margin:0;font-size:.875rem;font-weight:600;text-align:end;color:${SUAVE}}
-.mk-bq-clase-cupos[data-libres]{color:${ACENTO}}
+.mk-bq-clase-cupos[data-libres]{color:${ACENTO_TEXTO}}
 .mk-marco[data-franja=acento] .mk-bq-clase-cupos[data-libres]{color:${SOBRE_ACENTO}}
 .mk-bq-clases-vacio{margin:0;text-align:center;color:${SUAVE}}
 `);

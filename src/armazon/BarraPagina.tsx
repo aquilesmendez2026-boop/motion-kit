@@ -25,7 +25,9 @@ const estilos = () =>
 .mk-ar-nav a,.mk-ar-cuenta{display:inline-flex;align-items:center;padding-block:11.5px;margin-block:-11.5px;font-size:.875rem;color:${SUAVE};text-decoration:none}
 .mk-ar-nav a:hover,.mk-ar-cuenta:hover{text-decoration:underline}
 .mk-ar-cuenta{font-weight:600;white-space:nowrap;color:${TEXTO}}
-.mk-ar-destacado{display:inline-flex;align-items:center;padding:calc(.375rem + 5.5px) 1rem;margin-block:-5.5px;border-radius:${RADIO_BOTON};background:${ACENTO};color:${SOBRE_ACENTO};font-size:.875rem;font-weight:600;white-space:nowrap;text-decoration:none}
+/* El enlace da los 44 px de toque (transparente); la píldora de adentro se ve como en el front (33 px). */
+.mk-ar-destacado{display:inline-flex;padding-block:5.5px;margin-block:-5.5px;color:${SOBRE_ACENTO};text-decoration:none}
+.mk-ar-destacado>span{display:inline-flex;align-items:center;padding:.375rem 1rem;border-radius:${RADIO_BOTON};background:${ACENTO};color:${SOBRE_ACENTO};font-size:.875rem;font-weight:600;white-space:nowrap}
 .mk-ar-menu-boton{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;height:44px;margin-block:-5.5px;padding:0;border:0;border-radius:9999px;background:transparent;color:${TEXTO};cursor:pointer}
 .mk-ar-menu{position:absolute;top:100%;left:0;right:0;border-bottom:1px solid ${BORDE};background:${FONDO};box-shadow:0 12px 24px -12px rgba(0,0,0,.25)}
 .mk-ar-menu[hidden]{display:none}
@@ -95,8 +97,8 @@ export function BarraPagina({ nombre, logoUrl, enlaces, destacado, cuenta, fija,
             </a>
           )}
           {destacado && (
-            <a className="mk-ar-destacado" data-boton="" href={destacado.href} {...externos(destacado.externo)}>
-              {destacado.texto}
+            <a className="mk-ar-destacado" href={destacado.href} {...externos(destacado.externo)}>
+              <span data-boton="">{destacado.texto}</span>
             </a>
           )}
           {enlaces.length > 0 && (

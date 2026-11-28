@@ -1,5 +1,39 @@
 # Cambios
 
+## 0.18.0 (28-11-2026)
+
+El armazón de la página: con esto, la página pública entera sale de motion-kit (diseño:
+`docs/superpowers/specs/2026-11-28-armazon-pagina-design.md`).
+
+- **Entrada nueva, `motion-kit/armazon`:**
+  - `Pagina({ diseno, estilo, negocio, bloques, enlaces, destacados?, sello?, … })` arma la página entera: el tema, avisos,
+    la barra, el encabezado con sus botones y su banda, «lo más pedido», los bloques en filas, el pie y el botón fijo
+    del teléfono;
+  - con receta del equipo, el encabezado del equipo, y con relatos, los relatos, los dos cargados aparte;
+  - la pausa de lo que no está en pantalla.
+  - **`precargarPagina(diseno)`** deja todo listo antes del primer dibujo y nunca rechaza.
+  - **El front solo trae los datos:** el diseño guardado, el tema y la paleta resueltos de su contrato, los datos del
+    negocio y de cada bloque, y las URL.
+- **Responsiva:** todo mide el ancho de la página. Bajo 40rem, la barra lleva **un menú que se abre** con las secciones
+  (es nuevo), los bloques «junto» se apilan y el botón fijo queda abajo.
+- **Se ve igual que la página del front,** comparada por partes (la barra, cada bloque y el pie) con los 29 diseños de
+  dev.
+- **Diferencias a propósito:**
+  - el menú del teléfono;
+  - 44 px de toque en la barra, el pie y su correo;
+  - el pie deja el espacio del botón fijo (en el front, el botón lo tapaba);
+  - **el acento como color de texto:** si el acento de la paleta no llega a AA sobre el fondo o la superficie, los
+    textos en acento (etiquetas, «Ver todos», cupos, precios) van en el color del texto (`--mk-acento-texto`). En las
+    paletas que cumplen no cambia nada.
+- **Las piezas, también sueltas:** `TemaArmazon` (con `variablesArmazon`), `BarraPagina`, `SelloPagina`, `BotonFijo` y
+  la composición pura (`bloquesVisibles`, `franjaDe`, `filasDe`, `datosBarra`…).
+- **`enlacesDeContacto` y `esLinkResenaGoogle`** pasan a módulos chicos: el armazón no trae los bloques de contacto ni
+  de ubicación al cargar.
+- **La vitrina `#armazon`** tiene los 29 diseños, más los casos largo y vacío y uno con relato. Su prueba es
+  `verificar-armazon`.
+- **Peso:** una página entera pesa 13,9 KB al cargar, casi todo el marco, que igual pide el primer bloque. Tope de
+  `armazon`: 15,6.
+
 ## 0.17.0 (28-11-2026)
 
 La carta de precios en motion-kit y `variablesDe` para el front.

@@ -3,7 +3,7 @@
 // bloques/BloqueSellos.tsx.
 import { MarcoBloque } from "../pagina/MarcoBloque";
 import { useStyles } from "../utils/styles";
-import { ACENTO, BotonBloque, EncabezadoSeccion, SOBRE_ACENTO, claseBloque, enlaceDe, useEstilosBloques, versionDe } from "./comun";
+import { ACENTO, BotonBloque, EncabezadoSeccion, SOBRE_ACENTO, claseBloque, enlaceDe, useEstilosBloques, versionDe, ACENTO_TEXTO } from "./comun";
 import { ConVida } from "./ConVida";
 import { Icono, icoDerecha, icoSello } from "./iconos";
 import { TarjetaSellos } from "./TarjetaSellos";
@@ -26,7 +26,7 @@ const estilos = () =>
   (css ??= `
 .mk-bq-sellos{display:flex;flex-direction:column;gap:1rem}
 .mk-bq-sellos-enlace{display:block;color:inherit;text-decoration:none}
-.mk-bq-sellos-ver{display:flex;align-items:center;justify-content:center;gap:.25rem;margin:.75rem 0 0;font-weight:600;color:${ACENTO}}
+.mk-bq-sellos-ver{display:flex;align-items:center;justify-content:center;gap:.25rem;margin:.75rem 0 0;font-weight:600;color:${ACENTO_TEXTO}}
 .mk-marco[data-franja=acento] .mk-bq-sellos-ver{color:${SOBRE_ACENTO}}
 `);
 

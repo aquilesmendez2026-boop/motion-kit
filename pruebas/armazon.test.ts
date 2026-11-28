@@ -120,7 +120,7 @@ test("barra: los enlaces en un nav, el botón del menú cerrado, el destacado y 
   assert.match(a, /<nav[^>]*aria-label="Secciones"/);
   assert.equal((a.match(/href="#(precios|agenda|contacto)"/g) ?? []).length, 6, "en el nav y en el menú del teléfono");
   assert.match(a, /<button[^>]*aria-expanded="false"[^>]*aria-controls="[^"]+"|aria-controls="[^"]+"[^>]*aria-expanded="false"/);
-  assert.match(a, /href="\/r"[^>]*data-boton=""|data-boton=""[^>]*href="\/r"/);
+  assert.match(a, /href="\/r"[^>]*><span data-boton="">Reservar hora<\/span>/);
   assert.ok(!/Mi cuenta/.test(a));
   assert.match(renderToStaticMarkup(h(BarraPagina, { nombre: "Café", enlaces, fija: false, cuenta: "/c" })), /href="\/c"[^>]*>Mi cuenta</);
   assert.ok(!/<button/.test(renderToStaticMarkup(h(BarraPagina, { nombre: "Café", enlaces: [], fija: false }))), "sin enlaces, sin menú");
@@ -210,4 +210,22 @@ test("relatos: con receta del encabezado, mientras carga queda el de siempre gua
 
 test("tema: la base de colores del front (textoSuave) se lee como suave", () => {
   assert.equal(variablesArmazon({ tema: tema("clasico"), paleta: paleta("clasica") }, { colores: { textoSuave: "#123456" } as never })["--mk-suave"], "#123456");
+});
+
+// ── Task 7: el acento como color de texto llega a AA ─────────────────────────────────────────────────────────────────
+import { contraste } from "../src/receta/lamente";
+
+test("tema: el acento para texto es el acento si se lee sobre el fondo y la superficie; si no, el texto", () => {
+  let cambia = 0;
+  for (const p of PALETAS) {
+    const v = variablesArmazon({ tema: tema("clasico"), paleta: p });
+    const c = p.colores;
+    const seLee = contraste(c.acento, c.fondo) >= 4.5 && contraste(c.acento, c.superficie) >= 4.5;
+    assert.equal(v["--mk-acento-texto"], seLee ? c.acento : c.texto, p.id);
+    if (!seLee) cambia++;
+  }
+  assert.ok(cambia > 0, "alguna paleta tiene un acento que no se lee como texto");
+  const comun = readFileSync("src/bloques/comun.tsx", "utf8");
+  assert.match(comun, /a\.mk-bq-ver\{[^}]*color:\$\{ACENTO_TEXTO\}/);
+  assert.match(comun, /\.mk-bq-etiqueta\{[^}]*color:\$\{ACENTO_TEXTO\}/);
 });

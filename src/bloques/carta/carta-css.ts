@@ -2,7 +2,7 @@
 // motion-kit. Rehecho del front (CartaEstilos.tsx, PreciosLista.tsx, FichaProducto.tsx, LoMasPedido.tsx) sin Chakra: los
 // tokens van como valores (letras: xs .75rem, sm .875, lg 1.125, xl 1.25, 2xl 1.5, 3xl 1.875; espacio: n × .25rem; el
 // corte md = 48rem). Los títulos van con :where(h2/h3) para que las reglas del tema manden, como en el front.
-import { ACENTO, BORDE, FONDO, FUENTE_TITULO, MD, REDONDA, SOBRE_ACENTO, SUAVE, SUPERFICIE, TEXTO, esquina } from "../comun";
+import { ACENTO, BORDE, FONDO, FUENTE_TITULO, MD, REDONDA, SOBRE_ACENTO, SUAVE, SUPERFICIE, TEXTO, esquina, ACENTO_TEXTO } from "../comun";
 
 const SOMBRA = "0 1px 2px rgba(40,30,10,.06),0 6px 20px rgba(40,30,10,.08)";
 const XL = esquina("xl", ".75rem");
@@ -42,7 +42,7 @@ export const estilosCarta = () =>
 .mk-ca-desc{margin:0;font-size:.875rem;color:${SUAVE}}
 .mk-ca-desc[data-en=lista]{margin:.125rem 0 0 1.5rem}
 .mk-ca-clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.mk-ca-precio{margin:0;font-weight:700;white-space:nowrap;color:${ACENTO}}
+.mk-ca-precio{margin:0;font-weight:700;white-space:nowrap;color:${ACENTO_TEXTO}}
 .mk-ca-precio[data-tab]{font-variant-numeric:tabular-nums}
 .mk-ca-precio[data-grande]{font-size:1.125rem}
 .mk-ca-nombre{margin:0;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
@@ -170,7 +170,7 @@ ${MD}{.mk-ca-dlg-caja{border-radius:${XL3}}}
 .mk-ca-dlg-cuerpo{display:flex;flex-direction:column;gap:.75rem;padding:1.25rem}
 .mk-ca-dlg-titulo-fila{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem}
 .mk-ca-dlg-cuerpo :where(h3){margin:0;font-size:1.5rem;font-weight:600;line-height:1.875rem;overflow-wrap:anywhere;font-family:${FUENTE_TITULO}}
-.mk-ca-dlg-precio{margin:0;flex-shrink:0;font-size:1.125rem;font-weight:700;color:${ACENTO}}
+.mk-ca-dlg-precio{margin:0;flex-shrink:0;font-size:1.125rem;font-weight:700;color:${ACENTO_TEXTO}}
 .mk-ca-dlg-texto{margin:0;color:${SUAVE}}
 
 /* Lo más pedido. */
@@ -185,5 +185,5 @@ ${MD}{.mk-ca-lmp :where(h2){font-size:1.875rem}}
 .mk-ca-lmp-tarjeta img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .mk-ca-lmp-datos{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;padding:1rem}
 .mk-ca-lmp-nombre{margin:0;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
-.mk-ca-lmp-precio{margin:0;flex-shrink:0;font-weight:700;color:${ACENTO}}
+.mk-ca-lmp-precio{margin:0;flex-shrink:0;font-weight:700;color:${ACENTO_TEXTO}}
 `);

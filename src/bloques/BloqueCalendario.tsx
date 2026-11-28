@@ -2,7 +2,7 @@
 // «Viva»: FechasQueVienen de motion-kit/momentos. Del front: bloques/BloqueCalendario.tsx.
 import { MarcoBloque } from "../pagina/MarcoBloque";
 import { useStyles } from "../utils/styles";
-import { ACENTO, BotonBloque, EncabezadoSeccion, MarcaEjemplo, SOBRE_ACENTO, SUAVE, TEXTO, claseBloque, esquina, useEstilosBloques, versionDe } from "./comun";
+import { ACENTO, BotonBloque, EncabezadoSeccion, MarcaEjemplo, SOBRE_ACENTO, SUAVE, TEXTO, claseBloque, esquina, useEstilosBloques, versionDe, ACENTO_TEXTO } from "./comun";
 import { ConVida } from "./ConVida";
 import { etiquetaDia, hoyEnChile } from "./fechas";
 import { Icono, icoCalendario } from "./iconos";
@@ -43,7 +43,7 @@ const estilos = () =>
 .mk-bq-cal-linea[data-tipo=cerrado] .mk-bq-cal-dia{text-decoration:line-through}
 .mk-bq-cal-hora{font-variant-numeric:tabular-nums;color:${SUAVE}}
 .mk-bq-cal-titulo{flex:1;min-width:0;margin:0;font-weight:600;overflow-wrap:anywhere}
-.mk-bq-cal-marca{flex-shrink:0;margin:0;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.025em;color:${ACENTO}}
+.mk-bq-cal-marca{flex-shrink:0;margin:0;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.025em;color:${ACENTO_TEXTO}}
 .mk-bq-cal-linea[data-tipo=cerrado] .mk-bq-cal-marca{color:${SUAVE}}
 .mk-marco[data-franja=acento] .mk-bq-cal-marca{color:${SOBRE_ACENTO}}
 .mk-bq-cal-vacio{margin:0;text-align:center;color:${SUAVE}}

@@ -1485,6 +1485,23 @@ Los 22 bloques de la página pública de La Mente salen de `motion-kit/bloques` 
     sueltos.
 - **Lo que sigue:** las versiones nuevas y los bloques de cba y Ni Tan Mal (`docs/superpowers/specs/2026-11-28-inventario-cba-nitanmal.md`).
 
+## El armazón de la página (desde el 28-11-2026)
+
+`motion-kit/armazon` arma la página pública entera de un negocio con `Pagina` (diseño:
+`docs/superpowers/specs/2026-11-28-armazon-pagina-design.md`; plan: `docs/superpowers/plans/2026-11-28-armazon-pagina.md`).
+
+- **Cómo se usa:**
+  - antes del primer dibujo, `await precargarPagina(diseno, { loMasPedido })`, junto con los datos de la página;
+  - después, `<Pagina diseno estilo={{ tema, paleta }} negocio bloques enlaces destacados sello pantallaCompleta />`.
+  - El front resuelve el tema y la paleta de su contrato y arma las URL. `enlaces.reservar` y `enlaces.pedido` se pasan
+    solo si el negocio tiene ese módulo.
+- **Responsivo:** mide el ancho de la página (40rem). En el teléfono van el menú, los bloques apilados y el botón fijo.
+- **Cómo se prueba:**
+  - la vitrina `#armazon?d=<diseño>[&v=largo|vacio][&relato=…]` y `?piezas`;
+  - `verificar-armazon` (barra, fijo, relatos y vitrina);
+  - la comparación con el front: `.superpowers/comparar-bloques/comparar-armazon.mjs [ancho]`, por partes, con la
+    página de la copia fija del front.
+
 ## Regla de los contratos (28-11-2026)
 
 Si un contrato cambia el nombre o el sentido de un campo, sube su `version` (y la de `contrato/indice.json`) y el

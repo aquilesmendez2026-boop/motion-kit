@@ -1,6 +1,6 @@
 // El CSS del encabezado (la portada) en sus nueve composiciones. Perezoso. Los cortes de pantalla (`md`, 48rem) son los
 // del front; las dos columnas dependen del ancho de la página (container query, 40rem), como allá.
-import { ACENTO, BORDE, FONDO, FUENTE_TITULO, MD, RADIO_BOTON, REDONDA, SOBRE_ACENTO, SUAVE, SUPERFICIE, TEXTO, esquina } from "./comun";
+import { ACENTO, BORDE, FONDO, FUENTE_TITULO, MD, RADIO_BOTON, REDONDA, SOBRE_ACENTO, SUAVE, SUPERFICIE, TEXTO, esquina, ACENTO_TEXTO } from "./comun";
 
 const COL = "@container (min-width:40rem)";
 const MARGEN_LATERAL = "clamp(1.5rem,5cqi,5rem)";
@@ -20,7 +20,7 @@ ${MD}{.mk-bq-enc-nombre{font-size:3.75rem}}
 .mk-bq-enc-nombre[data-tamano]{font-size:var(--tamano)!important;line-height:.9}
 .mk-bq-enc-botones{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.5rem}
 .mk-bq-enc-botones[data-centro]{justify-content:center}
-.mk-bq-enc-boton{display:inline-flex;align-items:center;gap:6px;padding:.75rem 1.75rem;border:2px solid ${ACENTO};border-radius:${RADIO_BOTON};background:transparent;color:${ACENTO};font-weight:600;text-decoration:none}
+.mk-bq-enc-boton{display:inline-flex;align-items:center;gap:6px;padding:.75rem 1.75rem;border:2px solid ${ACENTO};border-radius:${RADIO_BOTON};background:transparent;color:${ACENTO_TEXTO};font-weight:600;text-decoration:none}
 .mk-bq-enc-boton[data-boton=lleno]{background:${ACENTO};color:${SOBRE_ACENTO}}
 .mk-bq-enc-boton:hover{opacity:.88;text-decoration:none}
 .mk-marco[data-franja=acento] .mk-bq-enc-boton{border-color:${SOBRE_ACENTO};color:${SOBRE_ACENTO}}

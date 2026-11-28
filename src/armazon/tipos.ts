@@ -45,7 +45,9 @@ export interface NegocioPagina {
 export type BloquesPagina = Partial<Record<TipoBloque, { datos: unknown; enlaces?: unknown; ejemplo?: boolean }>>;
 
 export interface EnlacesPagina {
+  /** Solo si el negocio tiene calendarios para reservar: el botón destacado y el del encabezado. */
   reservar?: Enlace;
+  /** Solo si el negocio recibe pedidos. */
   pedido?: Enlace;
   cuenta?: Enlace;
   /** El registro en el panel de La Mente (el sello del pie). */

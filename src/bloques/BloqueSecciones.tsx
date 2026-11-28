@@ -3,7 +3,7 @@
 // bloques/BloqueSecciones.tsx.
 import { MarcoBloque } from "../pagina/MarcoBloque";
 import { useStyles } from "../utils/styles";
-import { ACENTO, EncabezadoSeccion, FUENTE_TITULO, MD, REDONDA, SOBRE_ACENTO, SUAVE, claseBloque, esquina, useEstilosBloques, versionDe } from "./comun";
+import { ACENTO, EncabezadoSeccion, FUENTE_TITULO, MD, REDONDA, SOBRE_ACENTO, SUAVE, claseBloque, esquina, useEstilosBloques, versionDe, ACENTO_TEXTO } from "./comun";
 import { ConVida } from "./ConVida";
 import { Icono, icoAbajo } from "./iconos";
 import type { PropsBloque } from "./tipos";
@@ -45,7 +45,7 @@ ${MD}{.mk-bq-secciones{gap:4rem}}
 .mk-bq-persona p,.mk-bq-persona :where(h3){margin:0;overflow-wrap:anywhere}
 .mk-bq-inicial{display:flex;align-items:center;justify-content:center;width:3.5rem;height:3.5rem;border-radius:${REDONDA};background:${ACENTO};color:${SOBRE_ACENTO};font-size:1.25rem;font-weight:800;font-family:${FUENTE_TITULO}}
 .mk-bq-persona :where(h3){font-size:1rem;font-weight:700;line-height:1.875rem}
-.mk-bq-persona-cargo{font-size:.875rem;font-weight:600;color:${ACENTO}}
+.mk-bq-persona-cargo{font-size:.875rem;font-weight:600;color:${ACENTO_TEXTO}}
 .mk-marco[data-franja=acento] .mk-bq-persona-cargo{color:inherit}
 .mk-bq-pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));gap:1.25rem;margin:0;padding:0;list-style:none}
 .mk-bq-paso{display:flex;flex-direction:column;gap:.375rem}

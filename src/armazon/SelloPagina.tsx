@@ -15,6 +15,7 @@ const estilos = () =>
 .mk-ar-sello p{margin:0;overflow-wrap:anywhere}
 .mk-ar-sello p+p,.mk-ar-sello p+div,.mk-ar-sello a+p,.mk-ar-sello a+div,.mk-ar-sello span+p,.mk-ar-sello span+div{margin-top:.5rem}
 .mk-ar-sello a{color:inherit}
+.mk-ar-sello-correo{display:inline-block;padding-block:14.5px;margin-block:-14.5px;text-decoration:underline}
 .mk-ar-sello-linea{display:inline-block;padding-block:13px;margin-block:-13px;text-decoration:none}
 .mk-ar-sello-legal{display:flex;justify-content:center;gap:1rem}
 .mk-ar-sello-legal a{display:inline-flex;align-items:center;padding-block:13px;margin-block:-13px;text-decoration:underline}
@@ -66,7 +67,7 @@ export function SelloPagina({ registro, privacidad, seguridad, terminos, sinMarc
       {contacto && (
         <p>
           {t.porTusDatos}
-          {negocio ? ` en ${negocio}` : ""}, {t.escribele} <a href={`mailto:${contacto}`} style={{ textDecoration: "underline" }}>{contacto}</a>
+          {negocio ? ` en ${negocio}` : ""}, {t.escribele} <a className="mk-ar-sello-correo" href={`mailto:${contacto}`}>{contacto}</a>
         </p>
       )}
       {enlacesLegales.length > 0 && <div className="mk-ar-sello-legal">{enlacesLegales}</div>}

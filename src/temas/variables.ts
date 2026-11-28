@@ -29,7 +29,7 @@ export const VARIABLES_TODAS: readonly string[] = [
   // De las piezas del panel que nadie pone en un tema.
   "--mk-bien", "--mk-aviso", "--mk-estado-texto", "--mk-estado-gris", "--mk-estado-morado", "--mk-estado-naranjo", "--mk-estado-rojo", "--mk-estado-verde",
   // De la página.
-  "--mk-esquina", "--mk-esquina-redonda",
+  "--mk-esquina", "--mk-esquina-redonda", "--mk-acento-texto",
 ];
 
 export interface OpcionesVariables {
