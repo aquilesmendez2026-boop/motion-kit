@@ -30,6 +30,7 @@ test("contratos: el índice dice la versión y todos los contratos", () => {
     "partitura-motionkit.json",
     "partituras-casa-motionkit.json",
     "temas-motionkit.json",
+    "diseno-motionkit.json",
   ]);
   for (const c of i.contratos) assert.ok(Number.isInteger(c.version) && c.version >= 1, `${c.archivo} sin versión`);
 });

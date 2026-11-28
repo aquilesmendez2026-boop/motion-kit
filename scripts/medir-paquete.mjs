@@ -10,7 +10,7 @@ import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 
 const DIST = "dist";
-const ENTRADAS = ["motion-kit", "encabezado", "pagina", "momentos", "escena", "receta", "director", "partitura", "luz", "interfaz", "comic", "temas"];
+const ENTRADAS = ["motion-kit", "encabezado", "pagina", "momentos", "escena", "receta", "director", "partitura", "luz", "interfaz", "comic", "temas", "marco"];
 const CSS = ["estilos.css", "estilos-encabezado.css", "estilos-pagina.css", "estilos-momentos.css", "estilos-luz.css"];
 
 /**
@@ -40,7 +40,7 @@ const CSS = ["estilos.css", "estilos-encabezado.css", "estilos-pagina.css", "est
 // SubirImagen, avisos, Cargando y lo que llega).
 // 27-11-2026 (decisiones de Aquiles: «1 sí, 2 sí»): motion-kit 105 (nadie en La Mente importa el paquete entero), interfaz
 // 28 (el grupo 1: botón que guarda, copiar, confirmar, campo) y comic 14 (la entrada nueva con el cómic del panel).
-export const TOPES_KB = { "motion-kit": 105, encabezado: 35, pagina: 17, momentos: 17, escena: 16, receta: 10, director: 10, partitura: 9, luz: 8, interfaz: 28, comic: 14, temas: 8 }; // temas: el catálogo, aprobado por Aquiles el 28-11
+export const TOPES_KB = { "motion-kit": 108.5, encabezado: 35, pagina: 22.5, momentos: 17, escena: 16, receta: 10, director: 10, partitura: 9, luz: 8, interfaz: 28, comic: 14, temas: 8, marco: 6 }; // temas: el catálogo, aprobado por Aquiles el 28-11. Fase 4: pagina 17 → 22,5 y motion-kit 105 → 108,5 por el marco de bloque (lo medido + 0,3, como dice el plan); marco, la entrada liviana del marco
 /** Lo que importa el panel desde `motion-kit/interfaz`, con su tope (KB gzip, al cargar y con lo que no usa descartado). */
 const USOS = [
   { nombre: "motion-kit/interfaz { Accordion, CountUp }", entrada: "interfaz", piezas: ["Accordion", "CountUp"], tope: 5 },
@@ -56,6 +56,8 @@ const USOS = [
   { nombre: "motion-kit/interfaz { IconoCaja, Pastilla }", entrada: "interfaz", piezas: ["IconoCaja", "Pastilla"], tope: 1.5 },
   { nombre: "motion-kit/interfaz { TarjetaFila }", entrada: "interfaz", piezas: ["TarjetaFila"], tope: 2.5 },
   { nombre: "motion-kit/interfaz { CabezaSeccion, Seccion, GrillaTarjetas, Selector }", entrada: "interfaz", piezas: ["CabezaSeccion", "Seccion", "GrillaTarjetas", "Selector"], tope: 3.3 }, // 3; 3,1 por la cabecera en el teléfono y el espacio de la sección (fase 3); 3,3 por el control suelto (v0.9.2, Selector trae Campo)
+  { nombre: "motion-kit/marco { MarcoBloque }", entrada: "marco", piezas: ["MarcoBloque"], tope: 5.6 }, // fase 4: el marco solo (los efectos y las letras van aparte)
+  { nombre: "motion-kit/marco { MarcoBloque, LetrasTitulo }", entrada: "marco", piezas: ["MarcoBloque", "LetrasTitulo"], tope: 7 },
   { nombre: "motion-kit/interfaz { BarraLateral }", entrada: "interfaz", piezas: ["BarraLateral"], tope: 3 }, // con IconoCaja (0,8 de eso); 3 por insignia, nombre corto, atributos y la receta del front (fase 3)
   { nombre: "motion-kit/comic { Mano }", entrada: "comic", piezas: ["Mano"], tope: 3 },
   { nombre: "motion-kit/comic { Vacio }", entrada: "comic", piezas: ["Vacio"], tope: 4 },

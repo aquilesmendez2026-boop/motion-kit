@@ -133,6 +133,16 @@ function Precio() {
 }
 createRoot(document.getElementById("raiz")!).render(<Precio />);
 `);
+writeFileSync(join(P, "pagina-marco.tsx"), `
+import { createRoot } from "react-dom/client";
+import { LetrasTitulo, MarcoBloque } from "motion-kit/marco";
+
+createRoot(document.getElementById("raiz")!).render(
+  <MarcoBloque tipo="precios" version="carta" franja="superficie" ajustes={{ corte: "ola", efecto: "destellos", letras: "suben" }}>
+    <h2><LetrasTitulo texto="Nuestra carta" letras="suben" /></h2>
+  </MarcoBloque>,
+);
+`);
 writeFileSync(join(P, "panel-completo.tsx"), `
 import { createRoot } from "react-dom/client";
 import { Cargando, SubirImagen, ToastProvider, useToast } from "motion-kit/interfaz";
@@ -285,6 +295,23 @@ const control = await build({
 const textoControl = Object.keys(control.metafile.outputs).filter((f) => f.endsWith(".js")).map((f) => readFileSync(join(P, f), "utf8")).join("");
 ok(textoControl.includes(".mk-control"), "useEstilosControl trae el CSS del control suelto");
 for (const pieza of ["mk-barra", "mk-tarjeta-fila", "mk-subir", "mk-confirmar", "mk-bp"]) ok(!textoControl.includes(pieza), `useEstilosControl no trae «${pieza}»`);
+
+// 12. Una página que solo usa el marco de bloque (fase 4): trae motion-kit/marco, liviano, sin relatos ni lo demás.
+const marco = await build({
+  entryPoints: [join(P, "pagina-marco.tsx")], absWorkingDir: P, bundle: true, splitting: true, format: "esm", minify: true,
+  outdir: join(P, "salida-marco"), metafile: true, write: true, jsx: "automatic", external: ["react", "react-dom", "react-dom/client", "react/jsx-runtime"], logLevel: "error",
+});
+const delKitMarco = Object.keys(marco.metafile.inputs).filter((f) => f.includes("node_modules/motion-kit/"));
+const ajenosMarco = delKitMarco.filter((f) => /\/(motion-kit|encabezado|pagina|escena|momentos|director|partitura|luz|interfaz|comic|temas)\.js$/.test(f));
+ok(delKitMarco.some((f) => f.endsWith("/marco.js")) && ajenosMarco.length === 0, "una página con el marco solo trae motion-kit/marco" + (ajenosMarco.length ? ": " + ajenosMarco.join(", ") : ""));
+// Lo que se baja al cargar: todos los trozos menos el de los efectos (EfectoMarco), que va perezoso.
+const trozosMarco = Object.keys(marco.metafile.outputs).filter((f) => f.endsWith(".js") && !Object.keys(marco.metafile.outputs[f].inputs).some((i) => /EfectoMarco/.test(i)));
+const textoMarco = trozosMarco.map((f) => readFileSync(join(P, f), "utf8")).join("");
+for (const pieza of ["mk-relato", "mk-enc", "mk-escena", "mk-bp", "mk-campo"]) ok(!textoMarco.includes(pieza), `no se cuela «${pieza}» en una página con el marco`);
+const pesoMarco = gzipSync(textoMarco, { level: 9 }).length / 1000;
+ok(pesoMarco < 7.5, `una página con el marco y las letras pesa ${pesoMarco.toFixed(1)} KB comprimidos al cargar (menos de 7,5; los efectos se bajan aparte)`);
+// esbuild marca cada import() como entrada: lo que importa es que los efectos vayan en un trozo sin el marco.
+ok(Object.values(marco.metafile.outputs).some((o) => Object.keys(o.inputs).some((i) => /EfectoMarco/.test(i)) && !Object.keys(o.inputs).some((i) => /\/marco\.js$/.test(i))), "los efectos del bloque se bajan aparte (EfectoMarco)");
 
 console.log(fallos ? `\n${fallos} fallas` : "\ntodo bien");
 process.exit(fallos ? 1 : 0);

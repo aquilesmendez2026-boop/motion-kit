@@ -101,6 +101,26 @@ Ordenado por cuánto aportan a una plantilla.
 | `Cursor` personalizado | Sitios de portafolio | Solo con puntero fino |
 | `BrowserFrame` | Marco de navegador para capturas | Par de `DeviceFrame` |
 
+## Paquete v0.10.0 (28-11-2026)
+
+Etiqueta `v0.10.0`: fase 4 de «Un solo motor», **el catálogo de página** (ver «Catálogo de página»).
+- Trae un contrato nuevo, `contrato/diseno-motionkit.json` (versión 1; los otros no cambian).
+- Trae una entrada nueva, `motion-kit/marco`, con `MarcoBloque` y `LetrasTitulo`.
+- Se instala con `github:aquilesmendez2026-boop/motion-kit#v0.10.0`.
+
+**Antes de la etiqueta:** `verificar --desde=v0.9.2` y la pasada rápida. Además: la suite, los tipos, los pesos,
+`probar-paquete`, `npm run diseno`, `npm run temas`, `npm run tabla` y `npm run contrato -- --revisar`.
+
+**Revisión final en Opus:** 5 importantes, más 4 menores que subí de grado, todos arreglados con su prueba:
+- con movimiento reducido, la regla que muestra el bloque perdía y las tarjetas con «inclinación» giraban;
+- la prueba de 390 px no podía fallar;
+- sobre una franja de acento, la palabra en acento del título no se leía;
+- una cinta corta con entrada al final de la página quedaba invisible;
+- un `aire` desconocido dejaba el bloque sin relleno;
+- el encargo no avisaba la convivencia con las reglas del front.
+
+Quedan 6 menores anotados.
+
 ## Paquete v0.9.2 (28-11-2026)
 
 Etiqueta `v0.9.2`: el control suelto (`useEstilosControl()` y `.mk-control`) y `Campo` con `id`, para que el front
@@ -1404,6 +1424,30 @@ Chakra y los colores de cada grupo.
   - `vivo` (la barra).
 - `verificar-temas` (la guía con los 14 temas).
 - `probar-paquete`: un panel con `BotonPanel`, `TarjetaFila` y `BarraLateral` solo trae `interfaz`.
+
+## Catálogo de página (28-11-2026)
+
+Fase 4 de «Un solo motor» (plan `docs/superpowers/plans/2026-11-28-un-solo-motor-fase-4.md`). El diseño de la página
+de La Mente sale de motion-kit.
+
+- **El catálogo** (`src/diseno`):
+  - `BLOQUES` (22, con sus versiones; la primera es la mínima y nunca cambia);
+  - `AJUSTES` (13: los del bloque y los de la marca);
+  - `FIJOS` y `POR_DEFECTO`;
+  - `valorDe(ajuste, valor)`, que ignora lo que no está en el catálogo.
+- **El contrato** `contrato/diseno-motionkit.json`:
+  - tiene la forma del `diseno.json` del backend, que lo copia y lo valida;
+  - las paletas, los temas y las mezclas salen del catálogo de temas;
+  - `npm run diseno` lo compara con el backend mientras el backend tenga el suyo;
+  - los diseños guardados de dev (`pruebas/casos-diseno/`, cuando el backend los saque) tienen que cumplirlo.
+- **El marco de cada bloque** (`motion-kit/marco`, también en `motion-kit/pagina`):
+  - `MarcoBloque` (tipo, versión, franja, ajustes, aire, portada…) y `LetrasTitulo`;
+  - un valor desconocido se ignora;
+  - el «Con vida» de los bloques de botón no va en el marco: lo pone quien lo usa como hijo;
+  - el contrato con el contenido son los atributos de hoy: `data-tarjeta`, `data-letras-texto`, `data-letra` (con `--i`),
+    `data-encabezado-seccion`, `data-portada-foto` y `data-escena`.
+- **Pruebas:** `pruebas/diseno.test.ts`, `pruebas/contratos.test.ts`, `scripts/verificar-marco.mjs` (`#marco`) y
+  `probar-paquete` (una página con el marco solo trae `motion-kit/marco`).
 
 ## Regla de los contratos (28-11-2026)
 

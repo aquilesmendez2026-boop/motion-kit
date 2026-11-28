@@ -221,6 +221,11 @@ export {
 export { contratoEncabezado, textoContrato } from "./receta/contrato";
 export { contratoPagina, textoContratoPagina } from "./relatos/contrato-pagina";
 export type { RecetaEncabezado, BotonReceta, ErrorReceta, ResultadoReceta, OpcionesProps, Tratamiento, FranjaHora } from "./receta/index";
+// El marco de cada bloque de la página (fase 4 de «Un solo motor»).
+export { MarcoBloque } from "./pagina/MarcoBloque";
+export { LetrasTitulo } from "./pagina/LetrasTitulo";
+export type { LetrasTituloProps } from "./pagina/LetrasTitulo";
+export type { MarcoBloqueProps, AjustesMarco, Franja, Aire } from "./pagina/MarcoBloque";
 export { franjaDe, VERSIONES_RECETA } from "./receta/index";
 // Herramienta del editor (no de la página): solo en motion-kit.
 export { paletaDeFoto, paletaDesdePixeles } from "./receta/paletaDeFoto";

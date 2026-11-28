@@ -1,5 +1,41 @@
 # Cambios
 
+## 0.10.0 (28-11-2026)
+
+Fase 4 de «Un solo motor»: **el catálogo de página**. El diseño de la página (bloques, versiones, ajustes, fijos y lo
+de por defecto) y el marco de cada bloque pasan del backend y del front de La Mente a motion-kit.
+
+- **Contrato nuevo, `contrato/diseno-motionkit.json`** (versión 1, en `indice.json`).
+  - Tiene la misma forma que el `diseno.json` del backend, y una prueba exige que sean iguales clave por clave, salvo
+    el comentario y la versión.
+  - Las paletas, los temas y las mezclas salen del catálogo de temas.
+  - La fuente es `src/diseno/datos.ts`, importado una vez del backend. `npm run diseno` revisa en las dos direcciones
+    que sigan dando lo mismo.
+- **`src/diseno`**: el catálogo (`BLOQUES`, `AJUSTES`, `FIJOS`, `POR_DEFECTO`), sus tipos y `valorDe`. `valorDe` deja
+  pasar un ajuste del catálogo e ignora lo demás, así un diseño guardado nunca se rompe.
+- **`MarcoBloque`** (en `motion-kit/marco`, entrada nueva y liviana, y en `motion-kit/pagina`): el `Marco` del front
+  sin Chakra.
+  - Dibuja la franja (fondo, superficie, acento, y foto con velo, que sin portada queda fondo) y los colores de sobre
+    el acento.
+  - También el corte, los 6 dibujos, el aire y el espacio, el ancho, el alto, la alineación y la entrada suave al
+    llegar a la pantalla.
+  - Los efectos (destellos, barrido, aurora, rayos y foco) van en una capa que se baja aparte (`EfectoMarco`).
+    Letras, flotar, parallax y las tarjetas se aplican con CSS.
+  - Lee `--mk-*` con respaldo `--lm-*`.
+- **`LetrasTitulo`**: el título con las letras del bloque (suben, máquina, onda, brillo, neón, falla, contorno, sombra,
+  degradado). Trae sus reglas, así que un bloque sin letras no las carga.
+- **Cambios a propósito:**
+  - el efecto «letras» ya no anima `clip-path`: una capa del color de la franja se desliza con `transform`;
+  - con movimiento reducido, todo queda quieto y visible, y las tarjetas con «inclinación» no giran;
+  - sobre una franja de acento, la palabra en acento del título va en el color de sobre el acento.
+- **Demo:** la vitrina `#marco` (un bloque por cada valor de cada ajuste, una paleta oscura de acento claro, valores
+  que no existen y los diseños de dev cuando lleguen). Prueba nueva: `verificar-marco`.
+- **Pesos:**
+  - `motion-kit/marco`: 5,7 de 6 KB. El marco solo pesa 5,4 KB y con las letras 6,8; los efectos van aparte.
+  - `motion-kit/pagina`: 22,5 KB, antes 17.
+  - `motion-kit`: 108,5 KB, antes 105.
+- **Tabla de nombres:** 28 alias `--lmt-*` que el front borró en su fase 3 quedan marcados.
+
 ## 0.9.2 (28-11-2026)
 
 Dos pedidos del front de La Mente para terminar su fase 3, con unos 170 controles que `Campo` no cubría. Ningún contrato

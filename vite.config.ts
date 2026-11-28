@@ -32,6 +32,7 @@ export default defineConfig(({ command, mode }) => ({
               interfaz: fileURLToPath(new URL("./src/entradas/interfaz.ts", import.meta.url)),
               comic: fileURLToPath(new URL("./src/entradas/comic.ts", import.meta.url)),
               temas: fileURLToPath(new URL("./src/entradas/temas.ts", import.meta.url)),
+              marco: fileURLToPath(new URL("./src/entradas/marco.ts", import.meta.url)),
               receta: fileURLToPath(new URL("./src/receta/index.ts", import.meta.url)),
             },
             formats: ["es", "cjs"],

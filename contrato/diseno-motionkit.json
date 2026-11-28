@@ -1,0 +1,611 @@
+{
+  "$comentario": "Diseño de la página, versión 1. Generado por scripts/generar-contrato.mjs desde src/diseno/datos y src/temas/datos de motion-kit: no editar a mano (fase 4 de «Un solo motor»; antes lo mandaba diseno.json del backend, con la misma forma). Bloques (la primera versión de cada uno es la mínima y nunca cambia), ajustes (por bloque: fondo, corte, entrada, alineacion, ancho, tarjetas, espacio, efecto, alto, letras; de la marca: botones, aire, botonFijo), fijos (arriba y abajo) y lo de por defecto. Las paletas, los temas de la página y las mezclas son los de temas-motionkit.json. Solo se suma: ninguna versión, ajuste ni id se renombra ni se quita.",
+  "version": 1,
+  "paletas": [
+    "clasica",
+    "arena",
+    "bosque",
+    "oceano",
+    "terracota",
+    "ciruela",
+    "noche",
+    "menta",
+    "neon",
+    "papel",
+    "rock",
+    "rustico"
+  ],
+  "bloques": {
+    "encabezado": [
+      "centrado",
+      "editorial",
+      "partido",
+      "tarjeta",
+      "gigante",
+      "banda",
+      "foto",
+      "logo",
+      "minimo"
+    ],
+    "precios": [
+      "boton",
+      "tarjetas",
+      "lista",
+      "mosaico",
+      "pestanas",
+      "carta",
+      "destacada",
+      "iconos",
+      "viva"
+    ],
+    "contacto": [
+      "botones",
+      "partido",
+      "viva"
+    ],
+    "ubicacion": [
+      "simple",
+      "tarjeta",
+      "viva"
+    ],
+    "agenda": [
+      "boton",
+      "calendarios",
+      "viva"
+    ],
+    "sellos": [
+      "boton",
+      "tarjeta",
+      "viva"
+    ],
+    "pedidos": [
+      "boton",
+      "destacado",
+      "viva"
+    ],
+    "buzon": [
+      "boton",
+      "viva"
+    ],
+    "encuestas": [
+      "tarjeta",
+      "viva"
+    ],
+    "resenas": [
+      "tarjetas",
+      "viva"
+    ],
+    "sorteos": [
+      "tarjeta",
+      "viva"
+    ],
+    "eventos": [
+      "lista"
+    ],
+    "novedades": [
+      "tarjetas",
+      "viva"
+    ],
+    "enlaces": [
+      "botones",
+      "viva"
+    ],
+    "episodios": [
+      "lista",
+      "viva"
+    ],
+    "galeria": [
+      "mosaico",
+      "viva",
+      "carrusel"
+    ],
+    "secciones": [
+      "apiladas",
+      "viva"
+    ],
+    "clases": [
+      "semana",
+      "viva"
+    ],
+    "calendario": [
+      "proximas",
+      "viva"
+    ],
+    "cotizaciones": [
+      "boton",
+      "viva"
+    ],
+    "avisos": [
+      "franja",
+      "viva"
+    ],
+    "cinta": [
+      "corre",
+      "quieta",
+      "viva"
+    ]
+  },
+  "temas": {
+    "clasico": {
+      "premium": false
+    },
+    "papel": {
+      "premium": true
+    },
+    "rock": {
+      "premium": true
+    },
+    "rustico": {
+      "premium": true
+    },
+    "neon": {
+      "premium": true
+    },
+    "mano": {
+      "premium": true
+    },
+    "retro": {
+      "premium": true
+    },
+    "bruto": {
+      "premium": true
+    },
+    "deco": {
+      "premium": true
+    },
+    "andino": {
+      "premium": true
+    },
+    "hamburgueseria": {
+      "premium": true
+    },
+    "peruano": {
+      "premium": true
+    }
+  },
+  "mezclas": {
+    "cafe-de-barrio": {
+      "nombre": "Café de barrio",
+      "rubros": [
+        "comida"
+      ],
+      "tema": "papel",
+      "paleta": "arena",
+      "porQue": "Crema y tostado con una letra editorial: cálido, cercano y con oficio, como el café de la esquina."
+    },
+    "hamburguesa-de-noche": {
+      "nombre": "Hamburguesa de noche",
+      "rubros": [
+        "comida"
+      ],
+      "tema": "hamburgueseria",
+      "paleta": "noche",
+      "porQue": "Fondo oscuro y acento amarillo: el par de la comida rápida, con apetito y ganas de salir."
+    },
+    "cocina-de-la-casa": {
+      "nombre": "Cocina de la casa",
+      "rubros": [
+        "comida"
+      ],
+      "tema": "mano",
+      "paleta": "terracota",
+      "porQue": "Letra a mano y terracota: comida casera, picada o pastelería de barrio."
+    },
+    "sabor-con-fuego": {
+      "nombre": "Sabor con fuego",
+      "rubros": [
+        "comida"
+      ],
+      "tema": "peruano",
+      "paleta": "papel",
+      "porQue": "Rojo ladrillo sobre crema con letra gruesa: parrilla, cocina peruana o sanguchería con carácter."
+    },
+    "salon-sereno": {
+      "nombre": "Salón sereno",
+      "rubros": [
+        "belleza"
+      ],
+      "tema": "clasico",
+      "paleta": "arena",
+      "porQue": "Neutros suaves y limpios: peluquería o estética que vende calma y confianza."
+    },
+    "elegancia-deco": {
+      "nombre": "Elegancia déco",
+      "rubros": [
+        "belleza"
+      ],
+      "tema": "deco",
+      "paleta": "ciruela",
+      "porQue": "Letra fina en mayúsculas y ciruela: uñas, maquillaje o estética con aire de lujo."
+    },
+    "barberia-dorada": {
+      "nombre": "Barbería dorada",
+      "rubros": [
+        "belleza"
+      ],
+      "tema": "deco",
+      "paleta": "noche",
+      "porQue": "Negro con acento dorado: la barbería clásica, sobria y de cuidado."
+    },
+    "estudio-retro": {
+      "nombre": "Estudio retro",
+      "rubros": [
+        "belleza",
+        "otro"
+      ],
+      "tema": "retro",
+      "paleta": "terracota",
+      "porQue": "Letra redonda de los 70 y terracota: peluquería joven, tatuajes o tienda con onda."
+    },
+    "consulta-de-confianza": {
+      "nombre": "Consulta de confianza",
+      "rubros": [
+        "salud"
+      ],
+      "tema": "clasico",
+      "paleta": "oceano",
+      "porQue": "Azul sobre blanco con letra limpia: consulta, dentista o centro médico que da confianza."
+    },
+    "bienestar-verde": {
+      "nombre": "Bienestar verde",
+      "rubros": [
+        "salud"
+      ],
+      "tema": "clasico",
+      "paleta": "menta",
+      "porQue": "Verde menta: nutrición, terapias o farmacia de barrio con aire fresco."
+    },
+    "terapia-natural": {
+      "nombre": "Terapia natural",
+      "rubros": [
+        "salud",
+        "clases"
+      ],
+      "tema": "papel",
+      "paleta": "bosque",
+      "porQue": "Verde bosque con letra serena: psicología, terapias o masajes; calmado y humano."
+    },
+    "kine-en-movimiento": {
+      "nombre": "Kine en movimiento",
+      "rubros": [
+        "salud",
+        "clases"
+      ],
+      "tema": "andino",
+      "paleta": "oceano",
+      "porQue": "Azul con letra firme y redonda: kinesiología o rehabilitación, confianza con energía."
+    },
+    "respira": {
+      "nombre": "Respira",
+      "rubros": [
+        "clases"
+      ],
+      "tema": "mano",
+      "paleta": "menta",
+      "porQue": "Verde suave y letra a mano: yoga, pilates o meditación."
+    },
+    "gimnasio-intenso": {
+      "nombre": "Gimnasio intenso",
+      "rubros": [
+        "clases"
+      ],
+      "tema": "rock",
+      "paleta": "rock",
+      "porQue": "Negro y rojo con letra condensada en mayúsculas: el par del entrenamiento fuerte."
+    },
+    "clases-que-se-notan": {
+      "nombre": "Clases que se notan",
+      "rubros": [
+        "clases",
+        "otro"
+      ],
+      "tema": "bruto",
+      "paleta": "clasica",
+      "porQue": "Blanco y negro con letra gruesa: academia, preuniversitario o taller que quiere verse directo."
+    },
+    "baile-de-noche": {
+      "nombre": "Baile de noche",
+      "rubros": [
+        "clases"
+      ],
+      "tema": "neon",
+      "paleta": "neon",
+      "porQue": "Neón sobre oscuro: baile, música o clases nocturnas con energía."
+    },
+    "almacen-de-esquina": {
+      "nombre": "Almacén de esquina",
+      "rubros": [
+        "barrio",
+        "comida"
+      ],
+      "tema": "rustico",
+      "paleta": "rustico",
+      "porQue": "Tonos de madera y letra de cartel: almacén, panadería o verdulería de toda la vida."
+    },
+    "ferreteria-de-siempre": {
+      "nombre": "Ferretería de siempre",
+      "rubros": [
+        "barrio"
+      ],
+      "tema": "peruano",
+      "paleta": "oceano",
+      "porQue": "Azul marino con letra gruesa: ferretería, gasfitería o taller; firme y de confianza."
+    },
+    "esquina-de-noche": {
+      "nombre": "Esquina de noche",
+      "rubros": [
+        "barrio"
+      ],
+      "tema": "rock",
+      "paleta": "noche",
+      "porQue": "Oscuro con dorado y letra de cartel: botillería, bar o local que abre tarde."
+    },
+    "feria-fresca": {
+      "nombre": "Feria fresca",
+      "rubros": [
+        "barrio",
+        "comida"
+      ],
+      "tema": "mano",
+      "paleta": "bosque",
+      "porQue": "Verde y letra de pizarra: verdulería, feria o productos naturales."
+    },
+    "sobrio-y-claro": {
+      "nombre": "Sobrio y claro",
+      "rubros": [
+        "otro"
+      ],
+      "tema": "clasico",
+      "paleta": "clasica",
+      "porQue": "Blanco y negro sin adornos: cualquier negocio que quiere verse ordenado."
+    },
+    "editorial": {
+      "nombre": "Editorial",
+      "rubros": [
+        "otro"
+      ],
+      "tema": "papel",
+      "paleta": "papel",
+      "porQue": "Crema con acento rojo y letra de revista: librería, oficios o servicios con personalidad."
+    },
+    "moderno-oscuro": {
+      "nombre": "Moderno oscuro",
+      "rubros": [
+        "otro"
+      ],
+      "tema": "clasico",
+      "paleta": "noche",
+      "porQue": "Oscuro y limpio con acento dorado: tecnología, fotografía o servicios premium."
+    },
+    "creativo-pop": {
+      "nombre": "Creativo pop",
+      "rubros": [
+        "otro"
+      ],
+      "tema": "bruto",
+      "paleta": "ciruela",
+      "porQue": "Letra gruesa y ciruela: diseño, regalos o emprendimiento con humor."
+    }
+  },
+  "fijos": {
+    "arriba": [
+      "avisos",
+      "encabezado"
+    ],
+    "abajo": [
+      "contacto",
+      "ubicacion"
+    ]
+  },
+  "ajustes": {
+    "fondo": [
+      "liso",
+      "superficie",
+      "acento",
+      "foto",
+      "degradado",
+      "malla",
+      "puntos",
+      "rejilla",
+      "rayas",
+      "grano"
+    ],
+    "corte": [
+      "recto",
+      "ola",
+      "diagonal",
+      "rasgado"
+    ],
+    "entrada": [
+      "ninguna",
+      "suave",
+      "escena"
+    ],
+    "botones": [
+      "pildora",
+      "redondo",
+      "cuadrado",
+      "dura",
+      "doble",
+      "neon",
+      "sello",
+      "subrayado"
+    ],
+    "aire": [
+      "compacto",
+      "normal",
+      "amplio"
+    ],
+    "alineacion": [
+      "izquierda",
+      "centro",
+      "derecha"
+    ],
+    "ancho": [
+      "angosto",
+      "normal",
+      "completo"
+    ],
+    "tarjetas": [
+      "plano",
+      "borde",
+      "sombra",
+      "inclinacion"
+    ],
+    "espacio": [
+      "compacto",
+      "normal",
+      "amplio"
+    ],
+    "efecto": [
+      "ninguno",
+      "destellos",
+      "barrido",
+      "aurora",
+      "letras",
+      "flotar",
+      "parallax",
+      "rayos",
+      "foco"
+    ],
+    "alto": [
+      "normal",
+      "media",
+      "pantalla"
+    ],
+    "letras": [
+      "ninguno",
+      "suben",
+      "maquina",
+      "onda",
+      "brillo",
+      "neon",
+      "falla",
+      "contorno",
+      "sombra",
+      "degradado"
+    ],
+    "botonFijo": [
+      "auto",
+      "pedir",
+      "reservar",
+      "whatsapp",
+      "ninguno"
+    ]
+  },
+  "porDefecto": {
+    "paleta": "clasica",
+    "bloques": [
+      {
+        "tipo": "avisos",
+        "version": "franja",
+        "visible": true
+      },
+      {
+        "tipo": "encabezado",
+        "version": "centrado",
+        "visible": true
+      },
+      {
+        "tipo": "precios",
+        "version": "boton",
+        "visible": true
+      },
+      {
+        "tipo": "contacto",
+        "version": "botones",
+        "visible": true
+      },
+      {
+        "tipo": "ubicacion",
+        "version": "simple",
+        "visible": true
+      },
+      {
+        "tipo": "agenda",
+        "version": "boton",
+        "visible": true
+      },
+      {
+        "tipo": "sellos",
+        "version": "boton",
+        "visible": true
+      },
+      {
+        "tipo": "pedidos",
+        "version": "boton",
+        "visible": true
+      },
+      {
+        "tipo": "buzon",
+        "version": "boton",
+        "visible": true
+      },
+      {
+        "tipo": "encuestas",
+        "version": "tarjeta",
+        "visible": true
+      },
+      {
+        "tipo": "resenas",
+        "version": "tarjetas",
+        "visible": true
+      },
+      {
+        "tipo": "sorteos",
+        "version": "tarjeta",
+        "visible": true
+      },
+      {
+        "tipo": "eventos",
+        "version": "lista",
+        "visible": true
+      },
+      {
+        "tipo": "novedades",
+        "version": "tarjetas",
+        "visible": true
+      },
+      {
+        "tipo": "enlaces",
+        "version": "botones",
+        "visible": true
+      },
+      {
+        "tipo": "episodios",
+        "version": "lista",
+        "visible": true
+      },
+      {
+        "tipo": "galeria",
+        "version": "mosaico",
+        "visible": true
+      },
+      {
+        "tipo": "secciones",
+        "version": "apiladas",
+        "visible": true
+      },
+      {
+        "tipo": "clases",
+        "version": "semana",
+        "visible": true
+      },
+      {
+        "tipo": "calendario",
+        "version": "proximas",
+        "visible": true
+      },
+      {
+        "tipo": "cotizaciones",
+        "version": "boton",
+        "visible": true
+      },
+      {
+        "tipo": "cinta",
+        "version": "corre",
+        "visible": true
+      }
+    ]
+  }
+}

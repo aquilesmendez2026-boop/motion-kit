@@ -30,6 +30,9 @@ Librería propia de efectos y animaciones para React, y estudio de encabezados p
   encabezado, la página y los momentos).
 - Dos entradas del motor de animación: `motion-kit/director` (lo que corre en la página) y `motion-kit/partitura`
   (lo de quien crea: el lenguaje en español, las partituras de la casa). Ver «Director, fase 2» en `docs/CATALOGO.md`.
+- `motion-kit/marco`: el marco de cada bloque de la página (`MarcoBloque`) y las letras del título (`LetrasTitulo`);
+  el catálogo de página vive en `src/diseno` y sale como `contrato/diseno-motionkit.json` (`npm run diseno` lo compara
+  con el backend). Ver «Catálogo de página» en `docs/CATALOGO.md`; su prueba visual es `verificar-marco` (`#marco`).
 - `motion-kit/luz`: una sola luz para la página (`Luz`) y las superficies que le responden (`Materia`). Ver «Luz y
   materia» en `docs/CATALOGO.md`.
 - `npm run verificar` (con el servidor arriba): corre solo las pruebas visuales, y las partes, que tocan los archivos
@@ -50,5 +53,5 @@ Librería propia de efectos y animaciones para React, y estudio de encabezados p
 - `motion-kit/comic`: el cómic del panel (la mano, globos, carteles, `Guia`, `useCelebrar`). Ver «Guardar y cómic del
   panel» en `docs/CATALOGO.md`; su prueba visual es `verificar-comic` (con `#comic` y `#panel-piezas`). El panel
   vivo (`#panel`, todas las secciones) se prueba con `node scripts/verificar-panel.mjs vivo`.
-- Pruebas visuales: `node scripts/verificar-<efectos|piezas|estilos|encabezados|escena|lamente|relatos|biblioteca|pelicula|momentos|momentos2|momentos3|momentos4|fotos|dedo|director|luz|hilos|panel|comic|growshop|temas>.mjs [url]` con el servidor
+- Pruebas visuales: `node scripts/verificar-<efectos|piezas|estilos|encabezados|escena|lamente|relatos|biblioteca|pelicula|momentos|momentos2|momentos3|momentos4|fotos|dedo|director|luz|hilos|panel|comic|growshop|temas|marco>.mjs [url]` con el servidor
   arriba (usan Playwright).

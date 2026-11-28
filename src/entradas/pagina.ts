@@ -10,4 +10,8 @@ export { RELATOS, RELATO_IDS, RELATOS_DE_BLOQUE, RELATOS_DE_PAGINA, RELATO_DE_ES
 export type { RelatoId, RelatoBloqueId, RelatoPaginaId, ParteRelato, FichaRelato, FiguraId } from "../relatos/catalogo";
 export { validarPagina, normalizarPagina, relatoDeBloque, TOPES_PAGINA, CAMPOS_PAGINA } from "../relatos/receta-pagina";
 export type { RecetaPagina, BloqueRelato } from "../relatos/receta-pagina";
+export { MarcoBloque } from "../pagina/MarcoBloque";
+export { LetrasTitulo } from "../pagina/LetrasTitulo";
+export type { LetrasTituloProps } from "../pagina/LetrasTitulo";
+export type { MarcoBloqueProps, AjustesMarco, Franja, Aire } from "../pagina/MarcoBloque";
 export { sinInyectarEstilos } from "../utils/styles";

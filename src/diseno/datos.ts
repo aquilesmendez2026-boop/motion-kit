@@ -1,0 +1,340 @@
+// El catálogo del diseño de página: bloques (la primera versión es la mínima y nunca cambia), ajustes, fijos y lo de
+// por defecto. Importado del diseno.json del backend de La Mente el 28-11-2026 con
+// `node scripts/diseno-del-backend.mjs importar`; desde ahora la fuente es este archivo (fase 4 de «Un solo motor»).
+// Regla: solo se suma. Ninguna versión ni ajuste se renombra ni se quita, y la primera de cada lista no cambia.
+// `npm run diseno` revisa que siga dando lo mismo que el backend.
+
+export const BLOQUES = {
+  "encabezado": [
+    "centrado",
+    "editorial",
+    "partido",
+    "tarjeta",
+    "gigante",
+    "banda",
+    "foto",
+    "logo",
+    "minimo"
+  ],
+  "precios": [
+    "boton",
+    "tarjetas",
+    "lista",
+    "mosaico",
+    "pestanas",
+    "carta",
+    "destacada",
+    "iconos",
+    "viva"
+  ],
+  "contacto": [
+    "botones",
+    "partido",
+    "viva"
+  ],
+  "ubicacion": [
+    "simple",
+    "tarjeta",
+    "viva"
+  ],
+  "agenda": [
+    "boton",
+    "calendarios",
+    "viva"
+  ],
+  "sellos": [
+    "boton",
+    "tarjeta",
+    "viva"
+  ],
+  "pedidos": [
+    "boton",
+    "destacado",
+    "viva"
+  ],
+  "buzon": [
+    "boton",
+    "viva"
+  ],
+  "encuestas": [
+    "tarjeta",
+    "viva"
+  ],
+  "resenas": [
+    "tarjetas",
+    "viva"
+  ],
+  "sorteos": [
+    "tarjeta",
+    "viva"
+  ],
+  "eventos": [
+    "lista"
+  ],
+  "novedades": [
+    "tarjetas",
+    "viva"
+  ],
+  "enlaces": [
+    "botones",
+    "viva"
+  ],
+  "episodios": [
+    "lista",
+    "viva"
+  ],
+  "galeria": [
+    "mosaico",
+    "viva",
+    "carrusel"
+  ],
+  "secciones": [
+    "apiladas",
+    "viva"
+  ],
+  "clases": [
+    "semana",
+    "viva"
+  ],
+  "calendario": [
+    "proximas",
+    "viva"
+  ],
+  "cotizaciones": [
+    "boton",
+    "viva"
+  ],
+  "avisos": [
+    "franja",
+    "viva"
+  ],
+  "cinta": [
+    "corre",
+    "quieta",
+    "viva"
+  ]
+} as const;
+
+export const AJUSTES = {
+  "fondo": [
+    "liso",
+    "superficie",
+    "acento",
+    "foto",
+    "degradado",
+    "malla",
+    "puntos",
+    "rejilla",
+    "rayas",
+    "grano"
+  ],
+  "corte": [
+    "recto",
+    "ola",
+    "diagonal",
+    "rasgado"
+  ],
+  "entrada": [
+    "ninguna",
+    "suave",
+    "escena"
+  ],
+  "botones": [
+    "pildora",
+    "redondo",
+    "cuadrado",
+    "dura",
+    "doble",
+    "neon",
+    "sello",
+    "subrayado"
+  ],
+  "aire": [
+    "compacto",
+    "normal",
+    "amplio"
+  ],
+  "alineacion": [
+    "izquierda",
+    "centro",
+    "derecha"
+  ],
+  "ancho": [
+    "angosto",
+    "normal",
+    "completo"
+  ],
+  "tarjetas": [
+    "plano",
+    "borde",
+    "sombra",
+    "inclinacion"
+  ],
+  "espacio": [
+    "compacto",
+    "normal",
+    "amplio"
+  ],
+  "efecto": [
+    "ninguno",
+    "destellos",
+    "barrido",
+    "aurora",
+    "letras",
+    "flotar",
+    "parallax",
+    "rayos",
+    "foco"
+  ],
+  "alto": [
+    "normal",
+    "media",
+    "pantalla"
+  ],
+  "letras": [
+    "ninguno",
+    "suben",
+    "maquina",
+    "onda",
+    "brillo",
+    "neon",
+    "falla",
+    "contorno",
+    "sombra",
+    "degradado"
+  ],
+  "botonFijo": [
+    "auto",
+    "pedir",
+    "reservar",
+    "whatsapp",
+    "ninguno"
+  ]
+} as const;
+
+export const FIJOS = {
+  "arriba": [
+    "avisos",
+    "encabezado"
+  ],
+  "abajo": [
+    "contacto",
+    "ubicacion"
+  ]
+} as const;
+
+export const POR_DEFECTO = {
+  "paleta": "clasica",
+  "bloques": [
+    {
+      "tipo": "avisos",
+      "version": "franja",
+      "visible": true
+    },
+    {
+      "tipo": "encabezado",
+      "version": "centrado",
+      "visible": true
+    },
+    {
+      "tipo": "precios",
+      "version": "boton",
+      "visible": true
+    },
+    {
+      "tipo": "contacto",
+      "version": "botones",
+      "visible": true
+    },
+    {
+      "tipo": "ubicacion",
+      "version": "simple",
+      "visible": true
+    },
+    {
+      "tipo": "agenda",
+      "version": "boton",
+      "visible": true
+    },
+    {
+      "tipo": "sellos",
+      "version": "boton",
+      "visible": true
+    },
+    {
+      "tipo": "pedidos",
+      "version": "boton",
+      "visible": true
+    },
+    {
+      "tipo": "buzon",
+      "version": "boton",
+      "visible": true
+    },
+    {
+      "tipo": "encuestas",
+      "version": "tarjeta",
+      "visible": true
+    },
+    {
+      "tipo": "resenas",
+      "version": "tarjetas",
+      "visible": true
+    },
+    {
+      "tipo": "sorteos",
+      "version": "tarjeta",
+      "visible": true
+    },
+    {
+      "tipo": "eventos",
+      "version": "lista",
+      "visible": true
+    },
+    {
+      "tipo": "novedades",
+      "version": "tarjetas",
+      "visible": true
+    },
+    {
+      "tipo": "enlaces",
+      "version": "botones",
+      "visible": true
+    },
+    {
+      "tipo": "episodios",
+      "version": "lista",
+      "visible": true
+    },
+    {
+      "tipo": "galeria",
+      "version": "mosaico",
+      "visible": true
+    },
+    {
+      "tipo": "secciones",
+      "version": "apiladas",
+      "visible": true
+    },
+    {
+      "tipo": "clases",
+      "version": "semana",
+      "visible": true
+    },
+    {
+      "tipo": "calendario",
+      "version": "proximas",
+      "visible": true
+    },
+    {
+      "tipo": "cotizaciones",
+      "version": "boton",
+      "visible": true
+    },
+    {
+      "tipo": "cinta",
+      "version": "corre",
+      "visible": true
+    }
+  ]
+} as const;

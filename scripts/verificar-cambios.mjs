@@ -94,6 +94,8 @@ const REGLAS = [
   [/^(src\/comic\/|src\/entradas\/comic|demo\/Comic)/, ["comic", "panel:vivo"]],
   // Los temas como datos (motion-kit/temas): su vitrina y el panel vivo, que los usa.
   [/^(src\/temas\/|src\/entradas\/temas|demo\/Temas|scripts\/temas-del-front)/, ["temas", "panel:vivo"]],
+  // El catálogo de página y el marco de cada bloque (fase 4): su vitrina.
+  [/^(src\/pagina\/|src\/diseno\/|src\/entradas\/marco|demo\/Marco)/, ["marco"]],
   // La página de muestra del growshop: usa encabezados, relatos, momentos y estilos.
   [/^(demo\/Growshop|demo\/growshop\/|src\/(encabezados|relatos|momentos|estilos|receta)\/)/, ["growshop"]],
   // Las piezas del panel (motion-kit/interfaz) y las que toman sus colores: la vitrina #panel y la de piezas.

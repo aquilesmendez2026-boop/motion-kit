@@ -5,6 +5,7 @@ import { contratoCasa } from "./contrato-casa";
 import { contratoEncabezado } from "../receta/contrato";
 import { contratoPagina } from "../relatos/contrato-pagina";
 import { contratoTemas } from "../temas/contrato";
+import { contratoDiseno } from "../diseno/contrato";
 
 export function indiceContratos(motionKit: string) {
   return {
@@ -18,6 +19,7 @@ export function indiceContratos(motionKit: string) {
       { archivo: "partitura-motionkit.json", version: contratoPartitura().version },
       { archivo: "partituras-casa-motionkit.json", version: contratoCasa().version },
       { archivo: "temas-motionkit.json", version: contratoTemas().version },
+      { archivo: "diseno-motionkit.json", version: contratoDiseno().version },
     ],
   };
 }

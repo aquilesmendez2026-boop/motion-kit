@@ -27,12 +27,12 @@ Leído del front el 28-11-2026: `packages/ui/src`, `fronts/pagina-publica/src` y
 | `--lm-sol` | `--mk-cartel` | panel: el amarillo de carteles y foco |
 | `--lmt-sol` | `--mk-cartel` | |
 | `--lmt-sobre-sol` | `--mk-texto` | la tinta sobre el amarillo |
-| `--lmt-acento` | `--mk-acento` | cada tema del panel |
-| `--lmt-sobre-acento` | `--mk-sobre-acento` | |
+| `--lmt-acento` | `--mk-acento` | cada tema del panel; borrada del panel del front (fase 3, 28-11): ya nadie la lee |
+| `--lmt-sobre-acento` | `--mk-sobre-acento` | borrada del panel del front (fase 3, 28-11): ya nadie la lee |
 | `--lmt-tinta` | `--mk-texto` | |
-| `--lmt-tinta-suave` | `--mk-suave` | |
+| `--lmt-tinta-suave` | `--mk-suave` | borrada del panel del front (fase 3, 28-11): ya nadie la lee |
 | `--lmt-hoja-fondo` | `--mk-superficie` | |
-| `--lmt-campo-fondo` | `--mk-superficie` | |
+| `--lmt-campo-fondo` | `--mk-superficie` | borrada del panel del front (fase 3, v0.9.2, 28-11): ya nadie la lee |
 | `--lmt-fantasma-borde` | fase 3 (pieza) | borde del botón fantasma |
 | Chakra `fondo` | `--mk-fondo` | ya traducido en `theme.ts` |
 | Chakra `superficie` | `--mk-superficie` | ya traducido |
@@ -51,36 +51,36 @@ Leído del front el 28-11-2026: `packages/ui/src`, `fronts/pagina-publica/src` y
 | `--lm-trazo` | `--mk-trazo` | alias del panel |
 | `--lmt-hoja-borde` | `--mk-trazo` | |
 | `--lmt-hoja-radio` | `--mk-radio-tarjeta` | hojas, globos, tarjetas |
-| `--lmt-sombra` | `--mk-sombra` | `6px 6px 0 <tinta>` |
+| `--lmt-sombra` | `--mk-sombra` | `6px 6px 0 <tinta>`; borrada del panel del front (fase 3, 28-11): ya nadie la lee |
 | `--lmt-hoja-sombra` | `--mk-sombra` | |
 | `--lmt-boton-radio` | `--mk-radio-boton` | |
 | `--lm-boton` | `--mk-radio-boton` | página: la forma de los botones de la marca |
 | `--lmt-boton-sombra` | `--mk-sombra-suave` | `3px 3px 0 <tinta>` |
 | `--lmt-boton-hundir` | `--mk-hundir` | `translate(2px, 2px)` |
-| `--lmt-campo-radio` | `--mk-radio-campo` | |
+| `--lmt-campo-radio` | `--mk-radio-campo` | borrada del panel del front (fase 3, v0.9.2, 28-11): ya nadie la lee |
 | `--lmt-boton-ancho` | fase 3 (pieza) | ancho del trazo del botón |
 | `--lmt-boton-sombra-suave` | fase 3 (pieza) | botón fantasma |
-| `--lmt-boton-radio-grande` | fase 3 (pieza) | |
-| `--lmt-hundir-grande` | fase 3 (pieza) | |
-| `--lmt-pildora` | fase 3 (pieza) | |
-| `--lmt-levantar` | fase 3 (pieza) | al pasar el mouse |
-| `--lmt-sombra-pasar` | fase 3 (pieza) | |
-| `--lmt-sombra-chica` | fase 3 (pieza) | |
-| `--lmt-sombra-mini` | fase 3 (pieza) | |
-| `--lmt-sombra-hundida` | fase 3 (pieza) | |
-| `--lmt-elegida-sombra` | fase 3 (pieza) | |
+| `--lmt-boton-radio-grande` | fase 3 (pieza) | borrada del panel del front (fase 3, 28-11): ya nadie la lee |
+| `--lmt-hundir-grande` | fase 3 (pieza) | borrada del panel del front (fase 3, 28-11): ya nadie la lee |
+| `--lmt-pildora` | fase 3 (pieza) | borrada del panel del front (fase 3, 28-11): ya nadie la lee |
+| `--lmt-levantar` | fase 3 (pieza) | al pasar el mouse; borrada del panel del front (fase 3, 28-11): ya nadie la lee |
+| `--lmt-sombra-pasar` | fase 3 (pieza) | borrada del panel del front (fase 3, 28-11): ya nadie la lee |
+| `--lmt-sombra-chica` | fase 3 (pieza) | borrada del panel del front (fase 3, 28-11): ya nadie la lee |
+| `--lmt-sombra-mini` | fase 3 (pieza) | borrada del panel del front (fase 3, 28-11): ya nadie la lee |
+| `--lmt-sombra-hundida` | fase 3 (pieza) | borrada del panel del front (fase 3, 28-11): ya nadie la lee |
+| `--lmt-elegida-sombra` | fase 3 (pieza) | borrada del panel del front (fase 3, 28-11): ya nadie la lee |
 | `--lmt-cabeza-sombra` | fase 3 (pieza) | `EncabezadoModulo` → `CabezaSeccion` |
-| `--lmt-radio-icono` | fase 3 (pieza) | `IconoModulo` |
-| `--lmt-radio-icono-chico` | fase 3 (pieza) | |
-| `--lmt-radio-foto` | fase 3 (pieza) | |
+| `--lmt-radio-icono` | fase 3 (pieza) | `IconoModulo`; borrada del panel del front (fase 3, 28-11): ya nadie la lee |
+| `--lmt-radio-icono-chico` | fase 3 (pieza) | borrada del panel del front (fase 3, 28-11): ya nadie la lee |
+| `--lmt-radio-foto` | fase 3 (pieza) | borrada del panel del front (fase 3, 28-11): ya nadie la lee |
 | `--lmt-fila-borde` | fase 3 (pieza) | `TarjetaItem` |
 | `--lmt-fila-radio` | fase 3 (pieza) | |
-| `--lmt-campo-borde` | fase 3 (pieza) | `Campo` |
-| `--lmt-campo-alto` | fase 3 (pieza) | |
-| `--lmt-campo-pasar` | fase 3 (pieza) | |
-| `--lmt-campo-foco` | fase 3 (pieza) | |
-| `--lmt-campo-error` | fase 3 (pieza) | |
-| `--lmt-campo-levantar` | fase 3 (pieza) | |
+| `--lmt-campo-borde` | fase 3 (pieza) | `Campo`; borrada del panel del front (fase 3, v0.9.2, 28-11): ya nadie la lee |
+| `--lmt-campo-alto` | fase 3 (pieza) | borrada del panel del front (fase 3, v0.9.2, 28-11): ya nadie la lee |
+| `--lmt-campo-pasar` | fase 3 (pieza) | borrada del panel del front (fase 3, v0.9.2, 28-11): ya nadie la lee |
+| `--lmt-campo-foco` | fase 3 (pieza) | borrada del panel del front (fase 3, v0.9.2, 28-11): ya nadie la lee |
+| `--lmt-campo-error` | fase 3 (pieza) | borrada del panel del front (fase 3, v0.9.2, 28-11): ya nadie la lee |
+| `--lmt-campo-levantar` | fase 3 (pieza) | borrada del panel del front (fase 3, v0.9.2, 28-11): ya nadie la lee |
 
 ## Letra
 
@@ -104,10 +104,10 @@ sin definir (el ritmo de hoy, «vivo»).
 
 | Variable de hoy | Destino | Nota |
 |---|---|---|
-| `--lmt-mantel` | fase 2 (firma) | tema «picada» |
-| `--lmt-cielo` | fase 2 (firma) | |
-| `--lmt-poste` | fase 2 (firma) | tema «barberia» |
-| `--lmt-pulso` | fase 2 (firma) | |
+| `--lmt-mantel` | fase 2 (firma) | tema «picada»; borrada del panel del front (fase 3, 28-11): ya nadie la lee |
+| `--lmt-cielo` | fase 2 (firma) | borrada del panel del front (fase 3, 28-11): ya nadie la lee |
+| `--lmt-poste` | fase 2 (firma) | tema «barberia»; borrada del panel del front (fase 3, 28-11): ya nadie la lee |
+| `--lmt-pulso` | fase 2 (firma) | borrada del panel del front (fase 3, 28-11): ya nadie la lee |
 | `--lm-grupo` | `--mk-grupo` | el color de cada grupo de la barra lateral; el front lo sigue declarando en cada grupo (los temas lo usan en sus sombras) |
 | `--lm-paso` | se queda | el color de cada paso en las tarjetas de pasos |
 | `--lm-hueco` | se queda | distribución de `PreciosLista` |

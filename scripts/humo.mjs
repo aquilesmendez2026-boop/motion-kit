@@ -37,6 +37,7 @@ const VITRINAS = [
   ["#comic", ".cx-pagina"],
   ["#growshop", ".gs-pagina"],
   ["#temas", "[data-prueba=selector-temas]"],
+  ["#marco", "[data-prueba=marco]"],
   ["#pagina", ".pag-vista .mk-pagina"],
 ];
 
