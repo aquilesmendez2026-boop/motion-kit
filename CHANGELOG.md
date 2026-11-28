@@ -1,5 +1,19 @@
 # Cambios
 
+## 0.9.2 (28-11-2026)
+
+Dos pedidos del front de La Mente para terminar su fase 3, con unos 170 controles que `Campo` no cubría. Ningún contrato
+cambia.
+
+- **El control suelto:** `useEstilosControl()` (en `motion-kit/interfaz` y `motion-kit`) y la clase `.mk-control`. Es
+  para un `input`, `textarea` o `select` sin etiqueta visible, con su `aria-label`, dentro de una fila (un precio, una
+  hora). Se ve y se comporta como el de un `Campo`: se marca al pasar, se levanta con el foco, punteado si está
+  deshabilitado y rojo con `aria-invalid`. Una casilla suelta con `.mk-control` toma el acento. Solo trae el CSS de
+  `Campo`. **Obligatorio:** un nombre accesible (`aria-label`, `aria-labelledby` o un `<label>`). Con error, el mensaje
+  va enlazado con `aria-describedby`, porque el color solo no basta.
+- **`Campo` con `id`:** un id propio (único en la página) para el control, para enfocarlo desde afuera con
+  `getElementById`. La ayuda y el error usan `<id>-ayuda` y `<id>-error`. Vacío, usa uno único.
+
 ## 0.9.1 (28-11-2026)
 
 Dos pedidos del front de La Mente, mientras pasa su panel a las piezas de la v0.9.0. Ningún contrato cambia.

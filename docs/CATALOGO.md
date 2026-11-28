@@ -101,6 +101,14 @@ Ordenado por cuánto aportan a una plantilla.
 | `Cursor` personalizado | Sitios de portafolio | Solo con puntero fino |
 | `BrowserFrame` | Marco de navegador para capturas | Par de `DeviceFrame` |
 
+## Paquete v0.9.2 (28-11-2026)
+
+Etiqueta `v0.9.2`: el control suelto (`useEstilosControl()` y `.mk-control`) y `Campo` con `id`, para que el front
+termine su fase 3. Ningún contrato cambia (solo la versión en `indice.json`). Se instala con
+`github:aquilesmendez2026-boop/motion-kit#v0.9.2`. **Antes de la etiqueta:** `verificar --desde=v0.9.1` y la pasada
+rápida; la suite, los tipos, los pesos (`Campo` 2,3 KB; el grupo de `Selector` 3,3) y `probar-paquete` (caso nuevo: el
+hook solo trae el CSS de `Campo`). Revisión en Sonnet.
+
 ## Paquete v0.9.1 (28-11-2026)
 
 Etiqueta `v0.9.1`: dos pedidos del front mientras aplica el encargo de la fase 3: `useEstilosBotonPanel()` y `Seccion`

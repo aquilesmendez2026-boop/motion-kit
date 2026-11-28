@@ -989,6 +989,30 @@ if (parte("piezas-panel")) {
       return p.filter((x) => getComputedStyle(a)[x] !== getComputedStyle(b)[x]);
     });
     revisar(enlace.length === 0, `piezas-panel (${d}): un enlace con los estilos de BotonPanel se ve como el botón chico${enlace.length ? ` (distinto: ${enlace.join(", ")})` : ""}`);
+    // v0.9.2: un control suelto (.mk-control, sin etiqueta visible) se ve como el de un Campo y se levanta con el foco.
+    const suelto = await pagina.evaluate(() => {
+      const a = document.querySelector("[data-prueba=control-suelto]");
+      const b = document.querySelector("[data-prueba=selector] select, select[data-prueba=selector]");
+      const p = ["borderTopWidth", "borderTopStyle", "borderTopLeftRadius", "minHeight", "backgroundColor"];
+      return p.filter((x) => getComputedStyle(a)[x] !== getComputedStyle(b)[x]).map((x) => `${x}: ${getComputedStyle(a)[x]} / ${getComputedStyle(b)[x]}`);
+    });
+    revisar(suelto.length === 0, `piezas-panel (${d}): un control suelto (.mk-control) se ve como el de un Campo${suelto.length ? ` (${suelto.join("; ")})` : ""}`);
+    await pagina.focus("[data-prueba=control-suelto]");
+    await pagina.keyboard.press("End");
+    await pagina.waitForTimeout(250);
+    const sube = await pagina.$eval("[data-prueba=control-suelto]", (i) => getComputedStyle(i).transform);
+    revisar(sube === "matrix(1, 0, 0, 1, -2, -2)", `piezas-panel (${d}): un control suelto se levanta con el foco (${sube})`);
+    // Revisión de la v0.9.2: un control suelto no tiene etiqueta visible, así que su nombre accesible es obligatorio.
+    const mudos = await pagina.$$eval(".mk-control", (l) => l.filter((c) => !c.getAttribute("aria-label") && !c.getAttribute("aria-labelledby") && !(c.labels && c.labels.length)).map((c) => c.outerHTML.slice(0, 60)));
+    revisar(mudos.length === 0, `piezas-panel (${d}): cada control suelto tiene nombre accesible${mudos.length ? ` (sin nombre: ${mudos.join(" | ")})` : ""}`);
+    const casilla = await pagina.$eval("[data-prueba=control-casilla]", (i) => getComputedStyle(i).accentColor);
+    revisar(casilla !== "auto", `piezas-panel (${d}): una casilla suelta usa el color del acento (${casilla})`);
+    const conId = await pagina.$eval("[data-prueba=campo-id]", (c) => {
+      const i = c.querySelector("input");
+      const l = c.querySelector("label");
+      return { id: i.id, para: l.htmlFor, describe: i.getAttribute("aria-describedby"), ayuda: Boolean(document.getElementById(`${i.id}-ayuda`)) };
+    });
+    revisar(conId.id === "correo-del-negocio" && conId.para === conId.id && conId.describe === "correo-del-negocio-ayuda" && conId.ayuda, `piezas-panel (${d}): un Campo con id propio lo usa en el control, la etiqueta y la ayuda (${JSON.stringify(conId)})`);
     // Revisión de la v0.9.1: una etiqueta con aria-disabled se ve deshabilitada, y con el foco en su radio se marca.
     const apagada = await pagina.$eval("[data-prueba=opcion-deshabilitada]", (l) => [getComputedStyle(l).opacity, getComputedStyle(l).cursor]);
     revisar(apagada[0] === "0.55" && apagada[1] === "not-allowed", `piezas-panel (${d}): una etiqueta con aria-disabled se ve deshabilitada (${apagada.join(", ")})`);

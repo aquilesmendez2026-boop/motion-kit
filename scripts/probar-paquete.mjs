@@ -123,6 +123,16 @@ function Enlace() {
 }
 createRoot(document.getElementById("raiz")!).render(<Enlace />);
 `);
+writeFileSync(join(P, "panel-control.tsx"), `
+import { createRoot } from "react-dom/client";
+import { useEstilosControl } from "motion-kit/interfaz";
+
+function Precio() {
+  useEstilosControl();
+  return <input className="mk-control" aria-label="Precio" defaultValue="2800" />;
+}
+createRoot(document.getElementById("raiz")!).render(<Precio />);
+`);
 writeFileSync(join(P, "panel-completo.tsx"), `
 import { createRoot } from "react-dom/client";
 import { Cargando, SubirImagen, ToastProvider, useToast } from "motion-kit/interfaz";
@@ -266,6 +276,15 @@ const estilosBoton = await build({
 const textoEstilosBoton = Object.keys(estilosBoton.metafile.outputs).filter((f) => f.endsWith(".js")).map((f) => readFileSync(join(P, f), "utf8")).join("");
 ok(textoEstilosBoton.includes(".mk-bp[data-tamano=chico]"), "useEstilosBotonPanel trae el CSS del botón chico");
 for (const pieza of ["mk-barra", "mk-tarjeta-fila", "mk-subir", "mk-confirmar"]) ok(!textoEstilosBoton.includes(pieza), `useEstilosBotonPanel no trae «${pieza}»`);
+
+// 11. Solo los estilos de Campo para un control suelto (v0.9.2): trae su CSS y nada más de interfaz.
+const control = await build({
+  entryPoints: [join(P, "panel-control.tsx")], absWorkingDir: P, bundle: true, splitting: true, format: "esm", minify: true,
+  outdir: join(P, "salida-control"), metafile: true, write: true, jsx: "automatic", external: ["react", "react-dom", "react-dom/client", "react/jsx-runtime"], logLevel: "error",
+});
+const textoControl = Object.keys(control.metafile.outputs).filter((f) => f.endsWith(".js")).map((f) => readFileSync(join(P, f), "utf8")).join("");
+ok(textoControl.includes(".mk-control"), "useEstilosControl trae el CSS del control suelto");
+for (const pieza of ["mk-barra", "mk-tarjeta-fila", "mk-subir", "mk-confirmar", "mk-bp"]) ok(!textoControl.includes(pieza), `useEstilosControl no trae «${pieza}»`);
 
 console.log(fallos ? `\n${fallos} fallas` : "\ntodo bien");
 process.exit(fallos ? 1 : 0);

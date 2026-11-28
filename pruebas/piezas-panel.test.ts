@@ -105,6 +105,32 @@ test("piezas del panel: useEstilosBotonPanel se exporta en interfaz y en motion-
   assert.equal(typeof todo.useEstilosBotonPanel, "function");
 });
 
+// v0.9.2 (pedido del front): el control suelto, sin etiqueta visible, toma los estilos de Campo con .mk-control.
+test("piezas del panel: useEstilosControl se exporta en interfaz y en motion-kit", async () => {
+  const interfaz = await import("../src/entradas/interfaz");
+  const todo = await import("../src/index");
+  assert.equal(typeof interfaz.useEstilosControl, "function");
+  assert.equal(typeof todo.useEstilosControl, "function");
+});
+
+// Revisión de la v0.9.2: el id propio llega al control, a la etiqueta y a la ayuda y el error; vacío, se usa uno único.
+test("piezas del panel: Campo con id propio lo usa en todo, y con id vacío usa uno único", async () => {
+  const { createElement } = await import("react");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { Campo } = await import("../src/interfaz/Campo");
+  const html = (id: string | undefined) =>
+    renderToStaticMarkup(createElement(Campo, { id, etiqueta: "Correo", ayuda: "Ayuda", error: "Falta", children: (a11y) => createElement("input", a11y) }));
+  const conId = html("correo");
+  assert.match(conId, /<label for="correo"/);
+  assert.match(conId, /<input id="correo" aria-invalid="true" aria-describedby="correo-ayuda correo-error"/);
+  assert.match(conId, /id="correo-ayuda"/);
+  assert.match(conId, /id="correo-error"/);
+  const vacio = html("");
+  const id = /<input id="([^"]*)"/.exec(vacio)?.[1];
+  assert.ok(id, "con id vacío el control quedó sin id");
+  assert.match(vacio, new RegExp(`<label for="${id}"`));
+});
+
 test("piezas del panel: Selector usa Campo (etiqueta, ayuda y error accesibles)", () => {
   const t = readFileSync("src/interfaz/Selector.tsx", "utf8");
   assert.match(t, /<Campo/);

@@ -50,12 +50,12 @@ const USOS = [
   { nombre: "motion-kit/interfaz { ListaViva, Contador, Interruptor }", entrada: "interfaz", piezas: ["ListaViva", "Contador", "Interruptor"], tope: 4 },
   { nombre: "motion-kit/interfaz { BotonQueGuarda }", entrada: "interfaz", piezas: ["BotonQueGuarda"], tope: 2 },
   { nombre: "motion-kit/interfaz { Copiar }", entrada: "interfaz", piezas: ["Copiar"], tope: 1.8 }, // 1,5 en el diseño; 1,7 (Aquiles, 27-11); 1,8 por el ADN (Aquiles, 28-11: «si, sube los topes»)
-  { nombre: "motion-kit/interfaz { Campo }", entrada: "interfaz", piezas: ["Campo"], tope: 2.1 }, // 1,5; 2,1 por las conductas del panel (fase 3: se levanta, punteado, «!»)
+  { nombre: "motion-kit/interfaz { Campo }", entrada: "interfaz", piezas: ["Campo"], tope: 2.3 }, // 1,5; 2,1 por las conductas del panel (fase 3); 2,3 por el control suelto .mk-control (v0.9.2)
   { nombre: "motion-kit/interfaz { Confirmar }", entrada: "interfaz", piezas: ["Confirmar"], tope: 4 },
   { nombre: "motion-kit/interfaz { BotonPanel }", entrada: "interfaz", piezas: ["BotonPanel"], tope: 1.5 }, // fase 3 de «Un solo motor»
   { nombre: "motion-kit/interfaz { IconoCaja, Pastilla }", entrada: "interfaz", piezas: ["IconoCaja", "Pastilla"], tope: 1.5 },
   { nombre: "motion-kit/interfaz { TarjetaFila }", entrada: "interfaz", piezas: ["TarjetaFila"], tope: 2.5 },
-  { nombre: "motion-kit/interfaz { CabezaSeccion, Seccion, GrillaTarjetas, Selector }", entrada: "interfaz", piezas: ["CabezaSeccion", "Seccion", "GrillaTarjetas", "Selector"], tope: 3.1 }, // 3; 3,1 por la cabecera en el teléfono y el espacio de la sección (fase 3)
+  { nombre: "motion-kit/interfaz { CabezaSeccion, Seccion, GrillaTarjetas, Selector }", entrada: "interfaz", piezas: ["CabezaSeccion", "Seccion", "GrillaTarjetas", "Selector"], tope: 3.3 }, // 3; 3,1 por la cabecera en el teléfono y el espacio de la sección (fase 3); 3,3 por el control suelto (v0.9.2, Selector trae Campo)
   { nombre: "motion-kit/interfaz { BarraLateral }", entrada: "interfaz", piezas: ["BarraLateral"], tope: 3 }, // con IconoCaja (0,8 de eso); 3 por insignia, nombre corto, atributos y la receta del front (fase 3)
   { nombre: "motion-kit/comic { Mano }", entrada: "comic", piezas: ["Mano"], tope: 3 },
   { nombre: "motion-kit/comic { Vacio }", entrada: "comic", piezas: ["Vacio"], tope: 4 },

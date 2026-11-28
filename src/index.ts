@@ -109,7 +109,7 @@ export { Copiar } from "./interfaz/Copiar";
 export { Confirmar } from "./interfaz/Confirmar";
 export type { ConfirmarProps } from "./interfaz/Confirmar";
 export type { CopiarProps } from "./interfaz/Copiar";
-export { Campo } from "./interfaz/Campo";
+export { Campo, useEstilosControl } from "./interfaz/Campo";
 export type { CampoProps } from "./interfaz/Campo";
 export type { BotonQueGuardaProps } from "./interfaz/BotonQueGuarda";
 export type { EstadoGuardar } from "./interfaz/guardar";

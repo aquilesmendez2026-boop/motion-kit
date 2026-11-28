@@ -1,7 +1,7 @@
 // La vitrina del panel: las piezas de motion-kit/interfaz con los colores del panel de cada negocio de La Mente (claro
 // y oscuro). La prueba es scripts/verificar-panel.mjs.
 import { useEffect, useRef, useState } from "react";
-import { BarraLateral, BotonPanel, BotonQueGuarda, useEstilosBotonPanel, CabezaSeccion, GrillaTarjetas, Seccion, Selector, TarjetaFila, BottomSheet, Campo, Cargando, Confirmar, Copiar, Contador, IconoCaja, Interruptor, ListaViva, Pastilla, Skeleton, SubirImagen, TabBar, useToast, type FormaCarga } from "../src/entradas/interfaz";
+import { BarraLateral, BotonPanel, BotonQueGuarda, useEstilosBotonPanel, useEstilosControl, CabezaSeccion, GrillaTarjetas, Seccion, Selector, TarjetaFila, BottomSheet, Campo, Cargando, Confirmar, Copiar, Contador, IconoCaja, Interruptor, ListaViva, Pastilla, Skeleton, SubirImagen, TabBar, useToast, type FormaCarga } from "../src/entradas/interfaz";
 import { TEMAS as CATALOGO, Tema } from "../src/entradas/temas";
 import { variablesTema, type TemaInterfaz } from "../src/interfaz/tema";
 
@@ -415,6 +415,28 @@ const BARRA_MUESTRA = [
   { nombre: "Tu negocio", color: "#f97316", secciones: [{ id: "pedidos", nombre: "Pedidos", icono: "🛍️" }, { id: "estadisticas", nombre: "Estadísticas", icono: "📈", sinModulo: true }] },
 ];
 
+/** Controles sueltos, sin etiqueta visible (en una fila de precios), y un Campo con id propio (v0.9.2, pedido del front). */
+function ControlesSueltos() {
+  useEstilosControl();
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+      <input className="mk-control" aria-label="Precio del latte" defaultValue="2800" data-prueba="control-suelto" style={{ width: 120 }} />
+      <select className="mk-control" aria-label="Hora de apertura" defaultValue="09:00" data-prueba="control-select">
+        <option>08:00</option>
+        <option>09:00</option>
+      </select>
+      <label style={{ display: "inline-flex", gap: 6, alignItems: "center" }}>
+        <input type="checkbox" className="mk-control" defaultChecked data-prueba="control-casilla" /> Disponible
+      </label>
+      <div data-prueba="campo-id" style={{ flexBasis: "100%" }}>
+        <Campo id="correo-del-negocio" etiqueta="Correo del negocio" ayuda="Aquí te llegan los pedidos.">
+          {(a11y) => <input {...a11y} defaultValue="hola@minegocio.cl" />}
+        </Campo>
+      </div>
+    </div>
+  );
+}
+
 /** Un enlace que se ve como botón chico: solo carga los estilos de BotonPanel (v0.9.1, pedido del front). */
 function EnlaceComoBoton() {
   useEstilosBotonPanel();
@@ -484,6 +506,7 @@ function PiezasDelPanel() {
           </Seccion>
           <Seccion nivel={3} titulo="Packs y abonos" bajada="Una sección dentro de otra, con su título en h3." data-prueba="seccion-h3">
             <EnlaceComoBoton />
+            <ControlesSueltos />
           </Seccion>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "flex-start" }}>
             <BarraLateral grupos={BARRA_MUESTRA} actual={barra} alElegir={setBarra} etiqueta="Secciones de muestra" data-prueba="barra-muestra" style={{ width: 240 }} />
