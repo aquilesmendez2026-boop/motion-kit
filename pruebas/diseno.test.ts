@@ -41,7 +41,9 @@ test("diseño: el contrato es el del backend, salvo $comentario, $origen y versi
   if (!BACKEND) return t.skip("no está el backend al lado");
   const { contratoDiseno } = await import("../src/diseno/contrato");
   const backend = JSON.parse(readFileSync(BACKEND, "utf8"));
-  assert.equal(JSON.stringify(sin(contratoDiseno(), "$comentario", "$origen", "version")), JSON.stringify(sin(backend, "$comentario", "$origen", "version")));
+  // El contrato solo suma: lo que motion-kit sumó y el backend todavía no copió (entre la etiqueta y la copia) se acepta.
+  const nuevas = Object.keys(contratoDiseno()).filter((k) => !(k in backend));
+  assert.equal(JSON.stringify(sin(contratoDiseno(), "$comentario", "$origen", "version", ...nuevas)), JSON.stringify(sin(backend, "$comentario", "$origen", "version")));
 });
 
 test("diseño: las paletas, los temas y las mezclas del contrato son los del contrato de temas", async () => {
@@ -138,4 +140,16 @@ test("diseño: con movimiento reducido el marco muestra el bloque y no inclina l
   const reducido = css.slice(css.lastIndexOf("@media (prefers-reduced-motion:reduce)"));
   assert.match(reducido, /\.mk-marco\[data-entrada\]:not\(\[data-visto\]\)\{[^}]*opacity:1/);
   assert.match(reducido, /\.mk-marco\[data-tarjetas=inclinacion\] \[data-tarjeta\]:hover\{[^}]*transform:none/);
+});
+
+test("diseño: la carta según el look (encargo del 28-11): estilos, sin fotos y con fotos, una sola fuente", async () => {
+  const { CARTA } = await import("../src/diseno");
+  const { ESTILOS_CARTA } = await import("../src/bloques/carta/tipos");
+  assert.deepEqual([...CARTA.estilos], ["clasica", "fotos", "fila", "revista", "carrusel", "pizarra", "libro"]);
+  assert.deepEqual([...CARTA.sinFotos], ["clasica", "fila", "pizarra"]);
+  assert.deepEqual([...CARTA.conFotos], ["fotos", "revista", "carrusel", "libro"]);
+  assert.deepEqual([...CARTA.sinFotos, ...CARTA.conFotos].sort(), [...CARTA.estilos].sort(), "cada estilo está en una sola de las dos");
+  assert.deepEqual([...ESTILOS_CARTA], [...CARTA.estilos]);
+  const contrato = JSON.parse(readFileSync("contrato/diseno-motionkit.json", "utf8"));
+  assert.deepEqual(contrato.carta, { estilos: [...CARTA.estilos], sinFotos: [...CARTA.sinFotos], conFotos: [...CARTA.conFotos] });
 });

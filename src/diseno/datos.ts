@@ -338,3 +338,13 @@ export const POR_DEFECTO = {
     }
   ]
 } as const;
+
+/**
+ * La carta según el look (encargo ENCARGO_2026-11-28_carta-segun-el-look.md): los estilos de la carta de precios, los
+ * que van sin fotos y los que piden fotos. Los usa motion-kit/carta (ESTILOS_CARTA) y el diseño (`diseno.carta`).
+ */
+export const CARTA = {
+  estilos: ["clasica", "fotos", "fila", "revista", "carrusel", "pizarra", "libro"],
+  sinFotos: ["clasica", "fila", "pizarra"],
+  conFotos: ["fotos", "revista", "carrusel", "libro"],
+} as const;

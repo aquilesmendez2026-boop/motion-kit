@@ -2,7 +2,7 @@
 // paletas, los temas de la página y las mezclas del catálogo de temas. Tiene la misma forma que el diseno.json que hoy
 // manda el backend, para que lo cambie sin tocar sus lectores. Lo escribe scripts/generar-contrato.mjs.
 import { MEZCLAS, PALETAS, TEMAS } from "../temas/datos";
-import { AJUSTES, BLOQUES, FIJOS, POR_DEFECTO } from "./datos";
+import { AJUSTES, BLOQUES, CARTA, FIJOS, POR_DEFECTO } from "./datos";
 
 export function contratoDiseno() {
   return {
@@ -12,7 +12,8 @@ export function contratoDiseno() {
       "Bloques (la primera versión de cada uno es la mínima y nunca cambia), ajustes (por bloque: fondo, corte, entrada, " +
       "alineacion, ancho, tarjetas, espacio, efecto, alto, letras; de la marca: botones, aire, botonFijo), fijos (arriba y " +
       "abajo) y lo de por defecto. Las paletas, los temas de la página y las mezclas son los de temas-motionkit.json. Solo se " +
-      "suma: ninguna versión, ajuste ni id se renombra ni se quita.",
+      "suma: ninguna versión, ajuste ni id se renombra ni se quita. Carta (desde el 28-11): los estilos de la carta de precios, " +
+      "los que van sin fotos y los que piden fotos (diseno.carta).",
     version: 1 as const,
     paletas: PALETAS.map((p) => p.id),
     bloques: BLOQUES,
@@ -21,6 +22,7 @@ export function contratoDiseno() {
     fijos: FIJOS,
     ajustes: AJUSTES,
     porDefecto: POR_DEFECTO,
+    carta: CARTA,
   };
 }
 

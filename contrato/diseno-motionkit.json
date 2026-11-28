@@ -1,5 +1,5 @@
 {
-  "$comentario": "Diseño de la página, versión 1. Generado por scripts/generar-contrato.mjs desde src/diseno/datos y src/temas/datos de motion-kit: no editar a mano (fase 4 de «Un solo motor»; antes lo mandaba diseno.json del backend, con la misma forma). Bloques (la primera versión de cada uno es la mínima y nunca cambia), ajustes (por bloque: fondo, corte, entrada, alineacion, ancho, tarjetas, espacio, efecto, alto, letras; de la marca: botones, aire, botonFijo), fijos (arriba y abajo) y lo de por defecto. Las paletas, los temas de la página y las mezclas son los de temas-motionkit.json. Solo se suma: ninguna versión, ajuste ni id se renombra ni se quita.",
+  "$comentario": "Diseño de la página, versión 1. Generado por scripts/generar-contrato.mjs desde src/diseno/datos y src/temas/datos de motion-kit: no editar a mano (fase 4 de «Un solo motor»; antes lo mandaba diseno.json del backend, con la misma forma). Bloques (la primera versión de cada uno es la mínima y nunca cambia), ajustes (por bloque: fondo, corte, entrada, alineacion, ancho, tarjetas, espacio, efecto, alto, letras; de la marca: botones, aire, botonFijo), fijos (arriba y abajo) y lo de por defecto. Las paletas, los temas de la página y las mezclas son los de temas-motionkit.json. Solo se suma: ninguna versión, ajuste ni id se renombra ni se quita. Carta (desde el 28-11): los estilos de la carta de precios, los que van sin fotos y los que piden fotos (diseno.carta).",
   "version": 1,
   "paletas": [
     "clasica",
@@ -606,6 +606,28 @@
         "version": "corre",
         "visible": true
       }
+    ]
+  },
+  "carta": {
+    "estilos": [
+      "clasica",
+      "fotos",
+      "fila",
+      "revista",
+      "carrusel",
+      "pizarra",
+      "libro"
+    ],
+    "sinFotos": [
+      "clasica",
+      "fila",
+      "pizarra"
+    ],
+    "conFotos": [
+      "fotos",
+      "revista",
+      "carrusel",
+      "libro"
     ]
   }
 }

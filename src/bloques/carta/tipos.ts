@@ -1,13 +1,15 @@
 // Los tipos de la carta de precios, copiados del front (@la-mente/ui, tipos.ts) para que la carta no importe nada de él.
 // Las listas cerradas (íconos, estilos) tienen que coincidir con las del backend (cores/precios/src/validar.mjs).
 import type { Ficha } from "./ficha";
+import { CARTA } from "../../diseno";
 
 /** Íconos de la galería de precios. */
 export type IconoPrecios = "cubiertos" | "cafe" | "pizza" | "sandwich" | "torta" | "helado" | "copa" | "cerveza" | "tijeras" | "brillos" | "corazon" | "estrella";
 export type AnimacionPrecios = "ninguna" | "aparecer" | "flotar";
 
 /** Los estilos de la carta. «clasica» es la de siempre y no se guarda. */
-export const ESTILOS_CARTA = ["clasica", "fotos", "fila", "revista", "carrusel", "pizarra", "libro"] as const;
+/** Los estilos de la carta: los del catálogo de diseño (una sola fuente, contrato diseno-motionkit.json). */
+export const ESTILOS_CARTA = CARTA.estilos;
 export type EstiloCarta = (typeof ESTILOS_CARTA)[number];
 
 export type OpcionProducto = { nombre: string; precio: number };
