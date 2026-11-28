@@ -34,7 +34,10 @@ export const VARIABLES_TODAS: readonly string[] = [
 
 export interface OpcionesVariables {
   para: Para;
-  /** La paleta que manda en los colores; sin ella, los colores del tema. */
+  /**
+   * La paleta que manda en los colores; sin ella, los colores propios del tema. Ojo: 12 temas de página no traen colores
+   * propios, así que a esos hay que pasarles su paleta (`tema.paleta`) si el negocio no eligió una o si no existe.
+   */
   paleta?: Pick<Paleta, "colores">;
   /** Los colores del modo oscuro, si el tema los tiene. */
   oscuro?: boolean;

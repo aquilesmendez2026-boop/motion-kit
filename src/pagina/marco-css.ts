@@ -14,10 +14,11 @@ const GRANO =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
 /**
- * Sobre el acento, lo de adentro pide texto, suave, borde y superficie: el bloque los cambia por los de sobre el acento
+ * Sobre el acento, lo de adentro pide texto, suave, borde y superficie (el suave, al 95 %: con 78 %, en rock y en la
+ * paleta bosque no llegaba a AA; revisión del 28-11): el bloque los cambia por los de sobre el acento
  * (en --mk-* y en --lm-*, porque el contenido del front todavía lee los suyos). El acento no se toca: haría un ciclo.
  */
-const SOBRE = `--mk-texto:${SOBRE_ACENTO};--mk-suave:color-mix(in srgb,${SOBRE_ACENTO} 78%,${ACENTO});--mk-borde:color-mix(in srgb,${SOBRE_ACENTO} 35%,${ACENTO});--mk-superficie:color-mix(in srgb,${SOBRE_ACENTO} 8%,${ACENTO});--lm-texto:${SOBRE_ACENTO};--lm-textoSuave:color-mix(in srgb,${SOBRE_ACENTO} 78%,${ACENTO});--lm-borde:color-mix(in srgb,${SOBRE_ACENTO} 35%,${ACENTO});--lm-superficie:color-mix(in srgb,${SOBRE_ACENTO} 8%,${ACENTO})`;
+const SOBRE = `--mk-texto:${SOBRE_ACENTO};--mk-suave:color-mix(in srgb,${SOBRE_ACENTO} 95%,${ACENTO});--mk-borde:color-mix(in srgb,${SOBRE_ACENTO} 35%,${ACENTO});--mk-superficie:color-mix(in srgb,${SOBRE_ACENTO} 8%,${ACENTO});--lm-texto:${SOBRE_ACENTO};--lm-textoSuave:color-mix(in srgb,${SOBRE_ACENTO} 95%,${ACENTO});--lm-borde:color-mix(in srgb,${SOBRE_ACENTO} 35%,${ACENTO});--lm-superficie:color-mix(in srgb,${SOBRE_ACENTO} 8%,${ACENTO})`;
 
 let css: string | undefined;
 export const estilosMarco = () =>

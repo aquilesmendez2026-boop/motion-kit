@@ -280,6 +280,19 @@ if (!solo || solo === "carta") {
   }
 }
 
+if (!solo || solo === "roto") {
+  // Un bloque que falla al dibujarse (un dato que falta) no tumba la página: el resto sigue.
+  const ctx = await navegador.newContext({ viewport: { width: 390, height: 844 } });
+  const pagina = await ctx.newPage();
+  const sueltos = [];
+  pagina.on("pageerror", (e) => sueltos.push(e.message));
+  await pagina.goto(`${base}/#bloques?roto`);
+  await pagina.waitForTimeout(1500);
+  const buzon = await pagina.locator("[data-caso=roto-buzon] section[data-bloque=buzon]").count();
+  revisar(buzon === 1 && sueltos.length === 0, `un bloque con un dato que falta no tumba la página (buzón: ${buzon}; errores sin atrapar: ${sueltos.length})`);
+  await ctx.close();
+}
+
 if (!solo || solo === "disenos") {
   const { ctx, pagina, errores } = await abrir("?disenos");
   const r = await pagina.evaluate(() => ({ disenos: document.querySelectorAll("[data-diseno]").length, ancho: document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1, bloques: document.querySelectorAll("[data-diseno] section[data-bloque]").length }));

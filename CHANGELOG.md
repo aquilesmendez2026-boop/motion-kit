@@ -26,7 +26,19 @@ La carta de precios en motion-kit y `variablesDe` para el front.
 - **Esquinas:** los íconos de precios, el cerrar del aviso y el punto de pedidos siguen a las esquinas del tema, como en
   el front.
 - **La vitrina `#carta-precios`** y la parte `carta` de `verificar-bloques`.
-- **Topes:** `carta` 14,4, `variables` 1,2 y `temas` 8,4.
+- **Arreglos de la revisión final (Opus):**
+  - **`precargarBloques` nunca rechaza:** devuelve los tipos que no bajaron.
+  - **`Bloque`:** avisa en la consola si un bloque no baja, y un bloque que falla al dibujarse no tumba la página
+    (`SiFalla`; caso `#bloques?roto` en la vitrina).
+  - **Tipos del prototipo:** `toString` o `constructor` ya no hacen lanzar al cargador.
+  - **Sobre la franja de acento:**
+    - el texto suave pasa del 78 al 95 % (`MarcoBloque`): en rock y en la paleta bosque no llegaba a AA;
+    - los cupos de clases y la marca del calendario van en el color sobre el acento.
+  - **El aviso:**
+    - de ejemplo, no avisa al cerrarse;
+    - su «Ver más» se valida como en el front.
+  - **La licencia ISC de lucide** queda en `THIRD_PARTY_LICENSES.md`, que ahora viaja con el paquete.
+- **Topes:** `carta` 14,4, `variables` 1,2, `temas` 8,4 y `bloques-todos` 51.
 
 ## 0.16.0 (28-11-2026)
 

@@ -2,6 +2,7 @@
 // dibuja. `precargarBloques(tipos)` los deja listos antes del primer dibujo: así la página no se arma a saltos.
 import { useEffect, useState, type ComponentType } from "react";
 import type { PropsPorTipo } from "./registro";
+import { SiFalla } from "./ConVida";
 
 type Componente = ComponentType<Record<string, unknown>>;
 
@@ -38,38 +39,51 @@ const CARGAS: Record<string, () => Promise<Componente>> = {
 };
 
 const listos = new Map<string, Componente>();
+/** Solo los tipos propios (no «toString» ni «constructor» del prototipo). */
+const existe = (tipo: string) => Object.prototype.hasOwnProperty.call(CARGAS, tipo);
 
-/** Baja el bloque de un tipo (una sola vez) y lo devuelve. Un tipo que no existe rechaza. */
+/** Baja el bloque de un tipo (una sola vez) y lo devuelve. Un tipo que no existe rechaza (nunca lanza). */
 export function cargarBloque(tipo: string): Promise<Componente> {
   const ya = listos.get(tipo);
   if (ya) return Promise.resolve(ya);
-  const carga = CARGAS[tipo];
-  if (!carga) return Promise.reject(new Error(`motion-kit/bloques: no hay un bloque «${tipo}»`));
-  return carga().then((c) => (listos.set(tipo, c), c));
+  if (!existe(tipo)) return Promise.reject(new Error(`motion-kit/bloques: no hay un bloque «${tipo}»`));
+  return CARGAS[tipo]().then((c) => (listos.set(tipo, c), c));
 }
 
-/** Deja listos los bloques de estos tipos; los que no existen se saltan. */
-export function precargarBloques(tipos: string[]): Promise<void> {
-  return Promise.all(tipos.filter((t) => t in CARGAS).map(cargarBloque)).then(() => undefined);
+/**
+ * Deja listos los bloques de estos tipos (los que no existen se saltan). Nunca rechaza: devuelve los tipos que no
+ * bajaron (un pedazo viejo después de un despliegue, la red). Esos, `Bloque` los vuelve a pedir al dibujarse.
+ */
+export function precargarBloques(tipos: string[], cargar: (tipo: string) => Promise<unknown> = cargarBloque): Promise<string[]> {
+  const pedidos = [...new Set(tipos)].filter(existe);
+  return Promise.allSettled(pedidos.map((t) => cargar(t))).then((r) => pedidos.filter((_, i) => r[i].status === "rejected"));
 }
 
 /** Un bloque por su tipo, con sus props. Si todavía no está, lo baja (y mientras, no dibuja nada). */
 export type BloqueProps = { [T in keyof PropsPorTipo]-?: { tipo: T } & PropsPorTipo[T] }[keyof PropsPorTipo];
 
+/**
+ * Si el bloque no baja, avisa en la consola y no dibuja nada. Si falla al dibujarse (un dato que falta), tampoco: el
+ * resto de la página sigue (SiFalla).
+ */
 export function Bloque(props: BloqueProps) {
   const { tipo, ...resto } = props as unknown as { tipo: string } & Record<string, unknown>;
   const Comp = listos.get(tipo);
   const [, refrescar] = useState(0);
   useEffect(() => {
-    if (Comp || !(tipo in CARGAS)) return;
+    if (Comp || !existe(tipo)) return;
     let vigente = true;
     cargarBloque(tipo).then(
       () => vigente && refrescar((n) => n + 1),
-      () => {},
+      (e) => console.warn(`motion-kit/bloques: no bajó el bloque «${tipo}»`, e),
     );
     return () => {
       vigente = false;
     };
   }, [tipo, Comp]);
-  return Comp ? <Comp {...resto} /> : null;
+  return Comp ? (
+    <SiFalla respaldo={null}>
+      <Comp {...resto} />
+    </SiFalla>
+  ) : null;
 }

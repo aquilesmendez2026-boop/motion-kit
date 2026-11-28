@@ -45,18 +45,31 @@ Plan: `2026-11-28-bloques-en-motion-kit.md`. Diseño: `../specs/2026-11-28-bloqu
      `urlPublica`, se pasa `{ href, nuevaPestana: true }`.
    - `semilla` (el link del negocio), en sellos, sorteos y galería, para «viva».
 4. **Los que cambian de forma:**
-   - **avisos:** `datos.aviso` sin `enlace`; el enlace va en `enlaces.verMas`. Lo cerrado se recuerda con
+   - **avisos:** `datos.aviso` sin `enlace`; el enlace va en `enlaces.verMas`. Lo valida como hoy: una ruta de la
+     página o un enlace web; si no, no se dibuja. Lo cerrado se recuerda con
      `alCerrar(avisoId)`: el front lo guarda y no lo vuelve a dibujar.
    - **encabezado:** recibe `tema` y `alEditarDescripcion`; la franja de «banda» va en `datos.banda`.
    - **cinta:** `datos.palabras = true` con relatos.
    - **calendario:** `datos.hoy`.
 5. **Comparar cada tipo** con los mismos datos, al 0,5 %. Las diferencias a propósito están arriba.
-6. **Borrar lo del front:** `packages/ui/src/bloques/Bloque*.tsx`, `EncabezadoSeccion`, `ConVida`, `CapaTema`,
-   `EscenaHamburguesa`, `TarjetaSellos`, `ParAntesDespues`, `BotonResenaGoogle` y los íconos de `lucide-react` que ya
-   nadie use.
+6. **Borrar lo del front, con cuidado:** solo los `Bloque*.tsx` que ya migraste y, al final, `CapaTema` y
+   `EscenaHamburguesa`.
+   - **No borres lo que usan tus otras páginas:**
+     - `Sellos.tsx` usa `ConVida`, `TarjetaSellos` y `EncabezadoSeccion`;
+     - `Buzon.tsx`, `Galeria.tsx`, `Novedades.tsx` y `Pedido.tsx` usan `EncabezadoSeccion`;
+     - `Galeria.tsx` usa `ParAntesDespues` y `paresDe`;
+     - `Novedades.tsx` usa `fechaNovedad`;
+     - `BarraNegocio.tsx` usa `esLinkResenaGoogle`.
+   - **Esas piezas se quedan en el front por ahora.** `motion-kit/bloques-todos` las tiene, pero importarlas de ahí
+     trae todos los bloques. Cuando haga falta, motion-kit les arma una entrada liviana.
+   - **Las pruebas de `BloquesConVida` y `MarcoBloque`** tienen que fijar `CargarMomentosBloques` (de
+     `motion-kit/bloques`), además de su `CargarMomentosContext`.
+   - **`precargarBloques(tipos)` nunca rechaza:** devuelve los tipos que no bajaron. Dibuja igual: `Bloque` los vuelve
+     a pedir, y un bloque que falla al dibujarse no tumba la página.
 7. **Medir la página base:** +2 KB como mucho.
 8. **`variablesDe`:** la página puede armar sus `--mk-*` con `variablesDe(tema, { para: "pagina", paleta })` desde
-   `motion-kit/variables`, con los objetos de su contrato. Corta en `initial` todo lo que hereda: `--mk-campo-*`,
+   `motion-kit/variables`, con los objetos de su contrato. **Ojo:** pásale siempre una paleta. Si el negocio no eligió
+   una, o la que eligió no existe, pásale la del tema (`tema.paleta`): 12 temas de página no traen colores propios. Corta en `initial` todo lo que hereda: `--mk-campo-*`,
    `--mk-bien`, `--mk-mal` y `--mk-estado-*`.
 9. **La carta de precios** (`PreciosLista`, `CartaConEstilo`, `FichaProducto`, `LoMasPedido`) sale de
    `motion-kit/carta`. `LoMasPedido` recibe `enlaceLista(id)`, y la pizarra pide su letra con `alNecesitarLetra`.

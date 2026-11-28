@@ -36,9 +36,17 @@ export function BloquesVitrina() {
   const tipos = Object.keys(EJEMPLOS).filter((t) => !solo || t === solo) as TipoBloque[];
   const [listo, setListo] = useState(false);
   useEffect(() => {
-    precargarBloques(q.has("disenos") ? Object.keys(BLOQUES) : tipos).then(() => setListo(true));
+    precargarBloques(q.has("disenos") || q.has("roto") ? Object.keys(BLOQUES) : tipos).then(() => setListo(true));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   if (!listo) return <p>Cargando los bloques…</p>;
+  // Un bloque con un dato que falta (clases sin «hoy») no tumba la página: se cae solo él (revisión del 28-11).
+  if (q.has("roto"))
+    return (
+      <div data-prueba="bloques">
+        <Caso id="roto-clases" tipo="clases" franja="fondo" datos={{ sesiones: [] }} />
+        <Caso id="roto-buzon" tipo="buzon" franja="fondo" {...EJEMPLOS.buzon} />
+      </div>
+    );
   return (
     <div data-prueba="bloques" style={{ containerType: "inline-size", fontFamily: "Inter, system-ui, sans-serif" }}>
       <Tema tema={q.get("tema") ?? "clasico"} para="pagina" paleta={q.get("paleta") ?? undefined}>

@@ -5,7 +5,8 @@ import { Component, createContext, useContext, useEffect, useState, type Compone
 /** Quién carga motion-kit/momentos: las pruebas y las comparaciones lo cambian por uno que no carga. */
 export const CargarMomentosBloques = createContext<() => Promise<unknown>>(() => import("../entradas/momentos"));
 
-class SiFalla extends Component<{ respaldo: ReactNode; children: ReactNode }, { fallo: boolean }> {
+/** Si lo de adentro falla al dibujarse, se ve `respaldo`. */
+export class SiFalla extends Component<{ respaldo: ReactNode; children: ReactNode }, { fallo: boolean }> {
   state = { fallo: false };
   static getDerivedStateFromError() {
     return { fallo: true };

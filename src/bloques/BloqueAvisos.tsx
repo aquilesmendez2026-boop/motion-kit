@@ -7,6 +7,7 @@ import { useStyles } from "../utils/styles";
 import { ACENTO, BORDE, FONDO, REDONDA, SOBRE_ACENTO, SUPERFICIE, TEXTO, versionDe } from "./comun";
 import { ConVida } from "./ConVida";
 import { Icono, icoCerrar } from "./iconos";
+import { esEnlaceSeguro } from "../momentos/calculos";
 import type { Enlace } from "./tipos";
 
 /** El aviso de hoy, como llega de lo público del núcleo (el enlace va aparte, ya armado, en `enlaces.verMas`). */
@@ -42,6 +43,11 @@ const estilos = () =>
 .mk-bq-aviso-cerrar:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
 `);
 
+/** Avisa que se cerró, salvo de ejemplo (en la vista previa, cerrar no debe esconder el aviso de verdad). */
+export function avisarCierre(ejemplo: boolean | undefined, alCerrar: ((avisoId: string) => void) | undefined, avisoId: string) {
+  if (!ejemplo) alCerrar?.(avisoId);
+}
+
 /** Lo del marco que pasa `Bloque` a todos: el aviso no lo usa (y no va al <aside>). */
 type DelMarco = { franja?: unknown; ajustes?: unknown; aire?: unknown; aireFijo?: unknown; portadaUrl?: unknown };
 
@@ -54,10 +60,12 @@ export function BloqueAvisos({ version, datos, enlaces, ejemplo, textos, alCerra
   const v = versionDe("avisos", version);
   const t = { ...TEXTOS_AVISOS, ...textos };
   const e = ejemplo ? undefined : enlaces?.verMas;
-  const link = !e ? null : typeof e === "string" ? { href: e } : { href: e.href, ...(e.nuevaPestana ? { target: "_blank", rel: "noopener noreferrer" } : {}) };
+  // Como en el front: solo una ruta de la página o un enlace web (no «javascript:» ni otro sitio con «//»).
+  const href = !e ? undefined : typeof e === "string" ? e : e.href;
+  const link = !href || !esEnlaceSeguro(href) ? null : { href, ...(typeof e === "object" && e.nuevaPestana ? { target: "_blank", rel: "noopener noreferrer" } : {}) };
   const cerrar = () => {
     setCerrados((c) => [...c, aviso.avisoId]);
-    alCerrar?.(aviso.avisoId);
+    avisarCierre(ejemplo, alCerrar, aviso.avisoId);
   };
   // Dentro de «viva», el id y las marcas van en el envoltorio (sin repetir el id).
   const franja = (propio: boolean) => (
@@ -80,3 +88,4 @@ export function BloqueAvisos({ version, datos, enlaces, ejemplo, textos, alCerra
     </div>
   );
 }
+
