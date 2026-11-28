@@ -97,6 +97,8 @@ const REGLAS = [
   // El catálogo de página y el marco de cada bloque (fase 4): su vitrina.
   [/^(src\/pagina\/|src\/diseno\/|src\/entradas\/marco|demo\/Marco)/, ["marco", "bloques"]],
   // Los bloques de la página (motion-kit/bloques): su vitrina.
+  // (src/bloques/ cubre src/bloques/carta/: la carta de precios, motion-kit/carta, y su parte `carta`.)
+  [/^(src\/bloques\/carta\/|src\/entradas\/carta|demo\/Carta)/, ["bloques:carta"]],
   [/^(src\/bloques\/|src\/entradas\/bloques|demo\/Bloques)/, ["bloques"]],
   // La página de muestra del growshop: usa encabezados, relatos, momentos y estilos.
   [/^(demo\/Growshop|demo\/growshop\/|src\/(encabezados|relatos|momentos|estilos|receta)\/)/, ["growshop"]],

@@ -36,6 +36,9 @@ Librería propia de efectos y animaciones para React, y estudio de encabezados p
 - `motion-kit/bloques`: los 22 bloques de la página de La Mente, cada uno aparte (`Bloque({ tipo })`, `precargarBloques`);
   `motion-kit/bloques-todos`, todos por su nombre. Ver «Bloques de la página» en `docs/CATALOGO.md`; su prueba visual
   es `verificar-bloques` (`#bloques`), y la comparación con el front vive en `.superpowers/comparar-bloques/` (local).
+- `motion-kit/carta`: la carta de cada lista de precios (`PreciosLista`, `CartaConEstilo`, `FichaProducto`,
+  `LoMasPedido`); vitrina `#carta-precios`, parte `carta` de `verificar-bloques`. `motion-kit/variables`: `variablesDe`,
+  las `--mk-*` de un tema sin los datos de motion-kit.
 - `motion-kit/luz`: una sola luz para la página (`Luz`) y las superficies que le responden (`Materia`). Ver «Luz y
   materia» en `docs/CATALOGO.md`.
 - `npm run verificar` (con el servidor arriba): corre solo las pruebas visuales, y las partes, que tocan los archivos

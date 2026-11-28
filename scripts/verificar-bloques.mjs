@@ -2,6 +2,9 @@
 // después `node scripts/verificar-bloques.mjs [http://localhost:5173] [vitrina|disenos]`. Revisa, en cada caso de la
 // vitrina: sin errores, sin correrse de lado en 390 px, enlaces y botones de 44 px o más, el texto de los botones en AA
 // contra su fondo y, con movimiento reducido, nada que se mueva sin parar. Las capturas quedan en <tmp>/mk-bloques/.
+// La parte `carta` (`node scripts/verificar-bloques.mjs [url] carta`) prueba la carta de precios (#carta-precios,
+// motion-kit/carta): sin errores, sin correrse de lado en 390 px, toques de 44 px, texto en AA, columnas, la ficha del
+// plato, el editor y el movimiento reducido.
 import { mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -18,15 +21,15 @@ const CAPTURAS = join(tmpdir(), "mk-bloques");
 mkdirSync(CAPTURAS, { recursive: true });
 const navegador = await chromium.launch();
 
-async function abrir(ruta, { ancho = 390, reducido = false, tema = "" } = {}) {
+async function abrir(ruta, { ancho = 390, reducido = false, tema = "", vitrina = "bloques", marca = "bloques" } = {}) {
   const ctx = await navegador.newContext({ viewport: { width: ancho, height: 844 }, reducedMotion: reducido ? "reduce" : "no-preference" });
   const pagina = await ctx.newPage();
   const errores = [];
   pagina.on("pageerror", (e) => errores.push(e.message));
   pagina.on("console", (m) => m.type() === "error" && errores.push(m.text()));
   await pagina.route(/fonts\.googleapis|fonts\.gstatic/, (r) => r.fulfill({ status: 200, contentType: "text/css", body: "" }));
-  await pagina.goto(`${base}/#bloques${ruta}${tema}`);
-  await pagina.waitForSelector("[data-prueba=bloques]", { timeout: 20000 });
+  await pagina.goto(`${base}/#${vitrina}${ruta}${tema}`);
+  await pagina.waitForSelector(`[data-prueba=${marca}]`, { timeout: 20000 });
   await pagina.waitForTimeout(600);
   return { ctx, pagina, errores };
 }
@@ -105,6 +108,174 @@ if (!solo || solo === "vitrina") {
       document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations === Infinity).map((a) => a.effect?.target?.closest?.("[data-caso]")?.dataset.caso ?? a.animationName ?? "?"),
     );
     revisar(sinFin.length === 0, `movimiento reducido: nada se mueve sin parar${sinFin.length ? ": " + [...new Set(sinFin)].join(", ") : ""}`);
+    await ctx.close();
+  }
+}
+
+/** Lo que se revisa dentro de la carta: devuelve una lista de problemas por caso (toques, AA y correrse de lado). */
+const revisarCartas = () => {
+  const lienzo = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const rgba = (c) => {
+    lienzo.clearRect(0, 0, 1, 1);
+    lienzo.fillStyle = "#000";
+    lienzo.fillStyle = c;
+    lienzo.fillRect(0, 0, 1, 1);
+    return [...lienzo.getImageData(0, 0, 1, 1).data];
+  };
+  const lum = ([r, g, b]) => {
+    const f = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const contraste = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+  /** El fondo que se ve detrás de un elemento; null si hay una foto o un degradado oscuro de por medio (no se mide). */
+  const fondoDe = (el) => {
+    if (el.closest("[data-pizarra]")) return [29, 40, 34, 255];
+    if (el.closest(".mk-ca-dest-pie, .mk-ca-dlg-boton")) return null;
+    for (let e = el; e; e = e.parentElement) {
+      const s = getComputedStyle(e);
+      if (s.backgroundImage && s.backgroundImage !== "none" && !/gradient/.test(s.backgroundImage)) return null;
+      const c = rgba(s.backgroundColor);
+      if (c[3] > 200) return c;
+    }
+    return [255, 255, 255, 255];
+  };
+  const ancho = document.documentElement.clientWidth;
+  const dentroDeScroll = (el, tope) => {
+    for (let e = el.parentElement; e && e !== tope; e = e.parentElement) if (/(auto|scroll)/.test(getComputedStyle(e).overflowX)) return true;
+    return false;
+  };
+  const problemas = [];
+  let textos = 0;
+  for (const caso of document.querySelectorAll("[data-caso]")) {
+    const id = caso.dataset.caso;
+    // Correrse de lado: nada pasa del borde de la pantalla, salvo lo que está dentro de algo que se desliza a propósito.
+    for (const el of caso.querySelectorAll("*")) {
+      const r = el.getBoundingClientRect();
+      if (r.width && (r.right > ancho + 1 || r.left < -1) && !dentroDeScroll(el, caso)) {
+        problemas.push(`${id}: <${el.tagName.toLowerCase()} class="${String(el.className).slice(0, 40)}"> pasa del borde (${r.left.toFixed(0)}–${r.right.toFixed(0)} de ${ancho})`);
+        break;
+      }
+    }
+    // Toques de 44 px: enlaces, botones y todo lo que se toca como botón (los platos).
+    for (const el of caso.querySelectorAll("a[href], button, [role=button]")) {
+      const r = el.getBoundingClientRect();
+      if (!r.width || getComputedStyle(el).visibility === "hidden") continue;
+      if (r.height < 44 - 0.5) problemas.push(`${id}: «${el.textContent.trim().slice(0, 30)}» (${el.tagName.toLowerCase()}${el.getAttribute("role") ? "[role]" : ""}) mide ${r.height.toFixed(0)} px de alto`);
+    }
+    // AA: cada texto contra su fondo (4,5; 3 si es grande: desde 24 px, o 18,66 px en negrita).
+    for (const el of caso.querySelectorAll("*")) {
+      if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+      const r = el.getBoundingClientRect();
+      const s = getComputedStyle(el);
+      if (!r.width || s.visibility === "hidden" || s.opacity === "0") continue;
+      const fondo = fondoDe(el);
+      if (!fondo) continue;
+      textos++;
+      const px = parseFloat(s.fontSize);
+      const grande = px >= 24 || (px >= 18.66 && Number(s.fontWeight) >= 700);
+      const c = contraste(rgba(s.color), fondo);
+      if (c < (grande ? 3 : 4.5)) problemas.push(`${id}: «${el.textContent.trim().slice(0, 30)}» con contraste ${c.toFixed(2)}`);
+    }
+  }
+  return { casos: document.querySelectorAll("[data-caso]").length, textos, problemas, ancho: document.documentElement.scrollWidth <= ancho + 1 };
+};
+
+if (!solo || solo === "carta") {
+  for (const [tema, nombre] of TEMAS) {
+    const { ctx, pagina, errores } = await abrir("?v", { tema, vitrina: "carta-precios", marca: "carta" });
+    await pagina.waitForSelector("[data-caso=estilo-libro] [class*=mk-m-libro]", { timeout: 10000 }).catch(() => {});
+    const r = await pagina.evaluate(revisarCartas);
+    revisar(r.ancho, `carta · ${nombre}: la página no se corre de lado en 390 px`);
+    revisar(r.problemas.length === 0, `carta · ${nombre}: ${r.casos} casos y ${r.textos} textos sin problemas de lado, 44 px ni AA${r.problemas.length ? ":\n    " + r.problemas.slice(0, 25).join("\n    ") + (r.problemas.length > 25 ? `\n    (y ${r.problemas.length - 25} más)` : "") : ""}`);
+    revisar(errores.length === 0, `carta · ${nombre}: sin errores${errores.length ? ": " + errores.slice(0, 3).join(" | ") : ""}`);
+    if (nombre === "clásico") {
+      // El libro se arma de verdad (motion-kit/momentos) dentro de la carta.
+      revisar((await pagina.$$("[data-caso=estilo-libro] [class*=mk-m-libro]")).length > 0, "carta · el libro se arma con motion-kit/momentos");
+      // En 390 px: dos tarjetas por fila en «fotos»; una columna en «fila» y en la clásica.
+      const col = (sel) => pagina.$eval(sel, (e) => getComputedStyle(e).gridTemplateColumns.split(" ").length).catch(() => -1);
+      revisar((await col("[data-caso=estilo-fotos] .mk-ca-malla")) === 2, "carta · 390 px: «fotos» a dos columnas");
+      revisar((await col("[data-caso=estilo-fila] .mk-ca-filas")) === 1, "carta · 390 px: «fila» a una columna");
+      revisar((await pagina.evaluate(() => [...document.querySelectorAll("[data-caso=estilo-clasica] section")].map((s) => Math.round(s.getBoundingClientRect().left)).every((x, _, a) => x === a[0]))), "carta · 390 px: la clásica a una columna");
+      await pagina.screenshot({ path: join(CAPTURAS, "carta-clasico.png"), fullPage: true });
+    }
+    await ctx.close();
+  }
+  // En escritorio: nada se corre de lado y las columnas son las del front (container query: 4 tarjetas, 2 filas, 3 grupos).
+  {
+    const { ctx, pagina, errores } = await abrir("?v", { ancho: 1280, vitrina: "carta-precios", marca: "carta" });
+    const r = await pagina.evaluate(revisarCartas);
+    revisar(r.ancho && r.problemas.filter((p) => /pasa del borde/.test(p)).length === 0, `carta · escritorio: nada se corre de lado (${r.casos} casos)`);
+    revisar(r.problemas.filter((p) => /contraste|px de alto/.test(p)).length === 0, `carta · escritorio: 44 px y AA${r.problemas.length ? ":\n    " + r.problemas.slice(0, 10).join("\n    ") : ""}`);
+    const col = (sel) => pagina.$eval(sel, (e) => getComputedStyle(e).gridTemplateColumns.split(" ").length).catch(() => -1);
+    revisar((await col("[data-caso=estilo-fotos] .mk-ca-malla")) === 4, "carta · 1280 px: «fotos» a cuatro columnas");
+    revisar((await col("[data-caso=estilo-fila] .mk-ca-filas")) === 2, "carta · 1280 px: «fila» a dos columnas");
+    revisar((await col("[data-caso=estilo-revista] .mk-ca-rev-grid")) === 2, "carta · 1280 px: los destacados de la revista a dos columnas");
+    const tres = await pagina.evaluate(() => {
+      const s = [...document.querySelectorAll("[data-caso=estilo-clasica] section")].map((e) => Math.round(e.getBoundingClientRect().top));
+      return s.length === 3 && s.every((t) => t === s[0]);
+    });
+    revisar(tres, "carta · 1280 px: la clásica reparte sus tres grupos en una fila");
+    revisar(errores.length === 0, `carta · escritorio: sin errores${errores.length ? ": " + errores.slice(0, 3).join(" | ") : ""}`);
+    await pagina.screenshot({ path: join(CAPTURAS, "carta-escritorio.png"), fullPage: true });
+    await ctx.close();
+  }
+  // La ficha del plato: se abre al tocar, con botones de 44 px, pasa de plato con las flechas y se cierra con Escape.
+  {
+    const { ctx, pagina, errores } = await abrir("?v", { vitrina: "carta-precios", marca: "carta" });
+    const plato = "[data-caso=estilo-fotos] [data-plato='0-1']";
+    await pagina.locator(plato).scrollIntoViewIfNeeded();
+    await pagina.locator(plato).click();
+    await pagina.waitForSelector("[data-ficha-plato]", { timeout: 3000 }).catch(() => {});
+    const abierta = await pagina.evaluate(() => {
+      const d = document.querySelector("[data-ficha-plato]");
+      if (!d) return null;
+      return { nombre: d.getAttribute("aria-label"), botones: [...d.querySelectorAll("button")].map((b) => [b.getAttribute("aria-label"), Math.round(b.getBoundingClientRect().width), Math.round(b.getBoundingClientRect().height)]), enfocado: document.activeElement?.getAttribute("aria-label"), ficha: d.querySelectorAll("[data-ficha]").length };
+    });
+    revisar(abierta?.nombre === "Capuchino", `carta · tocar un plato abre su ficha (${abierta?.nombre})`);
+    revisar(abierta?.botones.length === 3 && abierta.botones.every(([, w, h]) => w >= 44 && h >= 44), `carta · los botones de la ficha miden 44 px o más (${JSON.stringify(abierta?.botones)})`);
+    revisar(abierta?.enfocado === "Cerrar", "carta · al abrir la ficha, el foco va a «Cerrar»");
+    revisar(abierta?.ficha === 1, "carta · la ficha en grande trae sus etiquetas y alérgenos");
+    await pagina.screenshot({ path: join(CAPTURAS, "carta-ficha.png") });
+    await pagina.keyboard.press("ArrowRight");
+    revisar((await pagina.getAttribute("[data-ficha-plato]", "aria-label")) === "Latte de avena", "carta · la flecha pasa al plato siguiente");
+    await pagina.keyboard.press("Escape");
+    revisar((await pagina.$("[data-ficha-plato]")) === null, "carta · Escape cierra la ficha");
+    revisar(await pagina.evaluate(() => document.activeElement?.getAttribute("data-plato") === "1-3" || document.activeElement?.getAttribute("data-plato") === "0-2" || Boolean(document.activeElement?.getAttribute("data-plato"))), "carta · al cerrar, el foco vuelve a un plato");
+    // Tocar afuera también cierra, y la acción de Pedidos va al pie de la ficha.
+    await pagina.locator("[data-caso=con-accion] [data-plato='0-0']").first().scrollIntoViewIfNeeded();
+    await pagina.locator("[data-caso=con-accion] [data-plato='0-0']").first().click();
+    revisar((await pagina.locator("[data-ficha-plato] >> text=Agregar al pedido").count()) === 1, "carta · la acción de la ficha (Pedidos) va al pie");
+    await pagina.locator("[data-ficha-plato] >> text=Agregar al pedido").click();
+    revisar((await pagina.$("[data-ficha-plato]")) === null, "carta · la acción puede cerrar la ficha");
+    revisar(errores.length === 0, `carta · la ficha, sin errores${errores.length ? ": " + errores.slice(0, 3).join(" | ") : ""}`);
+    await ctx.close();
+  }
+  // El editor: tocar un plato lo marca (y no abre ficha).
+  {
+    const { ctx, pagina } = await abrir("?v", { vitrina: "carta-precios", marca: "carta" });
+    const sel = "[data-caso=editor-fotos] [data-plato='1-0']";
+    await pagina.locator(sel).scrollIntoViewIfNeeded();
+    await pagina.locator(sel).click();
+    revisar((await pagina.getAttribute(sel, "aria-pressed")) === "true", "carta · en el editor, tocar un plato lo marca");
+    revisar((await pagina.$("[data-ficha-plato]")) === null, "carta · en el editor no se abre la ficha");
+    await pagina.locator(sel).focus();
+    await pagina.keyboard.press("Enter");
+    revisar((await pagina.$$("[data-caso=editor-fotos] [aria-pressed=true]")).length === 1, "carta · en el editor, con una tecla también (un solo plato marcado)");
+    await ctx.close();
+  }
+  // Con movimiento reducido, ninguna animación de la carta corre; con movimiento, la de «flotar» sí.
+  {
+    const normal = await abrir("?v", { vitrina: "carta-precios", marca: "carta" });
+    await normal.pagina.waitForTimeout(800);
+    const corre = await normal.pagina.evaluate(() => document.getAnimations().filter((a) => /^mk-ca-/.test(a.animationName ?? "") && a.playState === "running").length);
+    revisar(corre > 0, `carta · con movimiento, las animaciones de la lista corren (${corre})`);
+    await normal.ctx.close();
+    const { ctx, pagina } = await abrir("?v", { reducido: true, vitrina: "carta-precios", marca: "carta" });
+    await pagina.waitForTimeout(1200);
+    const sinFin = await pagina.evaluate(() => document.getAnimations().filter((a) => /^mk-ca-/.test(a.animationName ?? "")).length);
+    revisar(sinFin === 0, `carta · movimiento reducido: ninguna animación de la carta${sinFin ? ` (${sinFin})` : ""}`);
+    const todo = await pagina.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations === Infinity).map((a) => a.effect?.target?.closest?.("[data-caso]")?.dataset.caso ?? a.animationName ?? "?"));
+    revisar(todo.length === 0, `carta · movimiento reducido: nada se mueve sin parar${todo.length ? ": " + [...new Set(todo)].join(", ") : ""}`);
     await ctx.close();
   }
 }

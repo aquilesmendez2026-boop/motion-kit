@@ -1,5 +1,33 @@
 # Cambios
 
+## 0.17.0 (28-11-2026)
+
+La carta de precios en motion-kit y `variablesDe` para el front.
+
+- **Entrada nueva `motion-kit/carta`:** la carta de cada lista de precios (la página `/precios/<lista>` y la vista del
+  editor del panel). No es un bloque.
+  - **Piezas:** `PreciosLista` (clásica, tabla y lista), `CartaConEstilo` (fotos, fila, revista, carrusel, pizarra y el
+    libro con `LibroQueSeAbre`), `FichaProducto` y `LoMasPedido` con `destacadosDe`.
+  - **Sin Chakra ni `lucide-react`.**
+  - **La letra de la pizarra** se pide con `alNecesitarLetra` (por defecto, `cargarLetra` de motion-kit).
+  - **Se ve igual:** 14 casos (6 estilos, la tabla, el caso largo y la animada) con 0 % de diferencia contra el front en
+    clásico 1280, 768 y 390, neón 1280 y rústico.
+- **Diferencias a propósito:**
+  - los platos tocables y los botones de la ficha miden 44 px, sin mover nada;
+  - las palabras largas se cortan;
+  - la estrella de la pizarra se lee como «recomendado».
+- **Arreglo:** `CartaConEstilo` se partió en `Libro` y `CartaTocable`. En el front, el libro volvía antes de los hooks y
+  rompía su orden si cambiaba el estilo.
+- **Entrada nueva `motion-kit/variables`:** `variablesDe(tema, { para, paleta, oscuro })` arma las `--mk-*` con los
+  objetos del contrato que ya tiene quien la usa, sin los datos de motion-kit (0,9 KB).
+  - Por defecto corta todo lo que una pieza puede heredar: las del tema, las de detalle y las del panel (`--mk-bien`,
+    `--mk-mal`, `--mk-aviso`, `--mk-estado-*`, `--mk-campo-*`).
+  - `variablesDeTema` la usa por dentro y da lo mismo que antes.
+- **Esquinas:** los íconos de precios, el cerrar del aviso y el punto de pedidos siguen a las esquinas del tema, como en
+  el front.
+- **La vitrina `#carta-precios`** y la parte `carta` de `verificar-bloques`.
+- **Topes:** `carta` 14,4, `variables` 1,2 y `temas` 8,4.
+
 ## 0.16.0 (28-11-2026)
 
 Los bloques de la página en motion-kit, tanda 6: el encabezado. Con esto, los 22 bloques salen de `motion-kit/bloques`.
