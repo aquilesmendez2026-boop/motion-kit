@@ -5,6 +5,10 @@ import { useEffect, useState } from "react";
 import { Bloque, EJEMPLOS, precargarBloques } from "../src/entradas/bloques";
 import { Tema } from "../src/entradas/temas";
 import { BarraPagina } from "../src/armazon/BarraPagina";
+import { SelloPagina } from "../src/armazon/SelloPagina";
+import { BotonFijo } from "../src/armazon/BotonFijo";
+import { TemaArmazon } from "../src/armazon/TemaArmazon";
+import { PALETAS, TEMAS } from "../src/entradas/temas";
 import foto from "./growshop/fotos/cultivo1.svg";
 
 const DISENOS = Object.fromEntries(Object.entries(import.meta.glob<{ default: Record<string, unknown> }>("../pruebas/casos-diseno/*.json", { eager: true })).map(([r, m]) => [r.split("/").pop()!.replace(".json", ""), (m.default.diseno ?? m.default) as { tema?: string; paleta?: string; bloques: Record<string, unknown>[] }]));
@@ -15,14 +19,16 @@ const ENLACES = [{ texto: "Precios", href: "#precios" }, { texto: "Reservar", hr
 /** Las piezas sueltas, para sus pruebas (verificar-armazon barra y fijo). */
 function Piezas() {
   return (
-    <Tema tema="clasico" para="pagina" paleta="clasica" data-prueba="armazon" style={{ containerType: "inline-size", background: "var(--mk-fondo)", color: "var(--mk-texto)", fontFamily: "Inter, system-ui, sans-serif", minHeight: "200vh", lineHeight: 1.5 }}>
+    <TemaArmazon estilo={{ tema: TEMAS.find((x) => x.id === "clasico")!, paleta: PALETAS.find((x) => x.id === "clasica") }} data-prueba="armazon" data-con-boton-fijo="">
       <BarraPagina nombre="Café La Esquina" logoUrl={foto} enlaces={ENLACES} destacado={{ texto: "Reservar hora", href: "#agenda" }} cuenta="#cuenta" fija />
       {["precios", "agenda", "contacto"].map((s) => (
         <section key={s} id={s} style={{ minHeight: "60vh", padding: 24 }}>
           <h2>{s}</h2>
         </section>
       ))}
-    </Tema>
+      <SelloPagina registro="#registro" privacidad="#privacidad" seguridad="#seguridad" terminos="#terminos" contacto="dueno@cafe.cl" negocio="Café La Esquina" />
+      <BotonFijo accion={{ texto: "Reservar hora", href: "#agenda" }} />
+    </TemaArmazon>
   );
 }
 

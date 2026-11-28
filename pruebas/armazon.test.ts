@@ -125,3 +125,25 @@ test("barra: los enlaces en un nav, el botón del menú cerrado, el destacado y 
   assert.match(renderToStaticMarkup(h(BarraPagina, { nombre: "Café", enlaces, fija: false, cuenta: "/c" })), /href="\/c"[^>]*>Mi cuenta</);
   assert.ok(!/<button/.test(renderToStaticMarkup(h(BarraPagina, { nombre: "Café", enlaces: [], fija: false }))), "sin enlaces, sin menú");
 });
+
+// ── Task 4: el pie y el botón fijo ───────────────────────────────────────────────────────────────────────────────────
+import { SelloPagina } from "../src/armazon/SelloPagina";
+import { BotonFijo } from "../src/armazon/BotonFijo";
+
+test("pie: el sello con el registro, sin marca solo lo legal, y el correo del dueño para los datos", () => {
+  const a = renderToStaticMarkup(h(SelloPagina, { registro: "https://lamente.cl/?ref=cafe", privacidad: "/privacidad", seguridad: "/seguridad", terminos: "/terminos", contacto: "dueno@cafe.cl", negocio: "Café" }));
+  assert.match(a, /<footer[^>]*data-sello-la-mente=""/);
+  assert.match(a, /href="https:\/\/lamente\.cl\/\?ref=cafe"[^>]*>Hecho con <strong>La Mente<\/strong>/);
+  assert.match(a, /Por tus datos en Café, escríbele a/);
+  assert.match(a, /href="mailto:dueno@cafe\.cl"/);
+  assert.match(a, /href="\/privacidad"[^>]*>Privacidad</);
+  const sin = renderToStaticMarkup(h(SelloPagina, { sinMarca: true, privacidad: { href: "https://lamente.cl/privacidad", nuevaPestana: true } }));
+  assert.ok(!/Hecho con/.test(sin));
+  assert.match(sin, /aria-label="Privacidad \(se abre en otra pestaña\)"/);
+});
+
+test("botón fijo: un enlace lleno, marcado como el fijo", () => {
+  const a = renderToStaticMarkup(h(BotonFijo, { accion: { texto: "Hacer pedido", href: "/p" } }));
+  assert.match(a, /data-boton-fijo=""/);
+  assert.match(a, /<a[^>]*href="\/p"[^>]*data-boton="fijo"|data-boton="fijo"[^>]*href="\/p"/);
+});

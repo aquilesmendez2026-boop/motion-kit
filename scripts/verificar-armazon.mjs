@@ -56,6 +56,30 @@ if (!solo || solo === "barra") {
   }
 }
 
+if (!solo || solo === "fijo") {
+  {
+    const { ctx, pagina, errores } = await abrir("?piezas");
+    await pagina.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await pagina.waitForTimeout(300);
+    const r = await pagina.evaluate(() => {
+      const b = document.querySelector("[data-boton-fijo] [data-boton=fijo]").getBoundingClientRect();
+      const pie = document.querySelector("[data-sello-la-mente]");
+      const ultimo = [...pie.querySelectorAll("a,p,span")].pop().getBoundingClientRect();
+      return { abajo: Math.round(innerHeight - b.bottom), alto: Math.round(b.height), tapa: ultimo.bottom > b.top };
+    });
+    revisar(r.abajo <= 16 && r.alto >= 44, `teléfono: el botón fijo queda pegado abajo al bajar (a ${r.abajo} px del borde, ${r.alto} px de alto)`);
+    revisar(!r.tapa, "teléfono: el botón fijo no tapa el pie");
+    revisar(errores.length === 0, `teléfono: sin errores${errores.length ? ": " + errores[0] : ""}`);
+    await ctx.close();
+  }
+  {
+    const { ctx, pagina } = await abrir("?piezas", { ancho: 1280 });
+    const visible = await pagina.locator("[data-boton-fijo]").isVisible();
+    revisar(!visible, "escritorio: el botón fijo no aparece");
+    await ctx.close();
+  }
+}
+
 await navegador.close();
 console.log(fallas ? `\n${fallas} fallas` : "\nTodo bien.");
 process.exit(fallas ? 1 : 0);
