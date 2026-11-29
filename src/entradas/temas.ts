@@ -7,6 +7,4 @@ export { buscarTema, variablesDeTema, adornosDe, VARIABLES_TEMA } from "../temas
 export { Tema } from "../temas/Tema";
 export type { TemaProps } from "../temas/Tema";
 export { cargarLetra, familiasDe } from "../temas/letras";
-// Los temas propios (creados en el Estudio): el catálogo y la revisión que los arma como Tema.
-export { PREFIJO_PROPIO, catalogoPropio, validarTemaPropio } from "../temas/propio";
-export type { ResultadoTemaPropio, TemaPropio } from "../temas/propio";
+// Los temas propios (creados en el Estudio) van aparte, en motion-kit/temas-propios: así esta entrada no crece.

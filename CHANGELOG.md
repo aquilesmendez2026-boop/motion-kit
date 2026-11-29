@@ -1,5 +1,20 @@
 # Cambios
 
+## 0.25.0 (29-11-2026)
+
+Temas propios: los temas de página creados en el Estudio (plan: `docs/superpowers/plans/2026-11-29-temas-propios.md`).
+
+- **Entrada nueva, `motion-kit/temas-propios`:** `validarTemaPropio(dato)` revisa lo que guarda el backend y lo arma
+  como un `Tema` (para `Pagina`, en `estilo.tema`); `catalogoPropio()` dice qué se puede elegir.
+  - Un tema propio parte de un tema de página de la casa (su base) y cambia los 7 colores (con contraste AA revisado),
+    la letra de los títulos (catálogo cerrado, con su archivo de Google), su peso, mayúsculas y espaciado, el radio de
+    botones y tarjetas, y la capa del encabezado (o «ninguna»). Hereda el resto de su base.
+  - El id empieza con `propio-`: nunca choca con un tema de la casa.
+- **El contrato de temas** suma el catálogo (`propio`), para que el backend valide y el Estudio ofrezca lo mismo.
+- **La página:** `data-tema` lleva la base (hereda su titileo, brillo o escena), `data-mk-tema` el id propio, y el
+  encabezado usa la capa elegida (`capa` nuevo en `BloqueEncabezado`). `Tema` suma `base?` y `capa?`.
+- El taller trae un tema propio de muestra («Propio: café tostado»).
+
 ## 0.24.0 (29-11-2026)
 
 Membresía (plan: `docs/superpowers/plans/2026-11-29-membresia.md`).

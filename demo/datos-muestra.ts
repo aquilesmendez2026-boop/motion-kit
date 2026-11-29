@@ -1,7 +1,8 @@
 // Los datos de muestra de una página entera (los usan las vitrinas #armazon y #taller): el negocio, los datos de cada
 // bloque (EJEMPLOS de motion-kit/bloques), los enlaces, el pie, los 29 diseños de dev y cómo se resuelve el estilo.
 import { EJEMPLOS } from "../src/entradas/bloques";
-import { PALETAS, TEMAS, validarTemaPropio } from "../src/entradas/temas";
+import { PALETAS, TEMAS } from "../src/entradas/temas";
+import { validarTemaPropio } from "../src/entradas/temas-propios";
 import foto from "./growshop/fotos/cultivo1.svg";
 
 export type DisenoMuestra = { tema?: string; paleta?: string; bloques: { tipo: string; version: string; visible: boolean }[]; motionkit?: Record<string, unknown>; marca?: Record<string, unknown> };
