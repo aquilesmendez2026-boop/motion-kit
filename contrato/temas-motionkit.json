@@ -1,5 +1,5 @@
 {
-  "$comentario": "Temas de motion-kit, versión 1. Generado por scripts/generar-contrato.mjs desde src/temas/datos: no editar a mano. Paletas (colores), temas (para: pagina, panel o los dos; colores, forma, detalle, letra, ritmo, adornos y su versión del panel), mezclas (tema + paleta para un tipo de negocio) y los nombres de los adornos (la firma de cada tema; su CSS viene en motion-kit/temas). Las variables que arma cada tema son --mk-* (docs/un-solo-motor/tabla-de-nombres.md). Solo se suman ids: ninguno se renombra ni se quita.",
+  "$comentario": "Temas de motion-kit, versión 1. Generado por scripts/generar-contrato.mjs desde src/temas/datos: no editar a mano. Paletas (colores), temas (para: pagina, panel o los dos; colores, forma, detalle, letra, ritmo, adornos y su versión del panel), mezclas (tema + paleta para un tipo de negocio) y los nombres de los adornos (la firma de cada tema; su CSS viene en motion-kit/temas). Las variables que arma cada tema son --mk-* (docs/un-solo-motor/tabla-de-nombres.md). Solo se suman ids: ninguno se renombra ni se quita. «propio»: el catálogo de los temas propios (creados en el Estudio): bases, letras, pesos, espaciados, radios, capas y el contraste mínimo; motion-kit/temas trae validarTemaPropio.",
   "version": 1,
   "paletas": [
     {
@@ -1795,5 +1795,130 @@
     "pulso",
     "inclinado",
     "pizarra-y-mantel"
-  ]
+  ],
+  "propio": {
+    "prefijo": "propio-",
+    "bases": [
+      "clasico",
+      "papel",
+      "rock",
+      "rustico",
+      "neon",
+      "mano",
+      "retro",
+      "bruto",
+      "deco",
+      "andino",
+      "hamburgueseria",
+      "peruano"
+    ],
+    "fuentes": [
+      {
+        "id": "Outfit",
+        "fuenteTitulo": "'Outfit', 'Inter', system-ui, sans-serif",
+        "google": [
+          "Outfit:wght@600;700;800;900"
+        ]
+      },
+      {
+        "id": "Fraunces",
+        "fuenteTitulo": "'Fraunces', Georgia, serif",
+        "google": [
+          "Fraunces:opsz,wght@9..144,800"
+        ]
+      },
+      {
+        "id": "Anton",
+        "fuenteTitulo": "'Anton', Impact, 'Arial Narrow', sans-serif",
+        "google": [
+          "Anton"
+        ]
+      },
+      {
+        "id": "Zilla Slab",
+        "fuenteTitulo": "'Zilla Slab', Rockwell, Georgia, serif",
+        "google": [
+          "Zilla+Slab:wght@700"
+        ]
+      },
+      {
+        "id": "Tilt Neon",
+        "fuenteTitulo": "'Tilt Neon', system-ui, sans-serif",
+        "google": [
+          "Tilt+Neon"
+        ]
+      },
+      {
+        "id": "Caveat",
+        "fuenteTitulo": "'Caveat', 'Comic Sans MS', cursive",
+        "google": [
+          "Caveat:wght@700"
+        ]
+      },
+      {
+        "id": "Shrikhand",
+        "fuenteTitulo": "'Shrikhand', Georgia, serif",
+        "google": [
+          "Shrikhand"
+        ]
+      },
+      {
+        "id": "Archivo Black",
+        "fuenteTitulo": "'Archivo Black', 'Arial Black', sans-serif",
+        "google": [
+          "Archivo+Black"
+        ]
+      },
+      {
+        "id": "Poiret One",
+        "fuenteTitulo": "'Poiret One', 'Futura', sans-serif",
+        "google": [
+          "Poiret+One"
+        ]
+      },
+      {
+        "id": "Lilita One",
+        "fuenteTitulo": "'Lilita One', 'Arial Rounded MT Bold', sans-serif",
+        "google": [
+          "Lilita+One"
+        ]
+      },
+      {
+        "id": "Alfa Slab One",
+        "fuenteTitulo": "'Alfa Slab One', Rockwell, serif",
+        "google": [
+          "Alfa+Slab+One"
+        ]
+      }
+    ],
+    "pesos": [
+      600,
+      700,
+      800,
+      900
+    ],
+    "espaciados": [
+      "normal",
+      "-0.02em",
+      "0.02em",
+      "0.04em",
+      "0.08em"
+    ],
+    "radios": "Npx (hasta 4 valores, de 0 a 99) o 9999px",
+    "capas": [
+      "ninguna",
+      "papel",
+      "rock",
+      "rustico",
+      "neon",
+      "mano",
+      "retro",
+      "bruto",
+      "deco",
+      "andino",
+      "peruano",
+      "hamburgueseria"
+    ],
+    "contrasteMinimo": 4.5
+  }
 }

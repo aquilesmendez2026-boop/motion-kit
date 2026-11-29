@@ -62,6 +62,10 @@ export interface Tema extends Lado {
   /** El estilo del encabezado que le queda (como BASE_DE_TEMA de src/receta/lamente.ts). */
   estiloBase?: EstiloId;
   rubros?: string[];
+  /** Un tema propio (creado en el Estudio): el tema de la casa del que parte y del que hereda lo que no cambia. */
+  base?: string;
+  /** La capa del encabezado (una de las de CapaTema, o «ninguna»); sin ella, la de su id (o la de su base). */
+  capa?: string;
   movimiento?: Movimiento;
   /** Lo que cambia en el panel cuando el mismo id existe en los dos lados con valores distintos (noche, rock). */
   panel?: Lado;

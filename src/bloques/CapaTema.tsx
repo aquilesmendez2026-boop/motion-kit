@@ -5,7 +5,8 @@ import { useStyles } from "../utils/styles";
 import { ACENTO, FONDO, FUENTE_TITULO, SUPERFICIE, TEXTO } from "./comun";
 import { estilosCapaTema } from "./capa-css";
 
-export const TEMAS_CON_CAPA = ["papel", "rock", "rustico", "neon", "mano", "retro", "bruto", "deco", "andino", "peruano", "hamburgueseria"] as const;
+import { TEMAS_CON_CAPA } from "./capas";
+export { TEMAS_CON_CAPA };
 
 const abs = (s: CSSProperties): CSSProperties => ({ position: "absolute", pointerEvents: "none", ...s });
 const mezcla = (pct: number, con = "transparent") => `color-mix(in srgb,${ACENTO} ${pct}%,${con})`;
