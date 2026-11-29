@@ -9,7 +9,9 @@ Alineación con el front, tanda 3: los formularios de las páginas internas (pla
   `TextoLargoPagina`, `ElegirPagina`, `BotonPagina`, `CantidadPagina`, `TituloPaso`, `PasosPagina`, `MensajePagina` y
   `TarjetaPagina`, con los colores de la página. El flujo y los datos los pone el front.
 - Vitrina `#formulario` y prueba visual `verificar-formulario`.
-- Topes: `formulario` 4,1; `motion-kit` 109,7 y `interfaz { …Seccion, Selector }` 3,6 (por la tanda 2).
+- Topes: `formulario` 4,1; `motion-kit` 109,7 y `interfaz { …Seccion, Selector }` 3,6 (por la tanda 2); `temas` 8,8 por el oscuro completo de «lamente» (Aquiles, 29-11).
+- Arreglos de la revisión final: `BotonPagina` es `button` si no se dice; bordes de campos y opciones en 3:1; `Campo`
+  y `Selector` chicos en 16 px con el dedo; los temas claros no cortan `--mk-bien`, `--mk-aviso` ni los estados.
 
 ## 0.29.0 (29-11-2026)
 
