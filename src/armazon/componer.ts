@@ -23,7 +23,7 @@ export const NOMBRES: Record<TipoBloque, string> = {
   encabezado: "Portada", precios: "Precios", contacto: "Contacto", ubicacion: "Ubicación", agenda: "Agenda", sellos: "Tarjeta de sellos",
   pedidos: "Pedidos", buzon: "Buzón", encuestas: "Encuesta", resenas: "Reseñas", sorteos: "Sorteo", eventos: "Eventos",
   novedades: "Novedades", enlaces: "Enlaces", episodios: "Episodios", galeria: "Galería", secciones: "Secciones extra",
-  clases: "Horario de clases", cotizaciones: "Pedir presupuesto", calendario: "Calendario", avisos: "Avisos", cinta: "Cinta",
+  clases: "Horario de clases", cotizaciones: "Pedir presupuesto", calendario: "Calendario", avisos: "Avisos", cinta: "Cinta", envivo: "En vivo",
 };
 
 /** Una URL ya armada como `href`, y si va en otra pestaña (vive en enlace.ts). */

@@ -40,3 +40,55 @@ test("envivo: proximaVigente descarta la inválida y la pasada", () => {
   assert.deepEqual(proximaVigente({ inicio: "2026-12-02T12:00:00-03:00", titulo: "x" }, ahora), { inicio: "2026-12-02T12:00:00-03:00", titulo: "x" });
   assert.equal(proximaVigente(undefined, ahora), undefined);
 });
+
+// ── Tarea 2: la cuenta regresiva y el bloque «envivo» ────────────────────────────────────────────────────────────────
+import { createElement as h } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { BLOQUES } from "../src/diseno";
+import { BloqueEnVivo } from "../src/bloques/BloqueEnVivo";
+
+const html = (el: Parameters<typeof renderToStaticMarkup>[0]) => renderToStaticMarkup(el);
+const AHORA = () => T("2026-12-03T20:59:30-03:00");
+const PROXIMA = { inicio: "2026-12-05T21:00:00-03:00", titulo: "Episodio 40" };
+const YT = { plataforma: "youtube" as const, url: "https://youtube.com/watch?v=abc", videoId: "abc", titulo: "Hoy en vivo" };
+const vivo = (datos: Record<string, unknown>) => html(h(BloqueEnVivo, { franja: "fondo", version: "video", datos, ahora: AHORA, host: "cafe.lamente.cl" } as never));
+
+test("envivo: el contrato suma el tipo envivo con «video»", () => {
+  assert.deepEqual([...(BLOQUES as unknown as Record<string, string[]>).envivo], ["video"]);
+});
+
+test("envivo: en vivo con YouTube, el video incrustado y «Abrir en YouTube»", () => {
+  const a = vivo({ envivo: YT });
+  assert.match(a, /data-bloque="envivo"/);
+  assert.match(a, /data-version="video"/);
+  assert.match(a, /<iframe[^>]*src="https:\/\/www\.youtube-nocookie\.com\/embed\/abc"/);
+  assert.match(a, /<iframe[^>]*loading="lazy"/);
+  assert.match(a, /<iframe[^>]*title="[^"]+"/);
+  assert.doesNotMatch(a, /autoplay=1/);
+  assert.match(a, /<a[^>]*href="https:\/\/youtube\.com\/watch\?v=abc"[^>]*target="_blank"[^>]*>[^]*Abrir en YouTube/);
+  assert.match(a, /Hoy en vivo/);
+  assert.match(a, /EN VIVO/);
+});
+
+test("envivo: sin video incrustable, solo el botón", () => {
+  const a = vivo({ envivo: { plataforma: "youtube", url: "https://youtube.com/@canal/live" } });
+  assert.doesNotMatch(a, /<iframe/);
+  assert.match(a, /Abrir en YouTube/);
+});
+
+test("envivo: con próxima, la tarjeta con su título y la cuenta", () => {
+  const a = vivo({ proxima: PROXIMA });
+  assert.match(a, /PRÓXIMA TRANSMISIÓN/);
+  assert.match(a, /Episodio 40/);
+  assert.match(a, /data-cuenta=""/);
+  assert.match(a, /Comienza en 2 días/);
+  assert.match(a, />30</);
+});
+
+test("envivo: sin nada no dibuja; con los dos, manda en vivo", () => {
+  assert.equal(vivo({}), "");
+  assert.equal(vivo({ proxima: { inicio: "2020-01-01T00:00:00-03:00", titulo: "vieja" } }), "");
+  const a = vivo({ envivo: YT, proxima: PROXIMA });
+  assert.match(a, /<iframe/);
+  assert.doesNotMatch(a, /PRÓXIMA TRANSMISIÓN/);
+});

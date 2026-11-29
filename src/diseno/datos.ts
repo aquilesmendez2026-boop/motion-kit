@@ -119,6 +119,9 @@ export const BLOQUES = {
     "corre",
     "quieta",
     "viva"
+  ],
+  "envivo": [
+    "video"
   ]
 } as const;
 

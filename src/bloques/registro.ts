@@ -21,6 +21,7 @@ import type { PropsContacto } from "./BloqueContacto";
 import type { PropsSecciones } from "./BloqueSecciones";
 import type { PropsPrecios } from "./BloquePrecios";
 import type { PropsEncabezado } from "./BloqueEncabezado";
+import type { PropsEnVivo } from "./BloqueEnVivo";
 
 export interface PropsPorTipo {
   cotizaciones: PropsCotizaciones;
@@ -45,4 +46,5 @@ export interface PropsPorTipo {
   secciones: PropsSecciones;
   precios: PropsPrecios;
   encabezado: PropsEncabezado;
+  envivo: PropsEnVivo;
 }

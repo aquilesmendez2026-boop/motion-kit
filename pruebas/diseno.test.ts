@@ -6,10 +6,11 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { AJUSTES, BLOQUES, FIJOS, POR_DEFECTO, valorDe } from "../src/diseno";
 
-test("diseño: el catálogo trae los 22 bloques y los 13 ajustes de diseno.json", () => {
+test("diseño: el catálogo trae los 22 bloques de diseno.json, más «envivo» (29-11), y los 13 ajustes", () => {
   assert.deepEqual(Object.keys(BLOQUES), [
     "encabezado", "precios", "contacto", "ubicacion", "agenda", "sellos", "pedidos", "buzon", "encuestas", "resenas", "sorteos",
     "eventos", "novedades", "enlaces", "episodios", "galeria", "secciones", "clases", "calendario", "cotizaciones", "avisos", "cinta",
+    "envivo",
   ]);
   assert.deepEqual(Object.keys(AJUSTES), ["fondo", "corte", "entrada", "botones", "aire", "alineacion", "ancho", "tarjetas", "espacio", "efecto", "alto", "letras", "botonFijo"]);
   assert.deepEqual(FIJOS, { arriba: ["avisos", "encabezado"], abajo: ["contacto", "ubicacion"] });
@@ -45,10 +46,10 @@ test("diseño: el contrato es el del backend, salvo $comentario, $origen y versi
   // Lo mismo con las versiones de un bloque: las del backend son el comienzo de las nuestras (se suman al final).
   const nuestro = contratoDiseno() as Record<string, unknown> & { bloques: Record<string, string[]> };
   const nuevas = Object.keys(nuestro).filter((k) => !(k in backend));
+  // Y un tipo de bloque nuevo que el backend todavía no tiene (se suma al final de la lista de tipos).
   const bloques = Object.fromEntries(
-    Object.entries(nuestro.bloques).map(([tipo, vs]) => {
-      const delBackend: string[] | undefined = backend.bloques?.[tipo];
-      if (!delBackend) return [tipo, vs];
+    Object.entries(nuestro.bloques).filter(([tipo]) => tipo in (backend.bloques ?? {})).map(([tipo, vs]) => {
+      const delBackend: string[] = backend.bloques[tipo];
       assert.deepEqual(vs.slice(0, delBackend.length), delBackend, `${tipo}: las versiones del backend van primero y en el mismo orden`);
       return [tipo, delBackend];
     }),
