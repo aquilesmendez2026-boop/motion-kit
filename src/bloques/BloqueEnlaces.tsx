@@ -26,7 +26,7 @@ const ICONO_DE: Record<TipoRed, string> = { video: icoPlay, audio: icoAudifonos,
 const MINIMO_POR_MITAD = 6;
 
 let css: string | undefined;
-const estilos = () =>
+export const estilos = () =>
   (css ??= `
 .mk-bq-enlaces{display:flex;flex-direction:column;align-items:stretch;gap:.75rem;width:100%;max-width:28rem;margin-inline:auto}
 .mk-bq-enlace{display:block;padding:.75rem 1.25rem;border:1px solid ${BORDE};border-radius:${RADIO_BOTON};background:${SUPERFICIE};color:inherit;text-align:center;text-decoration:none}
@@ -40,9 +40,13 @@ const estilos = () =>
 @keyframes mk-marq-corre{to{transform:translateX(-50%)}}
 .mk-bq-marq{display:flex;flex-direction:column;align-items:center;gap:.75rem}
 .mk-bq-marq-ventana{width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.mk-bq-marq-tira{display:flex;gap:1rem;width:max-content;padding-block:.375rem;animation:mk-marq-corre var(--mk-marq-dur,28s) linear infinite}
-.mk-bq-marq[data-pausa] .mk-bq-marq-tira,.mk-bq-marq-ventana:hover .mk-bq-marq-tira,.mk-bq-marq-ventana:focus-within .mk-bq-marq-tira,[data-quieto] .mk-bq-marq-tira{animation-play-state:paused}
-.mk-bq-marq-pildora{display:flex;align-items:center;gap:.75rem;flex-shrink:0;max-width:18rem;padding:.625rem 1.25rem .625rem .625rem;border:1px solid ${BORDE};border-radius:9999px;background:${SUPERFICIE};color:inherit;text-decoration:none;transition:transform .2s ease-out,opacity .2s ease-out}
+.mk-bq-marq-tira{display:flex;width:max-content;padding-block:.375rem;animation:mk-marq-corre var(--mk-marq-dur,28s) linear infinite}
+.mk-bq-marq[data-pausa] .mk-bq-marq-tira,[data-quieto] .mk-bq-marq-tira{animation-play-state:paused}
+@media (hover:hover){.mk-bq-marq-ventana:hover .mk-bq-marq-tira{animation-play-state:paused}}
+.mk-bq-marq[data-quieta] .mk-bq-marq-tira{animation:none}
+.mk-bq-marq[data-quieta] .mk-bq-marq-ventana{overflow-x:auto}
+.mk-bq-marq[data-quieta] .mk-bq-marq-tira>[aria-hidden=true]{display:none}
+.mk-bq-marq-pildora{display:flex;align-items:center;gap:.75rem;flex-shrink:0;margin-right:1rem;max-width:18rem;padding:.625rem 1.25rem .625rem .625rem;border:1px solid ${BORDE};border-radius:9999px;background:${SUPERFICIE};color:inherit;text-decoration:none;transition:transform .2s ease-out,opacity .2s ease-out}
 .mk-marco[data-franja=superficie] .mk-bq-marq-pildora{background:${FONDO}}
 .mk-bq-marq-pildora .mk-bq-red-ico{width:2.25rem;height:2.25rem}
 .mk-bq-marq-pildora>span:last-child{min-width:0}
@@ -55,7 +59,7 @@ ${MD}{.mk-bq-redes{grid-template-columns:repeat(var(--mk-redes-n,4),minmax(0,1fr
 .mk-bq-red-tarjeta .mk-bq-red-ico{width:3.25rem;height:3.25rem;border-radius:${esquina("xl", ".75rem")}}
 .mk-bq-red-tarjeta .mk-bq-red-titulo{white-space:normal;overflow-wrap:anywhere}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.mk-bq-marq-pildora:hover{transform:translateY(-2px)}.mk-bq-red-tarjeta:hover{transform:translateY(-4px)}}
-@media (prefers-reduced-motion:reduce){.mk-bq-marq-tira{animation:none!important}.mk-bq-marq-ventana{overflow-x:auto}.mk-bq-marq-tira [aria-hidden=true],.mk-bq-marq-pausa{display:none}}
+@media (prefers-reduced-motion:reduce){.mk-bq-marq-tira{animation:none!important}.mk-bq-marq-ventana{overflow-x:auto}.mk-bq-marq-tira>[aria-hidden=true],.mk-bq-marq-pausa{display:none}}
 `);
 
 type Pieza = { e: EnlaceBloque; copia: boolean };
@@ -78,14 +82,17 @@ function Contenido({ e, tamano }: { e: EnlaceBloque; tamano: number }) {
 
 function Marquesina({ lista, ejemplo, pausar }: { lista: EnlaceBloque[]; ejemplo?: boolean; pausar: string }) {
   const [pausada, setPausada] = useState(false);
+  // Con el teclado: al enfocar un enlace, la banda queda quieta y deslizable (si siguiera trasladada, el enlace enfocado
+  // podría estar fuera de la vista). Vuelve a correr cuando el foco sale de la banda.
+  const [quieta, setQuieta] = useState(false);
   const veces = Math.ceil(MINIMO_POR_MITAD / lista.length);
   // Dos mitades iguales: al llegar a la mitad, la animación vuelve al inicio sin que se note el salto. Solo la primera
   // vez de cada enlace es para el lector de pantalla y el teclado; las demás son copias.
   const mitad = Array.from({ length: veces }, () => lista).flat();
   const piezas: Pieza[] = [...mitad, ...mitad].map((e, i) => ({ e, copia: i >= lista.length }));
   return (
-    <div className="mk-bq-marq" data-pausa={pausada ? "" : undefined}>
-      <div className="mk-bq-marq-ventana">
+    <div className="mk-bq-marq" data-pausa={pausada ? "" : undefined} data-quieta={quieta ? "" : undefined}>
+      <div className="mk-bq-marq-ventana" onFocus={() => setQuieta(true)} onBlur={(ev) => !ev.currentTarget.contains(ev.relatedTarget as Node | null) && setQuieta(false)}>
         <div className="mk-bq-marq-tira" data-marq-corre="" style={{ "--mk-marq-dur": `${Math.max(20, mitad.length * 4)}s` } as CSSProperties}>
           {piezas.map(({ e, copia }, i) => {
             const { as: Como, props } = enlaceDe({ href: e.url, nuevaPestana: true }, ejemplo);

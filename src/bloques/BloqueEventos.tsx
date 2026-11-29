@@ -26,7 +26,7 @@ export type PropsEventos = PropsBloque<DatosEventos, EnlacesEventos, typeof TEXT
 const MAX = { lista: 3, riel: 6, destacado: 4 } as const;
 
 let css: string | undefined;
-const estilos = () =>
+export const estilos = () =>
   (css ??= `
 .mk-bq-eventos{display:flex;flex-direction:column;gap:.75rem;margin:0;padding:0;list-style:none}
 .mk-bq-evento{display:flex;flex-direction:column;gap:.125rem;padding:1rem}
@@ -64,6 +64,7 @@ ${MD}{.mk-bq-ev-grande{padding:2rem}}
 .mk-bq-ev-fila .mk-bq-ev-dia{font-size:1.125rem}
 .mk-bq-ev-fila-texto{min-width:0}
 .mk-bq-ev-fila-texto>p{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk-bq-ev-fila-texto>p.mk-bq-titulo-tarjeta{white-space:normal;overflow-wrap:anywhere}
 .mk-bq-ev-boton{margin-top:1rem}
 `);
 

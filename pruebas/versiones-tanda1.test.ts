@@ -146,3 +146,36 @@ test("tanda1: el titileo del neón anima solo la opacidad y se apaga con movimie
   assert.deepEqual([...new Set([...k.matchAll(/([a-z-]+):/g)].map((m) => m[1]))], ["opacity"]);
   assert.match(c, /@media \(prefers-reduced-motion:reduce\)\{[^}]*\[data-neon\][^}]*animation:none/);
 });
+
+// ── Arreglos de la revisión final (Sonnet, 29-11) ────────────────────────────────────────────────────────────────────
+import { estilos as cssEnlaces } from "../src/bloques/BloqueEnlaces";
+import { estilos as cssEventos } from "../src/bloques/BloqueEventos";
+
+test("revisión: con movimiento reducido se esconden solo las copias, no los íconos de las píldoras", () => {
+  const reducido = /@media \(prefers-reduced-motion:reduce\)\{([^]*?)\}\n/.exec(cssEnlaces())?.[1] ?? "";
+  assert.match(reducido, /\.mk-bq-marq-tira>\[aria-hidden=true\]/);
+  assert.doesNotMatch(reducido, /\.mk-bq-marq-tira \[aria-hidden=true\]/);
+});
+
+test("revisión: la banda no salta al dar la vuelta (sin gap: cada píldora lleva su margen)", () => {
+  const tira = /\.mk-bq-marq-tira\{([^}]*)\}/.exec(cssEnlaces())?.[1] ?? "";
+  assert.doesNotMatch(tira, /gap:/);
+  assert.match(cssEnlaces(), /\.mk-bq-marq-pildora\{[^}]*margin-right:1rem/);
+});
+
+test("revisión: pasar el cursor pausa solo donde hay cursor (en el teléfono un toque no la deja parada)", () => {
+  const c = cssEnlaces();
+  assert.doesNotMatch(c.replace(/@media \(hover:hover\)\{[^]*?\}\}/g, ""), /:hover \.mk-bq-marq-tira/);
+  assert.match(c, /@media \(hover:hover\)\{[^]*\.mk-bq-marq-ventana:hover \.mk-bq-marq-tira/);
+});
+
+test("revisión: al enfocar un enlace de la banda, la banda queda quieta y deslizable (el foco se ve)", () => {
+  const c = cssEnlaces();
+  assert.match(c, /\.mk-bq-marq\[data-quieta\] \.mk-bq-marq-tira\{[^}]*animation:none/);
+  assert.match(c, /\.mk-bq-marq\[data-quieta\] \.mk-bq-marq-ventana\{[^}]*overflow-x:auto/);
+  assert.match(c, /\.mk-bq-marq\[data-quieta\] \.mk-bq-marq-tira>\[aria-hidden=true\]\{display:none\}/);
+});
+
+test("revisión: el título de una fila del destacado se lee entero (salta de línea)", () => {
+  assert.match(cssEventos(), /\.mk-bq-ev-fila-texto>p\.mk-bq-titulo-tarjeta\{[^}]*white-space:normal/);
+});
