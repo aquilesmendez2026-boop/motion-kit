@@ -175,6 +175,14 @@ createRoot(document.getElementById("raiz")!).render(
   </PaginaInterna>,
 );
 `);
+writeFileSync(join(P, "pagina-destacados.tsx"), `
+import { createRoot } from "react-dom/client";
+import { Pagina, cargarLetra, destacadosDe } from "motion-kit/armazon";
+
+cargarLetra(undefined);
+const destacados = destacadosDe([]);
+createRoot(document.getElementById("raiz")!).render(<Pagina diseno={{ bloques: [] } as never} estilo={{ tema: { id: "clasico", nombre: "C", para: ["pagina"] } }} negocio={{ nombre: "C", slug: "c" }} destacados={destacados} />);
+`);
 writeFileSync(join(P, "panel-completo.tsx"), `
 import { createRoot } from "react-dom/client";
 import { Cargando, SubirImagen, ToastProvider, useToast } from "motion-kit/interfaz";
@@ -410,6 +418,19 @@ ok(pesoI < 6.5, `una página interna pesa ${pesoI.toFixed(1)} KB comprimidos al 
 const conBarra = (f) => Object.keys(salI[f].inputs).some((x) => /node_modules\/motion-kit\/dist\/PaginaInterna-[^/]*\.js$/.test(x));
 const deLaPublica = fijoDe("pagina-armazon.tsx");
 ok([...alCargarI].filter(conBarra).some((f) => deLaPublica.has(f)), "la pública y las internas comparten el pedazo de la barra, el pie y el tema");
+
+// 17. La página principal arma «lo más pedido» con destacadosDe (de motion-kit/armazon) y el componente LoMasPedido
+// sigue bajando aparte (pedido del front del 29-11: antes, destacadosDe lo arrastraba al cargar).
+const des = await build({
+  entryPoints: [join(P, "pagina-destacados.tsx")], absWorkingDir: P, bundle: true, splitting: true, format: "esm", minify: true,
+  outdir: join(P, "salida-destacados"), metafile: true, write: true, jsx: "automatic", external: ["react", "react-dom", "react-dom/client", "react/jsx-runtime"], logLevel: "error",
+});
+const salD = des.metafile.outputs;
+const raizD = Object.keys(salD).find((f) => salD[f].entryPoint?.endsWith("pagina-destacados.tsx"));
+const alCargarD = new Set([raizD]);
+for (const pend = [raizD]; pend.length; ) for (const i of salD[pend.pop()].imports) if (i.kind === "import-statement" && !i.external && !alCargarD.has(i.path)) alCargarD.add(i.path), pend.push(i.path);
+const conLoMas = [...alCargarD].flatMap((f) => Object.keys(salD[f].inputs)).filter((f) => /LoMasPedido/.test(f));
+ok(conLoMas.length === 0, "destacadosDe y cargarLetra (de motion-kit/armazon) no traen LoMasPedido al cargar" + conLoMas.join(", "));
 
 console.log(fallos ? `\n${fallos} fallas` : "\ntodo bien");
 process.exit(fallos ? 1 : 0);

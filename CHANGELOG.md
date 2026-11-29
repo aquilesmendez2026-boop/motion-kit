@@ -1,5 +1,22 @@
 # Cambios
 
+## 0.22.0 (29-11-2026)
+
+Dos pedidos del front.
+
+- **`destacadosDe` vive solo** (`src/bloques/carta/destacados.ts`) y sale también de `motion-kit/armazon`. La página
+  principal arma «lo más pedido» sin arrastrar el componente `LoMasPedido`, que sigue bajando aparte (~3,9 KB menos al
+  cargar en el front). `motion-kit/carta` lo sigue exportando.
+- **`cargarLetra` sale de `motion-kit/armazon-interna` y `motion-kit/armazon`:** es el mismo cargador que usa
+  `TemaArmazon`, así una letra se pide una sola vez.
+- **Limpieza** (lo que dejaron las revisiones de v0.19.0 a v0.21.0):
+  - en el teléfono, con menú, «Mi cuenta» va dentro del menú: el nombre del negocio ya no se corta a una letra;
+  - en una página interna corta, el pie queda abajo;
+  - el ícono de cada red se mezcla con el color del texto (Kick, WhatsApp y Spotify se ven);
+  - «redes» con 1 o 3 enlaces queda centrada;
+  - en el cartel, una celda vacía dice «—», los datos incompletos no rompen y las listas quedan en su orden;
+  - un texto que llega como `undefined` deja el de siempre (`conTextos`).
+
 ## 0.21.0 (29-11-2026)
 
 Versiones nuevas, tanda 2 (plan: `docs/superpowers/plans/2026-11-29-versiones-tanda-2.md`).

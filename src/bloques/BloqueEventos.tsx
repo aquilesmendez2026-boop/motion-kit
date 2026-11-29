@@ -4,7 +4,7 @@
 // filas. Las filas no son enlaces: el botón del bloque lleva a los eventos.
 import { MarcoBloque } from "../pagina/MarcoBloque";
 import { useStyles } from "../utils/styles";
-import { ACENTO, ACENTO_TEXTO, BORDE, BotonBloque, EncabezadoSeccion, FUENTE_TITULO, MD, MarcaEjemplo, SUAVE, claseBloque, esquina, useEstilosBloques, versionDe } from "./comun";
+import { ACENTO, ACENTO_TEXTO, BORDE, BotonBloque, EncabezadoSeccion, FUENTE_TITULO, MD, MarcaEjemplo, SUAVE, claseBloque, conTextos, esquina, useEstilosBloques, versionDe } from "./comun";
 import { cupos, diaYMes, etiquetaFechaHora, horaValida } from "./fechas";
 import { Icono, icoCalendario, icoPin, icoReloj } from "./iconos";
 import type { Enlace, PropsBloque } from "./tipos";
@@ -165,7 +165,7 @@ export function BloqueEventos({ version, datos, enlaces, ejemplo, textos, ...mar
   useEstilosBloques();
   useStyles("bloque-eventos", estilos());
   const v = versionDe("eventos", version);
-  const t = { ...TEXTOS_EVENTOS, ...textos };
+  const t = conTextos(TEXTOS_EVENTOS, textos);
   const lista = (datos.proximos ?? []).slice(0, MAX[v as keyof typeof MAX] ?? MAX.lista);
   const boton = (
     <BotonBloque enlace={enlaces?.eventos} ejemplo={ejemplo} icono={<Icono trazo={icoCalendario} />}>

@@ -12,7 +12,7 @@ const MARGEN = "clamp(1.5rem,5cqi,5rem)";
 const TRAZO_MENU = "<line x1='4' x2='20' y1='12' y2='12'/><line x1='4' x2='20' y1='6' y2='6'/><line x1='4' x2='20' y1='18' y2='18'/>";
 
 let css: string | undefined;
-const estilos = () =>
+export const estilosBarra = () =>
   (css ??= `
 .mk-ar-barra{position:relative;z-index:10;box-sizing:border-box;width:100%;padding:.75rem ${MARGEN};border-bottom:1px solid ${BORDE};background:${FONDO};color:${TEXTO};font-family:var(--mk-fuente-texto)}
 .mk-ar-barra[data-fija=true]{position:sticky;top:0}
@@ -34,6 +34,8 @@ const estilos = () =>
 .mk-ar-menu ul{margin:0;padding:.25rem 0;list-style:none}
 .mk-ar-menu a{display:flex;align-items:center;min-height:44px;padding:0 ${MARGEN};color:${TEXTO};font-weight:600;text-decoration:none}
 @container (min-width:40rem){.mk-ar-nav{display:flex}.mk-ar-menu-boton,.mk-ar-menu{display:none!important}}
+/* En el teléfono, con menú, «Mi cuenta» va dentro del menú: así el nombre del negocio no se corta a una letra. */
+@container (max-width:39.99rem){.mk-ar-barra[data-con-menu] .mk-ar-cuenta{display:none}.mk-ar-barra-lado{gap:.75rem}}
 `);
 
 export interface BarraPaginaProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
@@ -50,7 +52,7 @@ export interface BarraPaginaProps extends Omit<HTMLAttributes<HTMLElement>, "chi
 const externos = (externo?: boolean) => (externo ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
 export function BarraPagina({ nombre, logoUrl, enlaces, destacado, cuenta, fija, textos, ...resto }: BarraPaginaProps) {
-  useStyles("armazon-barra", estilos());
+  useStyles("armazon-barra", estilosBarra());
   const t = { ...TEXTOS_BARRA, ...textos };
   const id = useId();
   const [abierto, setAbierto] = useState(false);
@@ -75,7 +77,7 @@ export function BarraPagina({ nombre, logoUrl, enlaces, destacado, cuenta, fija,
   }, [abierto]);
   const c = hrefDeEnlace(cuenta);
   return (
-    <header {...resto} ref={raiz} className="mk-ar-barra" data-barra="" data-fija={fija ? "true" : "false"}>
+    <header {...resto} ref={raiz} className="mk-ar-barra" data-barra="" data-fija={fija ? "true" : "false"} data-con-menu={enlaces.length > 0 ? "" : undefined}>
       <div className="mk-ar-barra-fila">
         <div className="mk-ar-barra-marca">
           {logoUrl && <img src={logoUrl} alt="" />}
@@ -118,6 +120,13 @@ export function BarraPagina({ nombre, logoUrl, enlaces, destacado, cuenta, fija,
                 </a>
               </li>
             ))}
+            {c && (
+              <li>
+                <a href={c.href} {...externos(c.externo)} onClick={() => setAbierto(false)}>
+                  {t.cuenta}
+                </a>
+              </li>
+            )}
           </ul>
         </div>
       )}

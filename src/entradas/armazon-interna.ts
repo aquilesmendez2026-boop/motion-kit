@@ -11,3 +11,5 @@ export { SelloPagina, TEXTOS_SELLO } from "../armazon/SelloPagina";
 export type { SelloPaginaProps } from "../armazon/SelloPagina";
 export type { Accion, EnlaceBarra } from "../armazon/tipos";
 export type { Enlace } from "../bloques/tipos";
+// El cargador de letras del tema, el mismo que usa TemaArmazon: con él, una letra se pide una sola vez.
+export { cargarLetra } from "../temas/letras";

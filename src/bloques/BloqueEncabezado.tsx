@@ -6,7 +6,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { MarcoBloque } from "../pagina/MarcoBloque";
 import { LetrasTitulo } from "../pagina/LetrasTitulo";
 import { useStyles } from "../utils/styles";
-import { claseBloque, useEstilosBloques, versionDe } from "./comun";
+import { claseBloque, conTextos, useEstilosBloques, versionDe } from "./comun";
 import { CapaTema } from "./CapaTema";
 import { EscenaHamburguesa } from "./EscenaHamburguesa";
 import { SIN_FOTO, estilosEncabezado } from "./encabezado-css";
@@ -102,7 +102,7 @@ export function BloqueEncabezado({ version, datos, enlaces: _e, ejemplo: _ej, te
   useEstilosBloques();
   useStyles("bloque-encabezado", estilosEncabezado());
   const v = versionDe("encabezado", version);
-  const t = { ...TEXTOS_ENCABEZADO, ...textos };
+  const t = conTextos(TEXTOS_ENCABEZADO, textos);
   const { nombre, logoUrl, descripcion, acciones = [], banda = [], calendarios = [] } = datos;
   const letras = marco.ajustes?.letras;
   const escena = tema === "hamburgueseria" && marco.ajustes?.entrada === "escena";

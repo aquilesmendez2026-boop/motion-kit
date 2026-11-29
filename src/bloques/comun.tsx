@@ -26,6 +26,9 @@ export function versionDe(tipo: TipoBloque, version: string | undefined): string
 export type EnlaceProps = { href?: string; target?: string; rel?: string };
 
 /** El elemento de un enlace: `<a>` con su href, o `<div>` si no hay enlace o es de ejemplo. */
+/** Los textos de un bloque: los de siempre, con los que lleguen encima (uno que llega como undefined no borra el de siempre). */
+export const conTextos = <T extends object>(base: T, textos?: Partial<T>): T => ({ ...base, ...Object.fromEntries(Object.entries(textos ?? {}).filter(([, v]) => v !== undefined)) }) as T;
+
 export function enlaceDe(e: Enlace | undefined, ejemplo?: boolean): { as: "a" | "div"; props: EnlaceProps } {
   if (ejemplo || !e) return { as: "div", props: {} };
   if (typeof e === "string") return { as: "a", props: { href: e } };

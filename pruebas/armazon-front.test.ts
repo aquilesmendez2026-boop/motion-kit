@@ -90,3 +90,20 @@ test("interna: la entrada no trae Pagina, los bloques, la composición ni el con
   for (const pesado of ["src/armazon/Pagina.tsx", "src/armazon/componer.ts", "src/bloques/Bloque.tsx", "src/armazon/Relatos.tsx", "src/bloques/comun.tsx", "src/diseno/index.ts", "src/diseno/datos.ts", "src/pagina/marco-css.ts"]) assert.ok(!archivos.includes(pesado), `${pesado} (${archivos.join(", ")})`);
   assert.ok(archivos.includes("src/armazon/BarraPagina.tsx"));
 });
+
+// ── Pedidos del front del 29-11: destacadosDe suelto y cargarLetra en las entradas del armazón ──────────────────────
+import { cargarLetra as cargarLetraTemas } from "../src/temas/letras";
+import * as carta from "../src/entradas/carta";
+
+test("front 29-11: destacadosDe vive solo (sin el componente) y sale también de motion-kit/armazon", () => {
+  const archivos = [...importados("src/bloques/carta/destacados.ts")];
+  assert.ok(!archivos.some((f) => /LoMasPedido|usar-estilos|carta-css/.test(f)), archivos.join(", "));
+  assert.equal((armazon as Record<string, unknown>).destacadosDe, carta.destacadosDe);
+  const lista = { listaId: "l1", formato: "lista", titulo: "x", orden: 0, activa: true, animacion: "ninguna", icono: "cafe", iconoTitulo: "cafe", grupos: [{ nombre: "g", items: [{ nombre: "Café", precio: "$1", fotoUrl: "f.jpg", ficha: { etiquetas: ["recomendado"] } }, { nombre: "Sin foto", ficha: { etiquetas: ["recomendado"] } }] }] };
+  assert.deepEqual(carta.destacadosDe([lista as never]), [{ nombre: "Café", precio: "$1", fotoUrl: "f.jpg", listaId: "l1" }]);
+});
+
+test("front 29-11: cargarLetra sale de armazon-interna y armazon, y es la misma que usa el tema", () => {
+  assert.equal((interna as Record<string, unknown>).cargarLetra, cargarLetraTemas);
+  assert.equal((armazon as Record<string, unknown>).cargarLetra, cargarLetraTemas);
+});
