@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.27.2 (29-11-2026)
+
+- **`Pagina` suma `atributosBloque(tipo)`** (pedido del front): atributos sueltos para cada bloque, como `data-soporte="pagina.<tipo>"` del botón «Soporte» del panel. Llegan también a los que `Pagina` arma sola (`registro`, `envivo`), que no reciben nada del front. Lo que trae `bloques[tipo]` manda sobre ellos.
+
 ## 0.27.1 (29-11-2026)
 
 - **El por defecto del diseño trae cada tipo del catálogo** (pedido del backend: su `normalizarDiseno` suma al final los tipos que faltan y su por defecto tiene que ser el del contrato). Al final de `porDefecto.bloques`: `envivo` «video», `registro` «beneficios» **oculto** (decisión de Aquiles: ninguna página con «Mi cuenta» muestra «Únete» sin que el dueño lo prenda) y `directorio` «tarjetas». Los otros dos no dibujan nada sin datos.

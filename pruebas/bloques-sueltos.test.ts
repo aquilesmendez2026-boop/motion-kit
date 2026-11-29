@@ -88,3 +88,18 @@ test("revisión: el registro solo promete lo que la página de verdad dibuja", a
   assert.match(reg, /Junta sellos/);
   assert.doesNotMatch(reg, /Pide de nuevo/);
 });
+
+// ── Pedido del front (29-11): los bloques que arma Pagina sola también llevan los atributos del front ────────────────
+test("front: atributosBloque marca cada bloque, también los que Pagina arma sola (registro, en vivo)", async () => {
+  const diseno = { bloques: [{ tipo: "encabezado", version: "centrado", visible: true }, { tipo: "envivo", version: "video", visible: true }, { tipo: "sellos", version: "tarjeta", visible: true }, { tipo: "registro", version: "beneficios", visible: true }] };
+  await precargarPagina(diseno as never);
+  const estilo = { tema: TEMAS.find((t) => t.id === "clasico")!, paleta: PALETAS.find((p) => p.id === "clasica") };
+  const a = renderToStaticMarkup(h(Pagina, {
+    diseno, estilo,
+    negocio: { nombre: "Café", slug: "cafe", envivo: { plataforma: "youtube", url: "https://youtube.com/watch?v=abcdefghijk", videoId: "abcdefghijk" } },
+    bloques: { sellos: { datos: { sellosPremio: 8, premio: "un café", semilla: "x" } } },
+    enlaces: { cuenta: "/c" },
+    atributosBloque: (tipo: string) => ({ "data-soporte": `pagina.${tipo}` }),
+  } as never));
+  for (const tipo of ["registro", "envivo", "sellos"]) assert.match(a, new RegExp(`<section[^>]*data-soporte="pagina\\.${tipo}"`), tipo);
+});

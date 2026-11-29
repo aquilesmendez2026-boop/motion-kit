@@ -50,6 +50,9 @@ export interface PaginaProps extends Omit<HTMLAttributes<HTMLElement>, "children
   atributosBarra?: Record<string, string | undefined>;
   atributosEncabezado?: Record<string, string | undefined>;
   atributosPie?: Record<string, string | undefined>;
+  /** Atributos sueltos para cada bloque, por su tipo (por ejemplo `data-soporte="pagina.<tipo>"`): llegan también a los que
+   * Pagina arma sola (registro, en vivo). Lo que trae `bloques[tipo]` manda sobre ellos. */
+  atributosBloque?: (tipo: string) => Record<string, string | undefined> | undefined;
   /** Solo en el editor del panel: la descripción del encabezado se escribe tocándola. */
   alEditarDescripcion?: (texto: string) => void;
   /** Se cerró el aviso: quien usa la página decide si lo recuerda. */
@@ -122,7 +125,7 @@ function usePausa(raiz: React.RefObject<HTMLElement | null>) {
   });
 }
 
-export function Pagina({ diseno, estilo, negocio, bloques: bloquesDados = {}, enlaces = {}, destacados = [], enlaceLista, sello = {}, pantallaCompleta = false, atributosBarra, atributosEncabezado, atributosPie, alEditarDescripcion, alCerrarAviso, sinLetras, urlArchivos, ahora = Date.now, ...resto }: PaginaProps) {
+export function Pagina({ diseno, estilo, negocio, bloques: bloquesDados = {}, enlaces = {}, destacados = [], enlaceLista, sello = {}, pantallaCompleta = false, atributosBarra, atributosEncabezado, atributosPie, atributosBloque, alEditarDescripcion, alCerrarAviso, sinLetras, urlArchivos, ahora = Date.now, ...resto }: PaginaProps) {
   useStyles("armazon-pagina", estilos());
   // El registro se arma solo con «Mi cuenta» y los beneficios de los bloques de la página (sin datos del front).
   // Los beneficios salen de los bloques que de verdad se dibujan (no de los que el diseño nombra sin datos).
@@ -145,7 +148,7 @@ export function Pagina({ diseno, estilo, negocio, bloques: bloquesDados = {}, en
 
   const propsDe = (b: BloqueGuardado, franja: string, dibujo?: string): BloqueProps => {
     const { tipo, version, visible: _v, junto: _j, fondo: _f, ...ajustes } = b;
-    const base = { tipo, version, franja, ajustes: { ...ajustes, ...(dibujo ? { dibujo } : {}) }, aire, portadaUrl: negocio.portadaUrl };
+    const base = { ...atributosBloque?.(tipo), tipo, version, franja, ajustes: { ...ajustes, ...(dibujo ? { dibujo } : {}) }, aire, portadaUrl: negocio.portadaUrl };
     const dado = bloques[tipo];
     switch (tipo) {
       case "encabezado": {

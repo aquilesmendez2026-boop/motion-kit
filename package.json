@@ -1,6 +1,6 @@
 {
   "name": "motion-kit",
-  "version": "0.27.1",
+  "version": "0.27.2",
   "description": "Librería propia de efectos y animaciones para React",
   "license": "MIT",
   "type": "module",
