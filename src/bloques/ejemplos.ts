@@ -31,8 +31,11 @@ export const EJEMPLOS: Record<string, { datos: Record<string, unknown>; enlaces?
   eventos: {
     datos: {
       proximos: [
-        { titulo: "Cata de café", fecha: "2026-12-05", hora: "18:00", libres: 6 },
-        { titulo: "Taller de latte art", fecha: "2026-12-12", hora: "11:00", libres: 0 },
+        { titulo: "Cata de café", fecha: "2026-12-05", hora: "18:00", libres: 6, descripcion: "Probamos tres orígenes y aprendemos a reconocer el tueste.", lugar: "Local de Ñuñoa" },
+        { titulo: "Taller de latte art", fecha: "2026-12-12", hora: "11:00", libres: 0, lugar: "Local de Ñuñoa" },
+        { titulo: "Tueste en casa", fecha: "2026-12-19", hora: "19:30", libres: 1 },
+        { titulo: "Café y repostería de verano", fecha: "2027-01-09", hora: "17:00", libres: 8 },
+        { titulo: "Métodos de filtrado", fecha: "2027-01-16", hora: "18:00", libres: 4 },
       ],
     },
     enlaces: { eventos: "/demo/eventos" },

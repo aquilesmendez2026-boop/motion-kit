@@ -54,3 +54,60 @@ test("tanda1: redes — una tarjeta por enlace con la red y el título", () => {
   assert.match(a, /--mk-red:#ff0000/);
   assert.doesNotMatch(a, /undefined|NaN/);
 });
+
+// ── Tarea 2: eventos «riel» y «destacado» ────────────────────────────────────────────────────────────────────────────
+import { BloqueEventos } from "../src/bloques/BloqueEventos";
+import { diaYMes } from "../src/bloques/fechas";
+
+const EVENTOS = [
+  { titulo: "Cata de café", fecha: "2026-12-05", hora: "18:00", libres: 6, descripcion: "Probamos tres orígenes.", lugar: "Local de Ñuñoa" },
+  { titulo: "Latte art", fecha: "2026-12-12", hora: "11:00", libres: 0 },
+  { titulo: "Tueste en casa", fecha: "2026-12-19", hora: "19:30", libres: 1 },
+  { titulo: "Cuarta", fecha: "2027-01-08", hora: "18:00", libres: 3 },
+  { titulo: "Quinta", fecha: "2027-01-15", hora: "18:00", libres: 3 },
+  { titulo: "Sexta", fecha: "2027-01-22", hora: "18:00", libres: 3 },
+  { titulo: "Séptima", fecha: "2027-01-29", hora: "18:00", libres: 3 },
+];
+const eventos = (version: string, proximos: unknown[] = EVENTOS) => html(h(BloqueEventos, { franja: "fondo", version, datos: { proximos }, enlaces: { eventos: "/x/eventos" } } as never));
+
+test("tanda1: el contrato suma riel y destacado a eventos", () => {
+  assert.deepEqual([...BLOQUES.eventos], ["lista", "riel", "destacado"]);
+});
+
+test("tanda1: diaYMes da el día, el mes corto y el día de la semana; con una fecha mala, nada", () => {
+  assert.deepEqual(diaYMes("2026-12-05"), { dia: "5", mes: "dic", semana: "sábado" });
+  assert.equal(diaYMes("2026-02-31"), undefined);
+  assert.equal(diaYMes("x"), undefined);
+});
+
+test("tanda1: riel — hasta 6, con día y mes, y el riel no cuelga después del último", () => {
+  const a = eventos("riel");
+  assert.match(a, /data-version="riel"/);
+  assert.equal([...a.matchAll(/data-riel-evento=""/g)].length, 6);
+  assert.equal([...a.matchAll(/data-riel-linea=""/g)].length, 5);
+  assert.match(a, />5<\/[a-z]+>/);
+  assert.match(a, />dic</);
+  assert.match(a, /Local de Ñuñoa/);
+  assert.match(a, /Sin cupos/);
+  assert.match(a, /href="\/x\/eventos"/);
+});
+
+test("tanda1: destacado — la próxima en grande con su descripción y lugar, y hasta 3 más en filas", () => {
+  const a = eventos("destacado");
+  assert.match(a, /data-version="destacado"/);
+  assert.equal([...a.matchAll(/data-evento-destacado=""/g)].length, 1);
+  assert.equal([...a.matchAll(/data-evento-fila=""/g)].length, 3);
+  assert.match(a, /Probamos tres orígenes\./);
+  assert.match(a, /Local de Ñuñoa/);
+  assert.match(a, /Quedan 6 cupos/);
+});
+
+test("tanda1: eventos con fecha mala, sin descripción ni lugar, o sin eventos, no se rompen", () => {
+  for (const v of ["riel", "destacado"]) {
+    const a = eventos(v, [{ titulo: "Raro", fecha: "2026-13-40", hora: "xx", libres: 2 }]);
+    assert.doesNotMatch(a, /NaN|undefined|Invalid/, v);
+    assert.match(a, /Raro/, v);
+    assert.doesNotMatch(eventos(v, []), /NaN|undefined/, v);
+  }
+  assert.equal([...eventos("lista").matchAll(/data-mk-parte="linea"/g)].length, 3);
+});

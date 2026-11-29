@@ -30,7 +30,13 @@ export const diaValido = (fecha: string): boolean => {
   const t = new Date(Date.UTC(a, mes - 1, d));
   return t.getUTCFullYear() === a && t.getUTCMonth() === mes - 1 && t.getUTCDate() === d;
 };
-const horaValida = (hora: string): boolean => /^([01]\d|2[0-3]):[0-5]\d$/.test(hora);
+/** «5», «dic» y «sábado», para una fecha tipo calendario; con una fecha que no existe, nada. */
+export const diaYMes = (fecha: string): { dia: string; mes: string; semana: string } | undefined => {
+  if (!diaValido(fecha)) return undefined;
+  const t = aUTC(fecha);
+  return { dia: String(t.getUTCDate()), mes: MESES[t.getUTCMonth()].slice(0, 3), semana: DIAS[t.getUTCDay()] };
+};
+export const horaValida = (hora: string): boolean => /^([01]\d|2[0-3]):[0-5]\d$/.test(hora);
 /** «sábado 28 de noviembre, 11:00»; sin hora válida, solo el día; con fecha inválida, `""`. */
 export const etiquetaFechaHora = (fecha: string, hora: string): string => {
   if (!diaValido(fecha)) return "";

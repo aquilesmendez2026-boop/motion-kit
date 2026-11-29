@@ -69,7 +69,9 @@ export const BLOQUES = {
     "viva"
   ],
   "eventos": [
-    "lista"
+    "lista",
+    "riel",
+    "destacado"
   ],
   "novedades": [
     "tarjetas",
