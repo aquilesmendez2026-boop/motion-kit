@@ -282,10 +282,10 @@
     },
     {
       "campo": "iman",
-      "grupo": "botones",
-      "nombre": "Botones imán",
+      "grupo": "textos",
+      "nombre": "Letras con imán",
       "tipo": "si-no",
-      "detalle": "El botón se acerca al dedo o al cursor."
+      "detalle": "Las letras del título se apartan del dedo y vuelven con rebote."
     },
     {
       "campo": "colgante",

@@ -63,3 +63,11 @@ test("detalles: el taller descarta un tema o una paleta que no existen", () => {
   assert.equal(leerEstado("tema=rock&paleta=clasica").tema, "rock");
   assert.equal(leerEstado("tema=propio-demo").tema, "propio-demo");
 });
+
+test("revisión: con una url que no es web, en vivo no deja un botón «Abrir en…» muerto", () => {
+  const a = html(h(BloqueEnVivo, { franja: "fondo", version: "video", datos: { envivo: { plataforma: "youtube", url: "javascript:alert(1)" } }, host: "h" } as never));
+  assert.match(a, /data-bloque="envivo"/);
+  assert.doesNotMatch(a, /Abrir en/);
+  const b = html(h(BloqueEnVivo, { franja: "fondo", version: "video", datos: { envivo: { plataforma: "twitch", url: "https://twitch.tv/x" } }, host: "h" } as never));
+  assert.match(b, /<a[^>]*href="https:\/\/twitch\.tv\/x"[^>]*>[^]*Abrir en Twitch/);
+});

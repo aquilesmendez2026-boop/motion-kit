@@ -722,6 +722,66 @@
         "nombre": "Borde giratorio"
       }
     },
+    "variante": {
+      "1": {
+        "nombre": "Variante 1"
+      },
+      "2": {
+        "nombre": "Variante 2"
+      },
+      "3": {
+        "nombre": "Variante 3"
+      }
+    },
+    "luz": {
+      "puntero": {
+        "nombre": "Sigue al dedo",
+        "detalle": "Un foco de luz sigue al dedo o al cursor."
+      },
+      "barrido": {
+        "nombre": "Barrido",
+        "detalle": "Un brillo cruza cada tanto, como sobre vidrio o metal."
+      }
+    },
+    "mover": {
+      "puntero": {
+        "nombre": "El dedo o el cursor",
+        "detalle": "La escena sigue al dedo o al cursor."
+      },
+      "scroll": {
+        "nombre": "Al bajar",
+        "detalle": "La escena se mueve mientras bajas la página."
+      },
+      "inclinacion": {
+        "nombre": "Inclinar el teléfono",
+        "detalle": "La escena sigue cómo inclinas el teléfono (en iPhone pide permiso con el primer toque)."
+      }
+    },
+    "ahorro": {
+      "auto": {
+        "nombre": "Automático",
+        "detalle": "Baja los efectos con ahorro de datos, conexión lenta o poca memoria."
+      },
+      "siempre": {
+        "nombre": "Siempre",
+        "detalle": "Efectos livianos en todos los teléfonos."
+      },
+      "nunca": {
+        "nombre": "Nunca",
+        "detalle": "Todos los efectos, sin mirar las señales del teléfono."
+      }
+    },
+    "forma": {
+      "caja": {
+        "nombre": "Caja"
+      },
+      "lata": {
+        "nombre": "Lata"
+      },
+      "tarjeta": {
+        "nombre": "Tarjeta"
+      }
+    },
     "alto": {
       "pantalla": {
         "nombre": "Pantalla completa"

@@ -83,3 +83,13 @@ test("nombres: el contrato está al día y el índice lo lista", () => {
   const indice = JSON.parse(readFileSync("contrato/indice.json", "utf8"));
   assert.ok(indice.contratos.some((c: { archivo: string }) => c.archivo === "nombres-motionkit.json"));
 });
+
+// ── Arreglos de la revisión (Sonnet, 29-11) ──────────────────────────────────────────────────────────────────────────
+import { LISTAS_RECETA } from "../src/receta/receta";
+
+test("revisión: cada valor de cada lista del formulario del encabezado tiene nombre (el Estudio no muestra ids crudos)", () => {
+  const faltan: string[] = [];
+  for (const [lista, valores] of Object.entries(LISTAS_RECETA))
+    for (const v of valores as readonly unknown[]) if (!lleno(NOMBRES_ENCABEZADO[lista]?.[String(v)]?.nombre)) faltan.push(`${lista}.${v}`);
+  assert.deepEqual(faltan, []);
+});

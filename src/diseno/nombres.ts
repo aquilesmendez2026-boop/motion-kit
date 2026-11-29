@@ -265,6 +265,19 @@ export const NOMBRES_ENCABEZADO: Record<string, Record<string, Nombre>> = {
     flecha: n("Flecha"),
     borde: n("Borde giratorio"),
   },
+  variante: { "1": n("Variante 1"), "2": n("Variante 2"), "3": n("Variante 3") },
+  luz: { puntero: n("Sigue al dedo", "Un foco de luz sigue al dedo o al cursor."), barrido: n("Barrido", "Un brillo cruza cada tanto, como sobre vidrio o metal.") },
+  mover: {
+    puntero: n("El dedo o el cursor", "La escena sigue al dedo o al cursor."),
+    scroll: n("Al bajar", "La escena se mueve mientras bajas la página."),
+    inclinacion: n("Inclinar el teléfono", "La escena sigue cómo inclinas el teléfono (en iPhone pide permiso con el primer toque)."),
+  },
+  ahorro: {
+    auto: n("Automático", "Baja los efectos con ahorro de datos, conexión lenta o poca memoria."),
+    siempre: n("Siempre", "Efectos livianos en todos los teléfonos."),
+    nunca: n("Nunca", "Todos los efectos, sin mirar las señales del teléfono."),
+  },
+  forma: { caja: n("Caja"), lata: n("Lata"), tarjeta: n("Tarjeta") },
   alto: { pantalla: n("Pantalla completa"), grande: n("Grande"), medio: n("Medio"), compacto: n("Compacto"), auto: n("Lo justo") },
   efecto: {
     cafe: n("Café", "Una taza humeante (comida)."),

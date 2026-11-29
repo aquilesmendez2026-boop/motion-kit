@@ -15,3 +15,11 @@ test("formulario: cada campo de la receta está, con grupo, nombre y tipo; sus l
   }
   for (const l of ["luz", "mover", "ahorro", "forma"]) assert.ok(c.formulario!.some((x) => x.lista === l), `la lista ${l} se ofrece`);
 });
+
+test("revisión: «iman» aparta las letras del título, no mueve los botones", () => {
+  const c = contratoEncabezado() as unknown as { formulario: { campo: string; grupo: string; nombre: string; detalle?: string }[] };
+  const iman = c.formulario.find((x) => x.campo === "iman")!;
+  assert.equal(iman.grupo, "textos");
+  assert.equal(iman.nombre, "Letras con imán");
+  assert.match(iman.detalle ?? "", /letras del título/);
+});

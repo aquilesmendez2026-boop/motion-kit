@@ -62,9 +62,11 @@ export function BloqueEnVivo({ version, datos, enlaces: _e, ejemplo, textos, aho
                 />
               </div>
             )}
-            <BotonBloque enlace={urlWeb(vivo.url) ? { href: vivo.url, nuevaPestana: true } : undefined} ejemplo={ejemplo}>
-              {`${t.abrir} ${NOMBRE_PLATAFORMA[vivo.plataforma]}`}
-            </BotonBloque>
+            {urlWeb(vivo.url) && (
+              <BotonBloque enlace={{ href: vivo.url, nuevaPestana: true }} ejemplo={ejemplo}>
+                {`${t.abrir} ${NOMBRE_PLATAFORMA[vivo.plataforma]}`}
+              </BotonBloque>
+            )}
           </>
         ) : (
           proxima && (

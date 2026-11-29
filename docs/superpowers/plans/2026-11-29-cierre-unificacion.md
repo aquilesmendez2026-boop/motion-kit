@@ -60,3 +60,16 @@ copias. Análisis del front: `cerebro-aquiles/lamente/ANALISIS_2026-11-28_estudi
   - un solo aviso del lector cuando están «directo» y el bloque a la vez.
 - **Membresía:** el check con `SOBRE_ACENTO`.
 - **Taller:** el tema y la paleta de la dirección se validan.
+
+## Revisión final (Sonnet, 29-11)
+
+- **Arreglado, cada uno con su prueba que falló primero:**
+  - `iman` estaba descrito como «Botones imán»; es «Letras con imán» (grupo textos): aparta las letras del título.
+  - Cinco listas del formulario sin nombres: `variante`, `luz`, `mover`, `ahorro`, `forma`. Una prueba exige nombre
+    para cada valor de `LISTAS_RECETA`.
+  - «Abrir en…» quedaba como botón muerto cuando la url no es web; ahora no se dibuja.
+- **Menores, para después:**
+  - `CuentaRegresiva` podría fijar la hora al empezar el efecto (hoy espera el primer segundo).
+  - El taller acepta cualquier `propio-*` en la dirección; el armazón valida de verdad.
+  - Las imágenes del artículo van sin proporción: el backend no guarda sus medidas.
+  - Los adornos de los temas no salen en `estilos.css` (se inyectan al usarse).

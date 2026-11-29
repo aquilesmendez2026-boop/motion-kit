@@ -60,7 +60,7 @@ export const FORMULARIO_RECETA: CampoFormulario[] = [
   { campo: "tratamiento", grupo: "fotos", nombre: "Tratamiento de la foto", tipo: "lista", lista: "tratamiento" },
   { campo: "estado", grupo: "extras", nombre: "Abierto o cerrado", tipo: "si-no", detalle: "Muestra si el negocio está abierto ahora." },
   { campo: "palabras", grupo: "textos", nombre: "Palabras que rotan", tipo: "textos", tope: "palabras", detalle: "Alternativas a la palabra resaltada." },
-  { campo: "iman", grupo: "botones", nombre: "Botones imán", tipo: "si-no", detalle: "El botón se acerca al dedo o al cursor." },
+  { campo: "iman", grupo: "textos", nombre: "Letras con imán", tipo: "si-no", detalle: "Las letras del título se apartan del dedo y vuelven con rebote." },
   { campo: "colgante", grupo: "extras", nombre: "Letrero colgante", tipo: "si-no" },
   { campo: "horaDelDia", grupo: "fondo", nombre: "Según la hora del día", tipo: "si-no" },
   { campo: "shader", grupo: "fondo", nombre: "Fondo 3D", tipo: "lista", lista: "shader" },
