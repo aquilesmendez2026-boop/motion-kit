@@ -51,4 +51,5 @@ export const icoEnlace = "<path d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7
 /** Todos, por nombre (para la vitrina y las pruebas; los bloques importan cada constante). */
 export const ICONOS = { play: icoPlay, audifonos: icoAudifonos, camara: icoCamara, arroba: icoArroba, enlace: icoEnlace, calendario: icoCalendario, check: icoCheck, abajo: icoAbajo, derecha: icoDerecha, reloj: icoReloj, documento: icoDocumento, regalo: icoRegalo, instagram: icoInstagram, grilla: icoGrilla, lista: icoLista, correo: icoCorreo, pin: icoPin, chat: icoChat, mensaje: icoMensaje, navegar: icoNavegar, telefono: icoTelefono, bolsa: icoBolsa, sello: icoSello, estrella: icoEstrella, etiqueta: icoEtiqueta, votar: icoVotar, cerrar: icoCerrar } as const;
 export type NombreIcono = keyof typeof ICONOS;
-export const NOMBRES_ICONOS = Object.keys(ICONOS) as NombreIcono[];
+// Puro: sin la marca, el empaquetador deja ICONOS (y los 27 íconos) en cada bloque aunque nadie los use.
+export const NOMBRES_ICONOS = /* @__PURE__ */ Object.keys(ICONOS) as NombreIcono[];

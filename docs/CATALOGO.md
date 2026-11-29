@@ -1483,7 +1483,19 @@ Los 22 bloques de la página pública de La Mente salen de `motion-kit/bloques` 
     `LoMasPedido`), con su vitrina `#carta-precios`, y `variablesDe` (`motion-kit/variables`).
   - **Cuidado al comparar:** en zsh, `node comparar.mjs $a` no separa `$a`. Hay que pasar el tema, la paleta y el ancho
     sueltos.
-- **Lo que sigue:** las versiones nuevas y los bloques de cba y Ni Tan Mal (`docs/superpowers/specs/2026-11-28-inventario-cba-nitanmal.md`).
+  - **v0.20.0, versiones nuevas (tanda 1):** `enlaces` «marquesina» y «redes», `eventos` «riel» y «destacado», y
+    `encabezado` «neon» (plan: `docs/superpowers/plans/2026-11-29-versiones-tanda-1.md`). No tienen par en el front: no
+    se comparan con él; se prueban en la vitrina, el taller y `pruebas/versiones-tanda1.test.ts`.
+    - **Redes sin logos de marcas:** el color de cada red (`src/bloques/redes.ts`) y un ícono genérico por tipo (video,
+      audio, foto, chat, red social, enlace). Las de marca negra usan el color del texto del tema.
+    - **La marquesina se puede parar** (cursor, foco y «Pausar», 44 px) y con movimiento reducido no corre.
+    - **Eventos** acepta `descripcion` y `lugar` (opcionales). «Riel» muestra hasta 6; «destacado», la próxima y 3 más.
+    - **El neón** titila solo con opacidad; brilla con el acento (con un acento negro, como el clásico, queda como
+      sombra: luce con acentos de color).
+  - **Ojo con `ICONOS`:** un `Object.keys(ICONOS)` sin `/* @__PURE__ */` dejaba los íconos de todos en cada bloque
+    (1,3 KB de más). Un mapa «para la vitrina» no puede llamar a nada sin esa marca.
+- **Lo que sigue:** tanda 2 (precios «cartel», encabezado «reserva»), lo que pide backend y los bloques nuevos de cba y
+  Ni Tan Mal (`docs/superpowers/specs/2026-11-28-inventario-cba-nitanmal.md`).
 
 ## El armazón de la página (desde el 28-11-2026)
 
