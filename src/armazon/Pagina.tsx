@@ -94,6 +94,20 @@ function calendariosDeAgenda(agenda: BloquesPagina["agenda"]) {
   });
 }
 
+/**
+ * Lo que recibe el encabezado del equipo: el tema (con un tema propio, su base), la paleta y la base de colores. Un tema
+ * propio con colores propios pasa sus colores (con las claves del front) y ninguna paleta: así el encabezado se ve como
+ * el resto de la página.
+ */
+export function estiloDelEquipo(estilo: EstiloPagina, diseno: Pick<DisenoPagina, "paleta" | "colores">): { tema: string; paleta?: string; colores?: ColoresBase } {
+  const t = estilo.tema;
+  if (t.base && t.colores) {
+    const { suave, cartel: _c, ...c } = t.colores;
+    return { tema: t.base, colores: { ...c, textoSuave: suave } as ColoresBase };
+  }
+  return { tema: t.base ?? t.id, paleta: estilo.paleta?.id ?? diseno.paleta, colores: diseno.colores as ColoresBase | undefined };
+}
+
 /** Marca con data-quieto lo que sale de la pantalla: ahí nada se mueve. */
 function usePausa(raiz: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
@@ -171,10 +185,8 @@ export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, de
               {b.tipo === "encabezado" && receta ? (
                 <EncabezadoDelEquipo
                   receta={{ ...receta, ...(receta.logo === undefined && negocio.logoUrl ? { logo: negocio.logoUrl } : {}), ...(receta.nombre === undefined ? { nombre: negocio.nombre } : {}) }}
-                  tema={estilo.tema.id}
-                  paleta={estilo.paleta?.id ?? diseno.paleta}
+                  {...estiloDelEquipo(estilo, diseno)}
                   urlArchivos={urlArchivos}
-                  colores={diseno.colores as ColoresBase | undefined}
                   partitura={diseno.partitura?.dato}
                   atributos={atributosEncabezado}
                   respaldo={<Bloque {...props} />}

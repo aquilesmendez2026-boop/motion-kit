@@ -40,6 +40,11 @@ export interface EstiloPagina {
 /** Las variables de la página: las del tema (variablesDe, que corta lo heredado) más lo que el front hace distinto. */
 export function variablesArmazon({ tema, paleta }: EstiloPagina, { colores, marca }: { colores?: DisenoPagina["colores"]; marca?: DisenoPagina["marca"] } = {}): Record<string, string> {
   // La base de colores del backend viene con las claves del front (textoSuave): aquí es `suave`.
+  // Un tema propio con colores propios (ya revisados en AA) manda: ni la paleta ni la base de colores los pisan.
+  if (tema.base && tema.colores) {
+    paleta = undefined;
+    colores = undefined;
+  }
   const { textoSuave, ...resto } = (colores ?? {}) as Partial<Colores> & { textoSuave?: string };
   const base = colores ? { ...resto, ...(textoSuave ? { suave: textoSuave } : {}) } : undefined;
   const conPaleta = base ? { colores: { ...(paleta?.colores ?? tema.colores ?? {}), ...base } as Colores } : paleta;

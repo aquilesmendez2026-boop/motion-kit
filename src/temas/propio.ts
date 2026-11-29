@@ -73,6 +73,7 @@ const PARES: [keyof Colores, keyof Colores][] = [
   ["texto", "fondo"],
   ["texto", "superficie"],
   ["suave", "fondo"],
+  ["suave", "superficie"],
   ["sobreAcento", "acento"],
 ];
 

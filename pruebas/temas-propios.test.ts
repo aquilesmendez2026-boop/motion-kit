@@ -94,3 +94,37 @@ test("propios: el encabezado usa la capa elegida, o ninguna", async () => {
   assert.doesNotMatch(await pagina({ base: "rock", capa: "ninguna" }), /data-capa=/);
   assert.match(await pagina({ base: "rock", capa: undefined }), /data-capa="rock"/);
 });
+
+// ── Arreglos de la revisión (Sonnet, 29-11) ──────────────────────────────────────────────────────────────────────────
+import { PALETAS } from "../src/entradas/temas";
+import { variablesArmazon } from "../src/armazon/TemaArmazon";
+
+test("revisión: el texto suave también tiene que leerse sobre la superficie", () => {
+  const r = validarTemaPropio({ ...DATO, colores: { ...COLORES, fondo: "#ffffff", superficie: "#e5e7eb", texto: "#111111", suave: "#6b7280" } });
+  assert.equal(r.ok, false);
+  if (!r.ok) assert.match(r.errores.join(" "), /suave sobre superficie/);
+});
+
+test("revisión: con colores propios, una paleta o una base de colores pasada no los pisa", () => {
+  const r = validarTemaPropio(DATO);
+  assert.ok(r.ok);
+  if (!r.ok) return;
+  const v = variablesArmazon({ tema: r.tema, paleta: PALETAS.find((p) => p.id === "clasica") }, { colores: { acento: "#00ff00" } as never });
+  assert.equal(v["--mk-acento"], "#9a3412");
+  assert.equal(v["--mk-fondo"], "#fffaf3");
+});
+
+import { estiloDelEquipo } from "../src/armazon/Pagina";
+
+test("revisión: el encabezado del equipo recibe la base y los colores del tema propio", () => {
+  const r = validarTemaPropio({ ...DATO, base: "neon" });
+  assert.ok(r.ok);
+  if (!r.ok) return;
+  const e = estiloDelEquipo({ tema: r.tema }, {});
+  assert.equal(e.tema, "neon");
+  assert.equal(e.colores?.acento, "#9a3412");
+  assert.equal(e.colores?.textoSuave, "#5b524b");
+  // Un tema de la casa: lo de siempre (su id, su paleta y la base de colores del diseño).
+  const rock = { tema: { id: "rock", nombre: "Rock", para: ["pagina"] } as never, paleta: { id: "noche", colores: {} as never } };
+  assert.deepEqual(estiloDelEquipo(rock, { paleta: "otra", colores: { acento: "#123456" } as never }), { tema: "rock", paleta: "noche", colores: { acento: "#123456" } });
+});
