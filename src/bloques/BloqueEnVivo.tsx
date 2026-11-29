@@ -56,8 +56,8 @@ export function BloqueEnVivo({ version, datos, enlaces: _e, ejemplo, textos, aho
                   title={`${t.video} ${NOMBRE_PLATAFORMA[vivo.plataforma]}`}
                   loading="lazy"
                   referrerPolicy="strict-origin-when-cross-origin"
-                  sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
-                  allow="fullscreen; picture-in-picture"
+                  sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"
+                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                   allowFullScreen
                 />
               </div>

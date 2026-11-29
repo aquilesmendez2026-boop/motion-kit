@@ -35,8 +35,9 @@ export function textoRestante(r: Restante): string {
 export function incrustable(e: EnVivo, host: string): string | undefined {
   if (e.plataforma === "youtube") return e.videoId && SEGURO.test(e.videoId) ? `https://www.youtube-nocookie.com/embed/${e.videoId}` : undefined;
   if (!e.canal || !SEGURO.test(e.canal)) return undefined;
-  if (e.plataforma === "twitch") return host ? `https://player.twitch.tv/?channel=${e.canal}&parent=${encodeURIComponent(host)}` : undefined;
-  if (e.plataforma === "kick") return `https://player.kick.com/${e.canal}`;
+  // Sin reproducir solo: el reproductor de Twitch y el de Kick arrancan solos si no se les dice.
+  if (e.plataforma === "twitch") return host ? `https://player.twitch.tv/?channel=${e.canal}&parent=${encodeURIComponent(host)}&autoplay=false` : undefined;
+  if (e.plataforma === "kick") return `https://player.kick.com/${e.canal}?autoplay=false`;
   return undefined;
 }
 

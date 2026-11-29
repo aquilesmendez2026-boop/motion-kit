@@ -26,9 +26,9 @@ test("envivo: textoRestante dice cuánto falta, sin segundos", () => {
 test("envivo: incrustable da la url del video, o nada si no se puede", () => {
   assert.equal(incrustable({ plataforma: "youtube", url: "https://youtube.com/watch?v=abc", videoId: "abc" }, "x"), "https://www.youtube-nocookie.com/embed/abc");
   assert.equal(incrustable({ plataforma: "youtube", url: "https://youtube.com/@canal/live" }, "x"), undefined);
-  assert.equal(incrustable({ plataforma: "twitch", url: "https://twitch.tv/x", canal: "x" }, "cafe.lamente.cl"), "https://player.twitch.tv/?channel=x&parent=cafe.lamente.cl");
+  assert.equal(incrustable({ plataforma: "twitch", url: "https://twitch.tv/x", canal: "x" }, "cafe.lamente.cl"), "https://player.twitch.tv/?channel=x&parent=cafe.lamente.cl&autoplay=false");
   assert.equal(incrustable({ plataforma: "twitch", url: "https://twitch.tv/" }, "cafe.lamente.cl"), undefined);
-  assert.equal(incrustable({ plataforma: "kick", url: "https://kick.com/x", canal: "x" }, "h"), "https://player.kick.com/x");
+  assert.equal(incrustable({ plataforma: "kick", url: "https://kick.com/x", canal: "x" }, "h"), "https://player.kick.com/x?autoplay=false");
   assert.equal(incrustable({ plataforma: "kick", url: "https://kick.com/x", canal: "a b" }, "h"), undefined);
   assert.equal(incrustable({ plataforma: "youtube", url: "u", videoId: "../x" }, "h"), undefined);
 });
@@ -171,4 +171,18 @@ test("envivo: sin en vivo ni próxima, Pagina salta el bloque envivo; con una pr
   assert.doesNotMatch(pagina({}), /data-bloque="envivo"/);
   assert.match(pagina({ proxima: PROXIMA }), /data-bloque="envivo"[^]*PRÓXIMA TRANSMISIÓN/);
   assert.doesNotMatch(pagina({ proxima: { inicio: "2020-01-01T00:00:00-03:00", titulo: "vieja" } }), /data-bloque="envivo"/);
+});
+
+// ── Arreglos de la revisión final (Sonnet, 29-11) ────────────────────────────────────────────────────────────────────
+test("revisión: Twitch y Kick no se reproducen solos", () => {
+  assert.match(incrustable({ plataforma: "twitch", url: "u", canal: "x" }, "h") ?? "", /[?&]autoplay=false(&|$)/);
+  assert.match(incrustable({ plataforma: "kick", url: "u", canal: "x" }, "h") ?? "", /[?&]autoplay=false(&|$)/);
+});
+
+test("revisión: el iframe lleva el sandbox y los permisos de Novedades del front", () => {
+  const a = html(h(BloqueEnVivo, { franja: "fondo", version: "video", datos: { envivo: { plataforma: "twitch", url: "https://twitch.tv/x", canal: "x" } }, host: "cafe.lamente.cl" } as never));
+  assert.match(a, /<iframe[^>]*src="https:\/\/player\.twitch\.tv\/\?channel=x&amp;parent=cafe\.lamente\.cl&amp;autoplay=false"/);
+  assert.match(a, /<iframe[^>]*sandbox="[^"]*allow-popups-to-escape-sandbox/);
+  assert.match(a, /<iframe[^>]*allow="[^"]*encrypted-media/);
+  assert.match(a, /<iframe[^>]*referrerPolicy="strict-origin-when-cross-origin"|<iframe[^>]*referrerpolicy="strict-origin-when-cross-origin"/);
 });
