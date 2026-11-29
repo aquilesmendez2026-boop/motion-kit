@@ -1506,7 +1506,9 @@ Los 22 bloques de la página pública de La Mente salen de `motion-kit/bloques` 
     solo a las 4 h); el backend lo manda en `/publico/enlaces` y `Pagina` lo reparte desde `negocio.envivo` y
     `negocio.proxima`. En el taller: `#taller?vista&encabezado.version=directo&envivo=vivo|proxima|twitch` (reloj de
     demo). Prueba: `verificar-bloques envivo`.
-- **Lo que sigue:** lo que pide backend (precios «plan», seguidores de las redes, detectar el en vivo solo) y los
+  - **v0.24.0, membresía:** `precios` «plan» (`src/bloques/PreciosPlan.tsx`): cada ítem de una lista completa es un
+    plan (precio con período tras la barra, beneficios en la descripción, la estrella = recomendado). Sin backend nuevo.
+- **Lo que sigue:** lo que pide backend (seguidores de las redes, detectar el en vivo solo, la zona de miembros) y los
   bloques nuevos de cba y Ni Tan Mal (`docs/superpowers/specs/2026-11-28-inventario-cba-nitanmal.md`).
 
 ## El armazón de la página (desde el 28-11-2026)

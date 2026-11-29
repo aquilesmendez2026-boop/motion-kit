@@ -25,7 +25,8 @@ const LISTA = {
 const precios = (listas: unknown[]) => html(h(BloquePrecios, { franja: "fondo", version: "cartel", datos: { listas }, enlaces: { precios: "/x/precios", lista: (id: string) => `/x/precios/${id}` } } as never));
 
 test("tanda2: el contrato suma cartel al final de precios", () => {
-  assert.equal(BLOQUES.precios[BLOQUES.precios.length - 1], "cartel");
+  const i = BLOQUES.precios.indexOf("cartel" as never);
+  assert.equal(BLOQUES.precios[i - 1], "viva", "cartel va después de viva (al final de la tanda 2)");
   assert.equal(BLOQUES.precios[0], "boton");
 });
 

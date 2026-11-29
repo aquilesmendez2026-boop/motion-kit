@@ -1,5 +1,15 @@
 # Cambios
 
+## 0.24.0 (29-11-2026)
+
+Membresía (plan: `docs/superpowers/plans/2026-11-29-membresia.md`).
+
+- `precios` **«plan»**: cada ítem de una lista completa (formato «lista») es un plan de membresía, como el de Ni Tan
+  Mal: el nombre, el precio grande con su período (`$4.990 / mes`), los beneficios con un check (la descripción, uno
+  por línea; también separan `·` y `;`) y «Elegir», que va a la página de la lista. El recomendado (la estrella) se
+  marca y el agotado dice «Sin cupos». Sin datos nuevos del backend: el front pasa `completa`, como en «cartel».
+- Topes: precios 13,7; `bloques-todos` 63,5.
+
 ## 0.23.0 (29-11-2026)
 
 «En vivo»: la página dice cuándo el negocio transmite (diseño `docs/superpowers/specs/2026-11-29-en-vivo-design.md`).

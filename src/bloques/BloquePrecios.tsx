@@ -10,6 +10,7 @@ import { ConVida } from "./ConVida";
 import { Icono, icoDerecha, icoEtiqueta, icoGrilla, icoLista } from "./iconos";
 import { estilosPrecios } from "./precios-css";
 import { Cartel, estilosCartel } from "./PreciosCartel";
+import { Planes, estilosPlan } from "./PreciosPlan";
 import type { ListaPrecios } from "./carta/tipos";
 
 export { estilosCartel };
@@ -20,7 +21,7 @@ export type ResumenLista = { listaId: string; titulo: string; formato: "tabla" |
 export type DatosPrecios = { listas: ResumenLista[] };
 /** `precios`: el índice de las listas; `lista(id)`: una lista. */
 export type EnlacesPrecios = { precios: Enlace; lista: (listaId: string) => Enlace };
-export const TEXTOS_PRECIOS = { etiqueta: "PRECIOS", etiquetaCarta: "LA CARTA", titulo: "Nuestros precios", boton: "Ver precios", ver: "Ver", listas: "Listas de precios", ejemplo: "Ejemplo", agotado: "Agotado" };
+export const TEXTOS_PRECIOS = { etiqueta: "PRECIOS", etiquetaCarta: "LA CARTA", titulo: "Nuestros precios", boton: "Ver precios", ver: "Ver", listas: "Listas de precios", ejemplo: "Ejemplo", agotado: "Agotado", elegir: "Elegir", recomendado: "Recomendado", sinCupos: "Sin cupos" };
 export type PropsPrecios = PropsBloque<DatosPrecios, EnlacesPrecios, typeof TEXTOS_PRECIOS>;
 
 /** Un enlace a una lista (o un div, de ejemplo), con su clase y lo que lleva adentro. */
@@ -41,6 +42,7 @@ export function BloquePrecios({ version, datos, enlaces, ejemplo, textos, ...mar
   const v = versionDe("precios", version);
   // Siempre (las reglas de los hooks y la forma que lee generar-css: así el cartel también va en estilos.css).
   useStyles("bloque-precios-cartel", estilosCartel());
+  useStyles("bloque-precios-plan", estilosPlan());
   const listas = datos.listas ?? [];
   if (listas.length === 0) return null;
   const t = conTextos(TEXTOS_PRECIOS, textos);
@@ -54,13 +56,14 @@ export function BloquePrecios({ version, datos, enlaces, ejemplo, textos, ...mar
     </MarcoBloque>
   );
 
-  if (v === "cartel") {
-    // En el orden en que vienen: cada lista completa es un cartel; las que no traen la lista completa van como
-    // enlace, juntas las que vienen seguidas.
+  if (v === "cartel" || v === "plan") {
+    // En el orden en que vienen: cada lista completa es un cartel (o, en «plan», sus planes, si es formato «lista»);
+    // las que no se pueden dibujar así van como enlace, juntas las que vienen seguidas.
+    const sirve = (l: ResumenLista) => Boolean(l.completa && (v === "cartel" || l.completa.formato === "lista"));
     const tramos: { completa?: ResumenLista; sueltas: ResumenLista[] }[] = [];
     for (const l of listas) {
       const ultimo = tramos[tramos.length - 1];
-      if (l.completa) tramos.push({ completa: l, sueltas: [] });
+      if (sirve(l)) tramos.push({ completa: l, sueltas: [] });
       else if (ultimo && !ultimo.completa) ultimo.sueltas.push(l);
       else tramos.push({ sueltas: [l] });
     }
@@ -69,7 +72,11 @@ export function BloquePrecios({ version, datos, enlaces, ejemplo, textos, ...mar
       <div className="mk-bq-cartel">
         {tramos.map((tr) =>
           tr.completa?.completa ? (
-            <Cartel key={tr.completa.listaId} lista={tr.completa.completa} ver={enlaces?.lista?.(tr.completa.listaId)} ejemplo={ejemplo} textos={{ ver: t.ver, agotado: t.agotado }} />
+            v === "plan" ? (
+              <Planes key={tr.completa.listaId} lista={tr.completa.completa} ver={enlaces?.lista?.(tr.completa.listaId)} ejemplo={ejemplo} textos={{ elegir: t.elegir, recomendado: t.recomendado, sinCupos: t.sinCupos }} />
+            ) : (
+              <Cartel key={tr.completa.listaId} lista={tr.completa.completa} ver={enlaces?.lista?.(tr.completa.listaId)} ejemplo={ejemplo} textos={{ ver: t.ver, agotado: t.agotado }} />
+            )
           ) : (
             <div key={tr.sueltas[0].listaId} className="mk-bq-pr-tarjetas" data-columnas="precios">
               {tr.sueltas.map((l) => (
