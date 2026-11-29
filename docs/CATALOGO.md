@@ -1502,9 +1502,16 @@ Los 22 bloques de la página pública de La Mente salen de `motion-kit/bloques` 
   `pantallaCompleta` si no se dice. Pesa 5,7 KB y comparte el pedazo con `motion-kit/armazon`: la pública y las
   internas no lo bajan dos veces. No trae el contrato ni el CSS del marco (los colores comunes viven en
   `src/bloques/colores.ts`, sin imports; un import de más, aunque no se use, junta pedazos en el build).
+  - **Ojo, front:** el tema declara solo las `--mk-*`. Lo propio de cada página que todavía lee `--lm-*` o
+    `--chakra-*` sin respaldo (por ejemplo `var(--lm-textoSuave)` o los componentes Chakra de adentro) necesita el puente,
+    que vive en el front (la traducción de nombres es suya, decisión del 28-11): `style={{ "--lm-acento":
+    "var(--mk-acento)", … }}` en `PaginaInterna` (va al final y pisa). La tabla `docs/un-solo-motor/tabla-de-nombres.md`
+    dice a qué `--mk-*` va cada una.
+  - El pie va después de lo propio, no pegado al fondo: en una página corta (en pausa, cerrado), lo propio pone su alto.
 - **Para el panel y las pruebas del front:** `atributosEncabezado` (como `atributosBarra` y `atributosPie`) llega a la
   sección del encabezado, también al del equipo; `CargarRelatosArmazon` y `CargarEncabezadoArmazon` son contextos para
-  cambiar quién carga los relatos y el encabezado del equipo.
+  cambiar quién carga los relatos y el encabezado del equipo. `precargarPagina` no los lee: en una prueba, se le pasan
+  los mismos con `cargarRelatos` y `cargarEncabezado`.
 - **Cómo se prueba:**
   - la vitrina `#armazon?d=<diseño>[&v=largo|vacio][&relato=…][&soporte][&equipo]`, `?piezas` e `?interna`;
   - `verificar-armazon` (barra, fijo, relatos, front, interna y vitrina);

@@ -52,7 +52,7 @@ function Disenada({ nombre }: { nombre: string }) {
     ...(relato || equipo ? { motionkit } : {}),
   };
   const [listo, setListo] = useState(false);
-  useEffect(() => void precargarPagina(diseno as never, { cargarEncabezado: cargarPorContexto }).then(() => setListo(true)), [nombre]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => void precargarPagina(diseno as never).then(() => setListo(true)), [nombre]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!listo) return <p data-prueba="armazon">Cargando…</p>;
   const tema = TEMAS.find((t) => t.id === (base.tema ?? "clasico") && t.para.includes("pagina")) ?? TEMAS.find((t) => t.id === "clasico")!;
   const paleta = PALETAS.find((x) => x.id === (base.paleta ?? tema.paleta)) ?? PALETAS.find((x) => x.id === "clasica");
@@ -68,7 +68,7 @@ function Disenada({ nombre }: { nombre: string }) {
 
 /** Un encabezado del equipo de muestra (sin fotos: no pide la base de los archivos). */
 const RECETA_EQUIPO = { version: 2, estilo: "neon", composicion: "centrado", titulo: "Café La Esquina" };
-/** El cargador del encabezado del equipo por contexto: el de siempre, marcando que pasó por aquí (lo revisa la prueba). */
+/** El cargador del encabezado del equipo por contexto: el de siempre, marcando que pasó por aquí (lo revisa la prueba). La precarga usa el de siempre: así la marca solo puede venir del contexto. */
 const cargarPorContexto = () => {
   (window as unknown as { __mkEncabezadoPorContexto?: boolean }).__mkEncabezadoPorContexto = true;
   return import("../src/entradas/encabezado");
