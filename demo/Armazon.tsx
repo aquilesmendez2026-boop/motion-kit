@@ -11,12 +11,9 @@ import { BarraPagina } from "../src/armazon/BarraPagina";
 import { SelloPagina } from "../src/armazon/SelloPagina";
 import { BotonFijo } from "../src/armazon/BotonFijo";
 import { TemaArmazon } from "../src/armazon/TemaArmazon";
-import { EJEMPLOS } from "../src/entradas/bloques";
 import { PALETAS, TEMAS } from "../src/entradas/temas";
+import { BLOQUES_MUESTRA as BLOQUES, DISENOS, ENLACES_MUESTRA as ENLACES, NEGOCIO_MUESTRA as NEGOCIO, SELLO_MUESTRA, estiloDe } from "./datos-muestra";
 import foto from "./growshop/fotos/cultivo1.svg";
-
-type Diseno = { tema?: string; paleta?: string; bloques: { tipo: string; version: string; visible: boolean }[]; motionkit?: Record<string, unknown>; marca?: Record<string, unknown> };
-const DISENOS = Object.fromEntries(Object.entries(import.meta.glob<{ default: Record<string, unknown> }>("../pruebas/casos-diseno/*.json", { eager: true })).map(([r, m]) => [r.split("/").pop()!.replace(".json", ""), (m.default.diseno ?? m.default) as Diseno]));
 const q = () => new URLSearchParams(location.hash.split("?")[1] ?? "");
 const LARGO = "Pastelería-artesanal-de-masa-madre-con-envíos-a-todo-Chile";
 
@@ -27,13 +24,6 @@ function largo(x: unknown): unknown {
   if (x && typeof x === "object") return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, /Id$|^(tipo|formato|tono|espera|red)$/.test(k) ? v : largo(v)]));
   return x;
 }
-
-const DE_NEGOCIO = new Set(["encabezado", "contacto", "ubicacion", "cinta"]);
-const enc = EJEMPLOS.encabezado.datos as { nombre: string; logoUrl: string; descripcion: string };
-const ubic = EJEMPLOS.ubicacion.datos as { direccion: string; mapsUrl: string; horario: string };
-const NEGOCIO = { nombre: enc.nombre, slug: "cafe-la-esquina", logoUrl: enc.logoUrl, portadaUrl: foto, descripcion: enc.descripcion, lema: (EJEMPLOS.cinta.datos as { lema: string }).lema, ...ubic, contacto: EJEMPLOS.contacto.datos as Record<string, string> };
-const BLOQUES = Object.fromEntries(Object.entries(EJEMPLOS).filter(([t]) => !DE_NEGOCIO.has(t)));
-const ENLACES = { reservar: "#agenda", pedido: "#pedidos", registro: "#registro", privacidad: "#privacidad", seguridad: "#seguridad", terminos: "#terminos" };
 
 function Disenada({ nombre }: { nombre: string }) {
   const p = q();
@@ -48,11 +38,10 @@ function Disenada({ nombre }: { nombre: string }) {
   const [listo, setListo] = useState(false);
   useEffect(() => void precargarPagina(diseno as never).then(() => setListo(true)), [nombre]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!listo) return <p data-prueba="armazon">Cargando…</p>;
-  const tema = TEMAS.find((t) => t.id === (base.tema ?? "clasico") && t.para.includes("pagina")) ?? TEMAS.find((t) => t.id === "clasico")!;
-  const paleta = PALETAS.find((x) => x.id === (base.paleta ?? tema.paleta)) ?? PALETAS.find((x) => x.id === "clasica");
+  const { tema, paleta } = estiloDe(base.tema, base.paleta);
   const negocio = variante === "largo" ? (largo(NEGOCIO) as typeof NEGOCIO) : NEGOCIO;
   const bloques = variante === "largo" ? (largo(BLOQUES) as typeof BLOQUES) : BLOQUES;
-  return <Pagina data-prueba="armazon" diseno={diseno as never} estilo={{ tema, paleta }} negocio={negocio} bloques={bloques as never} enlaces={ENLACES} sello={{ contacto: "dueno@cafe.cl" }} pantallaCompleta />;
+  return <Pagina data-prueba="armazon" diseno={diseno as never} estilo={{ tema, paleta }} negocio={negocio} bloques={bloques as never} enlaces={ENLACES} sello={SELLO_MUESTRA} pantallaCompleta />;
 }
 
 /** Las piezas sueltas, para sus pruebas (verificar-armazon barra y fijo). */
