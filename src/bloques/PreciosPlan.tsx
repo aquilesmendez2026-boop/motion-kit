@@ -37,7 +37,7 @@ export const estilosPlan = () =>
 .mk-bq-plan-periodo{color:${SUAVE};font-size:.9375rem}
 .mk-bq-plan-beneficios{display:flex;flex-direction:column;gap:.625rem;margin:0;padding:0;list-style:none}
 .mk-bq-plan-beneficios li{display:flex;align-items:flex-start;gap:.625rem;font-size:.9375rem;overflow-wrap:anywhere}
-.mk-bq-plan-check{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:1.375rem;height:1.375rem;border-radius:9999px;background:${ACENTO};color:var(--mk-sobre-acento,#fff)}
+.mk-bq-plan-check{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:1.375rem;height:1.375rem;border-radius:9999px;background:${ACENTO};color:${SOBRE_ACENTO}}
 .mk-bq-plan-pie{margin-top:auto}
 .mk-bq-plan-agotado{margin:0;padding:.75rem 0;color:${SUAVE};font-weight:700;text-align:center}
 .mk-bq-plan-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

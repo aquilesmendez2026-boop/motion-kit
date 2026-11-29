@@ -7,7 +7,7 @@ import { MarcoBloque } from "../pagina/MarcoBloque";
 import { useStyles } from "../utils/styles";
 import { BotonBloque, FUENTE_TITULO, claseBloque, conTextos, esquina, useEstilosBloques, versionDe } from "./comun";
 import { CuentaRegresiva, PildoraVivo } from "./CuentaRegresiva";
-import { NOMBRE_PLATAFORMA, incrustable, proximaVigente, type EnVivo, type Proxima } from "./envivo";
+import { NOMBRE_PLATAFORMA, incrustable, proximaVigente, urlWeb, type EnVivo, type Proxima } from "./envivo";
 import type { PropsBloque } from "./tipos";
 
 export type DatosEnVivo = { envivo?: EnVivo; proxima?: Proxima };
@@ -62,7 +62,7 @@ export function BloqueEnVivo({ version, datos, enlaces: _e, ejemplo, textos, aho
                 />
               </div>
             )}
-            <BotonBloque enlace={{ href: vivo.url, nuevaPestana: true }} ejemplo={ejemplo}>
+            <BotonBloque enlace={urlWeb(vivo.url) ? { href: vivo.url, nuevaPestana: true } : undefined} ejemplo={ejemplo}>
               {`${t.abrir} ${NOMBRE_PLATAFORMA[vivo.plataforma]}`}
             </BotonBloque>
           </>

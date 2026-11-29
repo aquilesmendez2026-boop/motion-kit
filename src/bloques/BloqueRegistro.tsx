@@ -29,7 +29,7 @@ export function BloqueRegistro({ version, datos, enlaces, ejemplo, textos, ...ma
   const v = versionDe("registro", version);
   const t = conTextos(TEXTOS_REGISTRO, textos);
   if (!enlaces?.cuenta && !ejemplo) return null;
-  const beneficios = (datos.beneficios ?? []).slice(0, 4);
+  const beneficios = (Array.isArray(datos?.beneficios) ? datos.beneficios : []).slice(0, 4);
   return (
     <MarcoBloque {...marco} className={claseBloque(marco.className)} tipo="registro" version={v}>
       <div className="mk-bq-pila mk-bq-col">

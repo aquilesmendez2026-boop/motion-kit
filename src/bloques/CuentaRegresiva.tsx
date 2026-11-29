@@ -55,16 +55,27 @@ export function PildoraVivo({ texto, vivo = false }: { texto: string; vivo?: boo
 
 const dos = (n: number) => String(n).padStart(2, "0");
 
+/** ¿Sigue contando? (una fecha que no sirve o que ya llegó, no: el intervalo se deja). */
+export const sigueContando = (inicio: string, ahora: number): boolean => {
+  const t = Date.parse(inicio);
+  return !Number.isNaN(t) && t > ahora;
+};
+
 /** La cuenta regresiva a `inicio` (ISO con desfase). Con una fecha que no sirve, no dibuja nada. */
-export function CuentaRegresiva({ inicio, ahora = Date.now, textos }: { inicio: string; ahora?: () => number; textos?: Partial<typeof TEXTOS_CUENTA> }) {
+export function CuentaRegresiva({ inicio, ahora = Date.now, textos, anunciar = true }: { inicio: string; ahora?: () => number; textos?: Partial<typeof TEXTOS_CUENTA>; anunciar?: boolean }) {
   useStyles("bloque-vivo", estilosVivo());
   const reloj = useRef(ahora);
   reloj.current = ahora;
   const [t, setT] = useState(() => ahora());
   useEffect(() => {
-    const id = setInterval(() => setT(reloj.current()), 1000);
+    if (!sigueContando(inicio, reloj.current())) return;
+    const id = setInterval(() => {
+      const ahora = reloj.current();
+      setT(ahora);
+      if (!sigueContando(inicio, ahora)) clearInterval(id);
+    }, 1000);
     return () => clearInterval(id);
-  }, []);
+  }, [inicio]);
   const r = restante(inicio, t);
   if (!r) return null;
   const x = { ...TEXTOS_CUENTA, ...textos };
@@ -77,7 +88,7 @@ export function CuentaRegresiva({ inicio, ahora = Date.now, textos }: { inicio: 
   return (
     <div className="mk-bq-cuenta" data-cuenta="">
       {/* Sin segundos: cambia a lo más una vez por minuto. */}
-      <span className="mk-bq-cuenta-lector" aria-live="polite">
+      <span className="mk-bq-cuenta-lector" aria-live={anunciar ? "polite" : undefined}>
         {textoRestante(r)}
       </span>
       <div className="mk-bq-cuenta-cajas" aria-hidden="true">

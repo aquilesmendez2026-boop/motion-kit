@@ -47,3 +47,6 @@ export function proximaVigente(p: Proxima | undefined, ahora: number): Proxima |
   const t = Date.parse(p.inicio);
   return Number.isNaN(t) || t <= ahora ? undefined : p;
 }
+
+/** La url de la transmisión solo si es web (http o https): nunca un `javascript:` en un enlace. */
+export const urlWeb = (u: string | undefined): string | undefined => (u && /^https?:\/\//i.test(u) ? u : undefined);

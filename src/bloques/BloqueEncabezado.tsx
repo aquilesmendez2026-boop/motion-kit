@@ -12,7 +12,7 @@ import { EscenaHamburguesa } from "./EscenaHamburguesa";
 import { SIN_FOTO, estilosEncabezado } from "./encabezado-css";
 import { Icono, icoCalendario, icoDerecha } from "./iconos";
 import { CuentaRegresiva, PildoraVivo } from "./CuentaRegresiva";
-import { proximaVigente, type EnVivo, type Proxima } from "./envivo";
+import { proximaVigente, urlWeb, type EnVivo, type Proxima } from "./envivo";
 import type { PropsBloque } from "./tipos";
 
 export type Accion = { texto: string; href: string; externo?: boolean };
@@ -256,8 +256,9 @@ export function BloqueEncabezado({ version, datos, enlaces: _e, ejemplo: _ej, te
         {titulo !== nombre && <p className="mk-bq-enc-directo-negocio">{nombre}</p>}
         <Nombre nombre={titulo} letras={letras} centrado />
         {desc(true)}
-        {prox && <CuentaRegresiva inicio={prox.inicio} ahora={ahora} />}
-        {vivo ? (
+        {/* Con el bloque en vivo en la página, la cuenta que se anuncia es la del bloque (no dos veces por minuto). */}
+        {prox && <CuentaRegresiva inicio={prox.inicio} ahora={ahora} anunciar={!datos.anclaEnVivo} />}
+        {vivo && (datos.anclaEnVivo || urlWeb(vivo.url)) ? (
           <div className="mk-bq-enc-botones" data-centro="">
             <a className="mk-bq-enc-boton" data-boton="lleno" href={datos.anclaEnVivo ? "#envivo" : vivo.url} {...(datos.anclaEnVivo ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
               {t.verVivo}

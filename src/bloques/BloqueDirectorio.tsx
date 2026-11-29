@@ -35,7 +35,7 @@ export function BloqueDirectorio({ version, datos, enlaces: _e, ejemplo, textos,
   useStyles("bloque-directorio", estilos());
   const v = versionDe("directorio", version);
   const t = conTextos(TEXTOS_DIRECTORIO, textos);
-  const tarjetas = (datos.tarjetas ?? []).slice(0, MAX);
+  const tarjetas = (Array.isArray(datos?.tarjetas) ? datos.tarjetas : []).filter((x): x is TarjetaDirectorio => !!x && typeof x === "object" && typeof x.titulo === "string").slice(0, MAX);
   if (tarjetas.length === 0) return null;
   return (
     <MarcoBloque {...marco} className={claseBloque(marco.className)} tipo="directorio" version={v} amplio>
@@ -43,7 +43,7 @@ export function BloqueDirectorio({ version, datos, enlaces: _e, ejemplo, textos,
         <EncabezadoSeccion etiqueta={t.etiqueta} titulo={t.titulo} />
         {ejemplo && <MarcaEjemplo texto={t.ejemplo} />}
         <ul className="mk-bq-dir">
-          {tarjetas.map((x) => {
+          {tarjetas.map((x, i) => {
             const cuerpo = (
               <>
                 {x.imagenUrl && <img src={x.imagenUrl} alt="" loading="lazy" />}
@@ -54,7 +54,7 @@ export function BloqueDirectorio({ version, datos, enlaces: _e, ejemplo, textos,
               </>
             );
             return (
-              <li key={x.tarjetaId}>
+              <li key={`${i}-${x.tarjetaId ?? ""}`}>
                 {esWeb(x.url) && !ejemplo ? (
                   <a className="mk-bq-dir-tarjeta" data-directorio-tarjeta="" data-tarjeta="" href={x.url} target="_blank" rel="noopener noreferrer">
                     {cuerpo}

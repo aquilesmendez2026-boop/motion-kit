@@ -3,6 +3,11 @@
 // contrato (src/diseno): lo que no está se descarta. Sin imágenes: lo importa una prueba en node.
 import { AJUSTES, BLOQUES, FIJOS, type Ajuste, type BloqueGuardado } from "../../src/diseno";
 import type { DisenoPagina } from "../../src/armazon/tipos";
+import { PALETAS, TEMAS } from "../../src/temas/datos";
+
+/** Un tema de página de la casa, o uno propio (`propio-…`, lo revisa validarTemaPropio en la demo). */
+const temaValido = (t: string | null): t is string => !!t && (TEMAS.some((x) => x.id === t && x.para.includes("pagina")) || /^propio-[a-z0-9-]{1,40}$/.test(t));
+const paletaValida = (p: string | null): p is string => !!p && PALETAS.some((x) => x.id === p);
 
 export type Ancho = "telefono" | "escritorio";
 
@@ -45,8 +50,10 @@ const ORDEN_CLAVES = ["version", ...AJUSTES_BLOQUE, "visible", "junto"];
 
 export function leerEstado(query: string): EstadoTaller {
   const p = new URLSearchParams(query);
-  const e: EstadoTaller = { tema: p.get("tema") || "clasico", ancho: p.get("ancho") === "telefono" ? "telefono" : "escritorio", cambios: {}, marca: {} };
-  if (p.get("paleta")) e.paleta = p.get("paleta")!;
+  const tema = p.get("tema");
+  const paleta = p.get("paleta");
+  const e: EstadoTaller = { tema: temaValido(tema) ? tema : "clasico", ancho: p.get("ancho") === "telefono" ? "telefono" : "escritorio", cambios: {}, marca: {} };
+  if (paletaValida(paleta)) e.paleta = paleta;
   if (p.get("b") && esTipo(p.get("b")!)) e.elegido = p.get("b")!;
   if (p.get("d")) e.d = p.get("d")!;
   for (const [k, v] of p) {

@@ -58,7 +58,7 @@ export function Articulo({ entrada, volver, textos, className, ...resto }: Artic
     <article {...resto} className={className ? `mk-art ${className}` : "mk-art"} data-articulo="">
       {volver && Como === "a" && (
         <a className="mk-art-volver" {...props}>
-          ← {t.volver}
+          <span aria-hidden="true">←</span> {t.volver}
         </a>
       )}
       <h1>{entrada.titulo}</h1>
@@ -66,10 +66,11 @@ export function Articulo({ entrada, volver, textos, className, ...resto }: Artic
       {entrada.resumen && <p className="mk-art-resumen">{entrada.resumen}</p>}
       {entrada.portadaUrl && <img className="mk-art-portada" src={entrada.portadaUrl} alt="" />}
       <div className="mk-art-cuerpo">
-        {(entrada.bloques ?? []).flatMap((b, i) => {
+        {(Array.isArray(entrada.bloques) ? entrada.bloques : []).flatMap((b, i) => {
+          if (!b || typeof b !== "object") return [];
           if (b.tipo === "texto" && typeof b.texto === "string")
             return b.texto
-              .split(/\n{2,}/)
+              .split(/(?:\r?\n){2,}/)
               .map((p) => p.trim())
               .filter(Boolean)
               .map((p, j) => (
@@ -80,7 +81,8 @@ export function Articulo({ entrada, volver, textos, className, ...resto }: Artic
           if (b.tipo === "imagen" && b.url)
             return [
               <figure key={i}>
-                <img src={b.url} alt={b.pie ?? ""} loading="lazy" />
+                {/* El pie ya lo dice el figcaption: alt vacío para no leerlo dos veces. */}
+                <img src={b.url} alt="" loading="lazy" />
                 {b.pie && <figcaption>{b.pie}</figcaption>}
               </figure>,
             ];
