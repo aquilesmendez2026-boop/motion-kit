@@ -16,8 +16,14 @@ El armazón de la página: con esto, la página pública entera sale de motion-k
     negocio y de cada bloque, y las URL.
 - **Responsiva:** todo mide el ancho de la página. Bajo 40rem, la barra lleva **un menú que se abre** con las secciones
   (es nuevo), los bloques «junto» se apilan y el botón fijo queda abajo.
-- **Se ve igual que la página del front,** comparada por partes (la barra, cada bloque y el pie) con los 29 diseños de
-  dev.
+- **Se ve igual que la página del front,** comparada por partes (la barra, cada bloque y el pie) en una muestra de 6
+  diseños de dev con temas y bloques distintos. Los 29 diseños pasan por la vitrina (sin desbordes, 44 px y AA).
+- **Como el front, aunque el diseño venga raro:** el encabezado sale siempre y primero, un tipo repetido sale una vez y
+  una entrada `undefined` en `bloques` no se dibuja. Con `pantallaCompleta`, la página llena la pantalla.
+- **`precargarPagina(diseno, { bloques, negocio })`** baja solo los bloques que se van a dibujar.
+- **`atributosBarra` y `atributosPie`:** los atributos de soporte del panel llegan a la barra y al pie.
+- **El contrato de diseño trae la carta según el look** (`carta`: estilos, `sinFotos`, `conFotos`), para que el
+  backend arme la carta acorde al tema al crear una página.
 - **Diferencias a propósito:**
   - el menú del teléfono;
   - 44 px de toque en la barra, el pie y su correo;
@@ -31,8 +37,7 @@ El armazón de la página: con esto, la página pública entera sale de motion-k
   de ubicación al cargar.
 - **La vitrina `#armazon`** tiene los 29 diseños, más los casos largo y vacío y uno con relato. Su prueba es
   `verificar-armazon`.
-- **Peso:** una página entera pesa 13,9 KB al cargar, casi todo el marco, que igual pide el primer bloque. Tope de
-  `armazon`: 15,6.
+- **Peso:** una página entera pesa 16,4 KB al cargar, sin los bloques, que bajan aparte. Tope de `armazon`: 18,3.
 
 ## 0.17.0 (28-11-2026)
 

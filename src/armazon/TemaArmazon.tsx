@@ -68,10 +68,12 @@ export interface TemaArmazonProps extends Omit<HTMLAttributes<HTMLElement>, "chi
   ref?: Ref<HTMLElement>;
   /** No cargar la letra del tema (quien usa la página la carga por su cuenta). */
   sinLetras?: boolean;
+  /** La página pública: llena al menos la pantalla (así no asoma el fondo del body bajo el pie). */
+  pantallaCompleta?: boolean;
   children: ReactNode;
 }
 
-export function TemaArmazon({ estilo, colores, marca, sinLetras = false, className, style, children, ...resto }: TemaArmazonProps) {
+export function TemaArmazon({ estilo, colores, marca, sinLetras = false, pantallaCompleta = false, className, style, children, ...resto }: TemaArmazonProps) {
   useStyles("armazon-tema", estilosTemaArmazon());
   const { tema, paleta } = estilo;
   useEffect(() => {
@@ -89,6 +91,7 @@ export function TemaArmazon({ estilo, colores, marca, sinLetras = false, classNa
       data-base={colores ? "" : undefined}
       data-botones={marca?.botones}
       data-estilo={tema.letra && tema.forma ? "" : undefined}
+      data-pantalla-completa={pantallaCompleta ? "" : undefined}
       style={{ ...vars, containerType: "inline-size", ...style }}
     >
       {children}

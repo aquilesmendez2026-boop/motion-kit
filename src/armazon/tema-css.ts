@@ -9,6 +9,7 @@ let css: string | undefined;
 export const estilosTemaArmazon = () =>
   (css ??= `
 .mk-armazon{container-type:inline-size;box-sizing:border-box;min-height:100%;background:${FONDO};color:${TEXTO};font-family:var(--mk-fuente-texto);line-height:1.5;-webkit-font-smoothing:antialiased}
+.mk-armazon[data-pantalla-completa]{min-height:100vh;min-height:100dvh}
 .mk-armazon[data-estilo] :is(h1,h2,h3){text-transform:var(--mk-titulo-mayusculas);letter-spacing:var(--mk-titulo-espaciado);font-weight:var(--mk-titulo-peso);text-shadow:var(--mk-titulo-brillo)}
 .mk-armazon[data-botones=dura] [data-boton]{box-shadow:inset 0 0 0 2px ${TEXTO},.22em .22em 0 ${TEXTO};transition:transform .18s cubic-bezier(.2,.8,.2,1)}
 .mk-armazon[data-botones=dura] [data-boton]:active{transform:translate(.12em,.12em)}

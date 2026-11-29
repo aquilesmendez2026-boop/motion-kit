@@ -42,8 +42,11 @@ export interface PaginaProps extends Omit<HTMLAttributes<HTMLElement>, "children
   /** A dónde lleva cada destacado (su lista de precios). */
   enlaceLista?: (listaId: string) => Enlace | undefined;
   sello?: { sinMarca?: boolean; contacto?: string | null };
-  /** La barra queda fija arriba (la página pública); en la vista previa del panel, no. */
+  /** La página pública: la barra queda fija arriba y la página llena la pantalla; en la vista previa del panel, no. */
   pantallaCompleta?: boolean;
+  /** Atributos sueltos para la barra y el pie (por ejemplo, los `data-soporte-*` del panel). */
+  atributosBarra?: Record<string, string | undefined>;
+  atributosPie?: Record<string, string | undefined>;
   /** Solo en el editor del panel: la descripción del encabezado se escribe tocándola. */
   alEditarDescripcion?: (texto: string) => void;
   /** Se cerró el aviso: quien usa la página decide si lo recuerda. */
@@ -53,12 +56,13 @@ export interface PaginaProps extends Omit<HTMLAttributes<HTMLElement>, "children
   urlArchivos?: string;
 }
 
-/** Deja listo lo que la página va a dibujar (sus bloques y, si se pide, «lo más pedido»). Nunca rechaza: dice qué no bajó. */
+/** Deja listo lo que la página va a dibujar (sus bloques y, si se pide, «lo más pedido»). Nunca rechaza: dice qué no bajó.
+ * Con `bloques` y `negocio` baja solo los bloques que se van a dibujar (los mismos que filtra `Pagina`). */
 export async function precargarPagina(
   diseno: Pick<DisenoPagina, "bloques" | "motionkit" | "partitura">,
-  { cargar, loMasPedido = false, cargarRelatos = cargarRelatosMk, cargarEncabezado = cargarEncabezadoMk }: { cargar?: (tipo: string) => Promise<unknown>; loMasPedido?: boolean; cargarRelatos?: () => Promise<unknown>; cargarEncabezado?: () => Promise<unknown> } = {},
+  { cargar, loMasPedido = false, cargarRelatos = cargarRelatosMk, cargarEncabezado = cargarEncabezadoMk, bloques, negocio }: { cargar?: (tipo: string) => Promise<unknown>; loMasPedido?: boolean; cargarRelatos?: () => Promise<unknown>; cargarEncabezado?: () => Promise<unknown>; bloques?: BloquesPagina; negocio?: NegocioPagina } = {},
 ): Promise<string[]> {
-  const tipos = diseno.bloques.filter((b) => b.visible).map((b) => b.tipo as string);
+  const tipos = (bloques && negocio ? bloquesVisibles(diseno, bloques, negocio) : diseno.bloques.filter((b) => b.visible)).map((b) => b.tipo as string);
   const nada = () => undefined;
   const [fallaron] = await Promise.all([
     precargarBloques(tipos, cargar),
@@ -87,14 +91,14 @@ function usePausa(raiz: React.RefObject<HTMLElement | null>) {
   });
 }
 
-export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, destacados = [], enlaceLista, sello = {}, pantallaCompleta = false, alEditarDescripcion, alCerrarAviso, sinLetras, urlArchivos, ...resto }: PaginaProps) {
+export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, destacados = [], enlaceLista, sello = {}, pantallaCompleta = false, atributosBarra, atributosPie, alEditarDescripcion, alCerrarAviso, sinLetras, urlArchivos, ...resto }: PaginaProps) {
   useStyles("armazon-pagina", estilos());
   const raiz = useRef<HTMLElement>(null);
   usePausa(raiz);
   const lista = bloquesVisibles(diseno, bloques, negocio);
   const barra = datosBarra({ negocio, lista, enlaces });
   const acciones = accionesEncabezado({ negocio, lista, reservar: barra.reservar });
-  const banda = bandaPortada(negocio, { pedidos: Boolean(bloques.pedidos), reservar: Boolean(barra.reservar) });
+  const banda = bandaPortada(negocio, { pedidos: bloques.pedidos != null, reservar: Boolean(barra.reservar) });
   const fijo = botonFijo(diseno.marca?.botonFijo, barra);
   const aire = diseno.marca?.aire ?? "normal";
   const avisos = diseno.bloques.find((x) => x.tipo === "avisos" && x.visible);
@@ -131,9 +135,9 @@ export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, de
   );
 
   return (
-    <TemaArmazon {...resto} ref={raiz} estilo={estilo} colores={diseno.colores} marca={diseno.marca} sinLetras={sinLetras} data-con-boton-fijo={fijo ? "" : undefined}>
-      {avisos && bloques.avisos && <Bloque {...({ tipo: "avisos", version: avisos.version, ...bloques.avisos, alCerrar: alCerrarAviso } as unknown as BloqueProps)} />}
-      <BarraPagina nombre={negocio.nombre} logoUrl={negocio.logoUrl} enlaces={barra.enlaces} destacado={barra.destacado} cuenta={enlaces.cuenta} fija={pantallaCompleta} />
+    <TemaArmazon {...resto} ref={raiz} estilo={estilo} colores={diseno.colores} marca={diseno.marca} sinLetras={sinLetras} pantallaCompleta={pantallaCompleta} data-con-boton-fijo={fijo ? "" : undefined}>
+      {avisos && bloques.avisos != null && <Bloque {...({ tipo: "avisos", version: avisos.version, ...bloques.avisos, alCerrar: alCerrarAviso } as unknown as BloqueProps)} />}
+      <BarraPagina nombre={negocio.nombre} logoUrl={negocio.logoUrl} enlaces={barra.enlaces} destacado={barra.destacado} cuenta={enlaces.cuenta} fija={pantallaCompleta} {...atributosBarra} />
       <ConRelatos receta={diseno.motionkit} semilla={negocio.slug}>
       {filas.map((fila) => {
         const bloquesFila = fila.map(({ b, props }) => (
@@ -165,7 +169,7 @@ export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, de
         );
       })}
       </ConRelatos>
-      <SelloPagina registro={enlaces.registro} privacidad={enlaces.privacidad} seguridad={enlaces.seguridad} terminos={enlaces.terminos} sinMarca={sello.sinMarca} contacto={sello.contacto} negocio={negocio.nombre} />
+      <SelloPagina registro={enlaces.registro} privacidad={enlaces.privacidad} seguridad={enlaces.seguridad} terminos={enlaces.terminos} sinMarca={sello.sinMarca} contacto={sello.contacto} negocio={negocio.nombre} {...atributosPie} />
       {fijo && <BotonFijo accion={fijo} />}
     </TemaArmazon>
   );

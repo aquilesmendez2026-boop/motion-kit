@@ -47,7 +47,7 @@ if (!solo || solo === "barra") {
     revisar((await boton.getAttribute("aria-expanded")) === "false" && foco, "teléfono: Escape cierra el menú y el foco vuelve al botón");
     await boton.click();
     await pagina.locator("[data-barra] [data-menu] a").first().click();
-    revisar((await boton.getAttribute("aria-expanded")) === "false" && /#/.test(pagina.url()), `teléfono: elegir una sección cierra el menú y lleva a ella (${pagina.url().split("#").pop()})`);
+    revisar((await boton.getAttribute("aria-expanded")) === "false" && /#precios$/.test(pagina.url()), `teléfono: elegir una sección cierra el menú y lleva a ella (${pagina.url().split("#").pop()})`);
     await boton.click();
     await pagina.mouse.click(200, 700);
     revisar((await boton.getAttribute("aria-expanded")) === "false", "teléfono: tocar afuera cierra el menú");

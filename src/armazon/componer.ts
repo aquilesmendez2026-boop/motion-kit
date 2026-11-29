@@ -17,6 +17,14 @@ export const TEXTO_ENLACE: Partial<Record<TipoBloque, string>> = {
   clases: "Clases", calendario: "Calendario", cotizaciones: "Cotizar",
 };
 
+/** El nombre de cada sección (el de SOPORTE_BLOQUES del front), para el «Menú a tu medida» sin texto. */
+export const NOMBRES: Record<TipoBloque, string> = {
+  encabezado: "Portada", precios: "Precios", contacto: "Contacto", ubicacion: "Ubicación", agenda: "Agenda", sellos: "Tarjeta de sellos",
+  pedidos: "Pedidos", buzon: "Buzón", encuestas: "Encuesta", resenas: "Reseñas", sorteos: "Sorteo", eventos: "Eventos",
+  novedades: "Novedades", enlaces: "Enlaces", episodios: "Episodios", galeria: "Galería", secciones: "Secciones extra",
+  clases: "Horario de clases", cotizaciones: "Pedir presupuesto", calendario: "Calendario", avisos: "Avisos", cinta: "Cinta",
+};
+
 /** Una URL ya armada como `href`, y si va en otra pestaña. */
 export const hrefDe = (e: Enlace | undefined): { href: string; externo?: boolean } | undefined =>
   !e ? undefined : typeof e === "string" ? { href: e } : { href: e.href, ...(e.nuevaPestana ? { externo: true } : {}) };
@@ -25,16 +33,22 @@ export const hrefDe = (e: Enlace | undefined): { href: string; externo?: boolean
 export function tieneDatos(tipo: string, bloques: BloquesPagina, negocio: NegocioPagina): boolean {
   if (tipo === "encabezado") return true;
   if (tipo === "avisos") return false;
-  if (Object.prototype.hasOwnProperty.call(bloques, tipo)) return true;
+  if ((bloques as Record<string, unknown>)[tipo] != null) return true;
   if (tipo === "cinta") return Boolean(negocio.lema);
   if (tipo === "contacto") return enlacesDeContacto(negocio.contacto).length > 0;
   if (tipo === "ubicacion") return Boolean(negocio.direccion || negocio.horario || esLinkResenaGoogle(negocio.resenaGoogle));
   return false;
 }
 
-/** Los bloques que se dibujan, en orden y con su versión normalizada (sin avisos, que va arriba de la barra). */
+/** Los bloques que se dibujan, en orden y con su versión normalizada (sin avisos, que va arriba de la barra). Como en el
+ * front, el encabezado sale siempre y primero (aunque falte o venga escondido; FIJOS.arriba) y un tipo repetido sale una vez. */
 export function bloquesVisibles(diseno: { bloques: BloqueGuardado[] }, bloques: BloquesPagina, negocio: NegocioPagina): BloqueGuardado[] {
-  return diseno.bloques
+  const vistos = new Set<string>();
+  const unicos = diseno.bloques.filter((x) => !vistos.has(x.tipo) && Boolean(vistos.add(x.tipo)));
+  const propio = unicos.find((x) => x.tipo === "encabezado");
+  const encabezado = { ...(propio ?? { tipo: "encabezado", version: versionDe("encabezado", undefined) }), visible: true } as BloqueGuardado;
+  const conEncabezado = [encabezado, ...unicos.filter((x) => x.tipo !== "encabezado")];
+  return conEncabezado
     .filter((x) => x.visible && Object.prototype.hasOwnProperty.call(BLOQUES, x.tipo) && tieneDatos(x.tipo, bloques, negocio))
     .map((x) => ({ ...x, version: versionDe(x.tipo, x.version) }));
 }
@@ -72,7 +86,7 @@ const canalDe = (negocio: NegocioPagina) => {
 /** La barra: los enlaces a las secciones (o el «Menú a tu medida») y un solo botón destacado (reservar, pedir o WhatsApp). */
 export function datosBarra({ negocio, lista, enlaces, base = "" }: { negocio: NegocioPagina; lista: BloqueGuardado[]; enlaces: EnlacesPagina; base?: string }): { enlaces: EnlaceBarra[]; destacado?: Accion; reservar?: Accion; pedir?: Accion; whatsapp?: Accion } {
   const dibujados = new Set(lista.map((x) => x.tipo as string));
-  const nombre = (tipo: string) => TEXTO_ENLACE[tipo as TipoBloque] ?? tipo;
+  const nombre = (tipo: string) => TEXTO_ENLACE[tipo as TipoBloque] ?? NOMBRES[tipo as TipoBloque] ?? tipo;
   const deLaBarra: EnlaceBarra[] = negocio.menu
     ? negocio.menu.flatMap((m): EnlaceBarra[] => {
         if (m.seccion !== undefined) return dibujados.has(m.seccion) ? [{ texto: m.texto || nombre(m.seccion), href: `${base}#${m.seccion}` }] : [];
