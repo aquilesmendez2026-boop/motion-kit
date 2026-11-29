@@ -1,5 +1,15 @@
 # Cambios
 
+## 0.29.0 (29-11-2026)
+
+Alineación con el front, tanda 2: las piezas del Estudio (plan: `docs/superpowers/plans/2026-11-29-alineacion.md`).
+
+- `Seccion` suma `densa`; `Campo` y `Selector` suman `tamano: "chico"` (44 px con el dedo); `Selector` pasa su `id`.
+- `BotonPanel` suma `tamano: "icono"` y `tono: "fantasma"`, y marca `aria-pressed`.
+- `Pastilla` suma el tono `azul`; `TONOS_OSCURO` y `TEXTO_TONO_OSCURO` (AA sobre oscuro).
+- **El tema «lamente» trae su oscuro completo:** acento, sobre el acento y cartel, y `oscuroDetalle` (campo nuevo de
+  `Tema`: bien, mal, aviso, cielo, foco y estados). `--mk-estado-azul` se suma a `VARIABLES_TODAS`.
+
 ## 0.28.0 (29-11-2026)
 
 Alineación con el front, tanda 1 (plan: `docs/superpowers/plans/2026-11-29-alineacion.md`).

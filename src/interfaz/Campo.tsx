@@ -13,6 +13,8 @@ export interface CampoProps {
   /** Un id propio para el control (si se enfoca desde afuera con `getElementById`); único en la página. La ayuda y el
    * error usan `<id>-ayuda` y `<id>-error`. Sin él (o vacío), uno único. */
   id?: string;
+  /** «chico», para el inspector del Estudio: letra y alto menores (con el dedo, sigue en 44 px). */
+  tamano?: "normal" | "chico";
   /** El control, con lo que necesita para ser accesible. */
   children: (a11y: { id: string; "aria-invalid": boolean; "aria-describedby"?: string }) => ReactNode;
 }
@@ -26,7 +28,7 @@ const CONTROL = "input:not([type=checkbox]):not([type=radio]),textarea,select";
 const C = (x = "") => `.mk-campo :is(${CONTROL})${x},:is(${CONTROL}).mk-control${x}`;
 const T = "var(--mk-texto,#1C1A22)";
 let css: string | undefined;
-const estilos = () =>
+export const estilosCampo = () =>
   (css ??= `
 .mk-campo{display:grid;gap:6px}
 .mk-campo-etiqueta{font-weight:600}
@@ -42,6 +44,10 @@ ${C(":focus-visible")}{outline:2px solid transparent;border-color:${T};backgroun
 ${C("[aria-invalid=true]")}{border-color:${c("mal")};box-shadow:var(--mk-campo-error,3px 3px 0 color-mix(in srgb,${c("mal")} 45%,transparent))}
 ${C(":disabled")}{border-style:dashed;background-color:color-mix(in srgb,var(--mk-fondo,#FAF7F2) 70%,var(--mk-borde,#E7E1D8));color:var(--mk-suave,#5E5A68);cursor:not-allowed;box-shadow:none}
 .mk-campo input:is([type=checkbox],[type=radio]),input.mk-control:is([type=checkbox],[type=radio]){accent-color:var(--mk-acento,#9333ea);width:1.05rem;height:1.05rem}
+.mk-campo[data-tamano=chico]{gap:4px;font-size:.875rem}
+.mk-campo[data-tamano=chico] :is(input:not([type=checkbox]):not([type=radio]),select){min-height:2.25rem}
+.mk-campo[data-tamano=chico] textarea{min-height:4rem}
+@media (pointer:coarse){.mk-campo[data-tamano=chico] :is(input:not([type=checkbox]):not([type=radio]),select){min-height:44px}}
 @media (prefers-reduced-motion:reduce){${C()}{transition:none}${C(":focus-visible")}{transform:none}}`);
 
 /**
@@ -53,10 +59,10 @@ ${C(":disabled")}{border-style:dashed;background-color:color-mix(in srgb,var(--m
  * - No pone relleno ni letra (los pone quien lo usa, como el Input de Chakra).
  */
 export function useEstilosControl(): void {
-  useStyles("campo", estilos());
+  useStyles("campo", estilosCampo());
 }
 
-export function Campo({ etiqueta, ayuda, error, className, id: idPropio, children }: CampoProps) {
+export function Campo({ etiqueta, ayuda, error, className, id: idPropio, tamano, children }: CampoProps) {
   useEstilosControl();
   const idUnico = useId();
   const id = idPropio || idUnico;
@@ -73,7 +79,7 @@ export function Campo({ etiqueta, ayuda, error, className, id: idPropio, childre
   }, [error, reducido]);
   const describe = [ayuda ? `${id}-ayuda` : "", error ? `${id}-error` : ""].filter(Boolean).join(" ");
   return (
-    <div className={`mk-campo${className ? ` ${className}` : ""}`}>
+    <div className={`mk-campo${className ? ` ${className}` : ""}`} data-tamano={tamano === "chico" ? "chico" : undefined}>
       <label htmlFor={id} className="mk-campo-etiqueta">{etiqueta}</label>
       {children({ id, "aria-invalid": Boolean(error), "aria-describedby": describe || undefined })}
       {ayuda && <p id={`${id}-ayuda`} className="mk-campo-ayuda">{ayuda}</p>}

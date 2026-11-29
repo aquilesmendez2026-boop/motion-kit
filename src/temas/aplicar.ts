@@ -11,7 +11,7 @@ const LETRAS = ["fuenteTexto", "fuenteTitulo", "fuenteCartel"] as const;
 /** Lo que un tema de la página dice de sus títulos (TemaPagina del front). */
 const TITULO = ["--mk-titulo-peso", "--mk-titulo-espaciado", "--mk-titulo-mayusculas", "--mk-titulo-brillo"];
 /** Las variables de detalle que usa algún tema (por ejemplo `--mk-campo-foco`). */
-const DETALLES = [...new Set(TEMAS.flatMap((t) => [...Object.keys(t.detalle ?? {}), ...Object.keys(t.panel?.detalle ?? {})]))].sort();
+const DETALLES = [...new Set(TEMAS.flatMap((t) => [...Object.keys(t.detalle ?? {}), ...Object.keys(t.panel?.detalle ?? {}), ...Object.keys(t.oscuroDetalle ?? {})]))].sort();
 
 /** Todas las variables que declara un tema, en orden. */
 export const VARIABLES_TEMA: string[] = [

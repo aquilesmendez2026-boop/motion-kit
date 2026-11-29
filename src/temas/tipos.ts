@@ -71,6 +71,8 @@ export interface Tema extends Lado {
   panel?: Lado;
   /** Los colores en modo oscuro, si el tema lo tiene (hoy, «lamente» del panel). */
   oscuro?: Partial<Colores>;
+  /** Las variables de detalle del modo oscuro (bien, mal, aviso, los estados…), sin el `--mk-` (desde el 29-11). */
+  oscuroDetalle?: Record<string, string>;
 }
 
 export interface Paleta {

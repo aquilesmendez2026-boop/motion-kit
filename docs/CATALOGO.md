@@ -1573,6 +1573,21 @@ cada bloque. Es donde se miran las versiones nuevas (diseño: `docs/superpowers/
   `demo/datos-muestra.ts`, compartidos con `#armazon`.
 - **Su prueba visual:** `verificar-taller` (partes `escritorio` y `telefono`).
 
+## Piezas del Estudio (29-11-2026)
+
+Lo que pedía el análisis de la fase 5 (`cerebro-aquiles/lamente/ANALISIS_2026-11-28_estudio-fase5.md`, sección 5), en
+`motion-kit/interfaz`:
+
+- `Seccion` con `densa`: menos aire, sin sombra y el título chico, para el inspector.
+- `Campo` y `Selector` con `tamano="chico"` (con el dedo, el control sigue en 44 px). `Selector` pasa su `id`.
+- `BotonPanel` con `tamano="icono"` (44 × 44, lleva `aria-label`) y `tono="fantasma"`. Con `aria-pressed`, el presionado
+  se marca con el acento.
+- `Pastilla` con el tono `azul`. `TONOS_OSCURO` y `TEXTO_TONO_OSCURO`: los mismos tonos sobre oscuro, todos AA.
+- **El oscuro de «lamente» es completo:** los 7 colores (el acento pasa a `#C084FC`, con su tinta oscura), el cartel y
+  `oscuroDetalle` (bien, mal, aviso, el cielo, el foco del campo y los estados). `variablesDe(tema, { oscuro: true })`
+  los pone. Para que la vista previa no herede el tema del Estudio, `variablesDe(tema, { cortar: VARIABLES_TODAS })`
+  (`motion-kit/variables`).
+
 ## Piezas sueltas de la página (29-11-2026)
 
 `motion-kit/piezas-pagina` (4,7 KB al cargar): lo que el front usaba suelto de sus bloques, sin traer los 22 bloques.

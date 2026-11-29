@@ -1373,7 +1373,25 @@ export const TEMAS: Tema[] = [
       "superficie": "#1E1B26",
       "texto": "#F2EFF7",
       "suave": "#B3AEBD",
-      "borde": "#2E2A38"
+      "borde": "#2E2A38",
+      "acento": "#C084FC",
+      "sobreAcento": "#14121A",
+      "cartel": "#ffc83d"
+    },
+    "oscuroDetalle": {
+      "sobre-sol": "#10223f",
+      "bien": "#4ade80",
+      "mal": "#f87171",
+      "aviso": "#fbbf24",
+      "cielo": "#2a2636",
+      "campo-foco": "4px 4px 0 #c084fc",
+      "estado-texto": "#F2EFF7",
+      "estado-verde": "#1d4a31",
+      "estado-gris": "#34313d",
+      "estado-naranjo": "#5a3517",
+      "estado-morado": "#3e2a6b",
+      "estado-rojo": "#5c2121",
+      "estado-azul": "#1c3a63"
     }
   }
 ];

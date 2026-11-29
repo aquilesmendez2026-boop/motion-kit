@@ -10,7 +10,7 @@ import { TEMAS, variablesDeTema } from "../src/entradas/temas";
 const PIEZAS = ["IconoCaja", "BotonPanel", "Pastilla", "CabezaSeccion", "Seccion", "GrillaTarjetas", "TarjetaFila", "Selector", "BarraLateral"];
 
 test("piezas del panel: cada estado se lee con contraste AA en «lamente»", () => {
-  assert.deepEqual(Object.keys(TONOS).sort(), ["gris", "morado", "naranjo", "rojo", "verde"]);
+  assert.deepEqual(Object.keys(TONOS).sort(), ["azul", "gris", "morado", "naranjo", "rojo", "verde"]);
   for (const [tono, fondo] of Object.entries(TONOS)) {
     assert.ok(contraste(fondo, TEXTO_TONO) >= 4.5, `${tono}: contraste ${contraste(fondo, TEXTO_TONO).toFixed(2)}`);
     assert.equal(colorDeTono(tono as keyof typeof TONOS).fondo, `var(--mk-estado-${tono},${fondo})`);

@@ -11,14 +11,18 @@ export interface SelectorProps extends Omit<SelectHTMLAttributes<HTMLSelectEleme
   etiqueta: ReactNode;
   ayuda?: ReactNode;
   error?: string;
+  /** Un id propio para el `select` (y su etiqueta); sin él, uno único. */
+  id?: string;
+  /** «chico», para el inspector del Estudio. */
+  tamano?: "normal" | "chico";
   /** Las opciones (`<option>`). */
   children: ReactNode;
 }
 
-export function Selector({ etiqueta, ayuda, error, className, children, ...resto }: SelectorProps) {
+export function Selector({ etiqueta, ayuda, error, className, id, tamano, children, ...resto }: SelectorProps) {
   useStyles("selector", estilos());
   return (
-    <Campo etiqueta={etiqueta} ayuda={ayuda} error={error} className={className}>
+    <Campo etiqueta={etiqueta} ayuda={ayuda} error={error} className={className} id={id} tamano={tamano}>
       {(a11y) => (
         <select {...resto} {...a11y} className="mk-selector">
           {children}

@@ -27,7 +27,7 @@ export const VARIABLES_TODAS: readonly string[] = [
   "--mk-levantar", "--mk-mal", "--mk-mantel", "--mk-pildora", "--mk-poste", "--mk-pulso", "--mk-radio-foto", "--mk-radio-icono",
   "--mk-radio-icono-chico", "--mk-sobre-sol", "--mk-sombra-chica", "--mk-sombra-hundida", "--mk-sombra-mini", "--mk-sombra-pasar",
   // De las piezas del panel que nadie pone en un tema.
-  "--mk-bien", "--mk-aviso", "--mk-estado-texto", "--mk-estado-gris", "--mk-estado-morado", "--mk-estado-naranjo", "--mk-estado-rojo", "--mk-estado-verde",
+  "--mk-bien", "--mk-aviso", "--mk-estado-texto", "--mk-estado-gris", "--mk-estado-morado", "--mk-estado-naranjo", "--mk-estado-rojo", "--mk-estado-verde", "--mk-estado-azul",
   // De la página.
   "--mk-esquina", "--mk-esquina-redonda", "--mk-acento-texto",
 ];
@@ -62,5 +62,6 @@ export function variablesDe(tema: Tema, { para, paleta, oscuro = false, cortar =
     out["--mk-ritmo-fuerza"] = String(RITMOS[l.ritmo].fuerza);
   }
   for (const [d, v] of Object.entries(l.detalle ?? {})) out[`--mk-${d}`] = v;
+  if (oscuro) for (const [d, v] of Object.entries(tema.oscuroDetalle ?? {})) out[`--mk-${d}`] = v;
   return out;
 }

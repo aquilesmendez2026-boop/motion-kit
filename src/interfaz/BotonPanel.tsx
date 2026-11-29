@@ -5,14 +5,16 @@ import { forwardRef, type ButtonHTMLAttributes } from "react";
 import { useStyles } from "../utils/styles";
 
 export interface BotonPanelProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  tamano?: "grande" | "chico";
-  /** En el chico: `principal` (amarillo de cartel) o `peligro` (rojo). */
-  tono?: "principal" | "peligro";
+  /** «icono»: cuadrado de 44 px, para una herramienta del Estudio (lleva `aria-label`). */
+  tamano?: "grande" | "chico" | "icono";
+  /** En el chico o el de ícono: `principal` (amarillo de cartel), `peligro` (rojo) o `fantasma` (sin fondo ni sombra).
+   * Con `aria-pressed`, el presionado se marca con el acento. */
+  tono?: "principal" | "peligro" | "fantasma";
 }
 
 const T = "var(--mk-texto,#1C1A22)";
 let css: string | undefined;
-const estilos = () =>
+export const estilosBotonPanel = () =>
   (css ??= `
 .mk-bp{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:44px;cursor:pointer;text-decoration:none;border:var(--mk-trazo,2.5px solid ${T});transition:transform 120ms ease-out}
 .mk-bp:is(:focus-visible,:has(:focus-visible)){outline:3px solid var(--mk-acento,#9333ea);outline-offset:2px}
@@ -26,6 +28,12 @@ const estilos = () =>
 .mk-bp[data-tono=principal]{background:var(--mk-cartel,#ffc83d);color:var(--mk-sobre-sol,var(--mk-texto,#10223f))}
 .mk-bp[data-tono=principal]:hover:not(:disabled):not([aria-disabled=true]){background:var(--mk-cartel,#ffc83d)}
 .mk-bp[data-tono=peligro]{border-color:var(--mk-mal,#b42318);color:var(--mk-mal,#b42318)}
+.mk-bp[data-tamano=icono]{min-width:44px;width:44px;padding:0;font:inherit;font-weight:700;background:var(--mk-superficie,#fff);color:${T};border-radius:var(--mk-radio-boton,10px)}
+.mk-bp[data-tamano=icono]:active:not(:disabled):not([aria-disabled=true]){transform:translateY(1px)}
+.mk-bp[data-tono=fantasma]{background:transparent;color:${T};border-color:var(--mk-fantasma-borde,color-mix(in srgb,${T} 28%,transparent));box-shadow:none}
+.mk-bp[data-tono=fantasma]:hover:not(:disabled):not([aria-disabled=true]){background:color-mix(in srgb,${T} 8%,transparent)}
+.mk-bp[aria-pressed=true]{background:var(--mk-acento,#9333ea);color:var(--mk-sobre-acento,#fff);border-color:var(--mk-acento,#9333ea)}
+.mk-bp[aria-pressed=true]:hover:not(:disabled):not([aria-disabled=true]){background:var(--mk-acento,#9333ea)}
 @media (prefers-reduced-motion:reduce){.mk-bp{transition:none}.mk-bp:is(:hover,:active){transform:none!important}}`);
 
 /**
@@ -37,7 +45,7 @@ const estilos = () =>
  * Una etiqueta que envuelve su casilla muestra el foco de la casilla.
  */
 export function useEstilosBotonPanel(): void {
-  useStyles("boton-panel", estilos());
+  useStyles("boton-panel", estilosBotonPanel());
 }
 
 export const BotonPanel = /* @__PURE__ */ forwardRef<HTMLButtonElement, BotonPanelProps>(function BotonPanel({ tamano = "grande", tono, type = "button", className, children, ...resto }, ref) {
