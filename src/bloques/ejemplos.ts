@@ -86,7 +86,13 @@ export const EJEMPLOS: Record<string, { datos: Record<string, unknown>; enlaces?
   secciones: { datos: { secciones: [{ seccionId: "s1", titulo: "Preguntas frecuentes", tipo: "texto", texto: "Abrimos todos los días de 8 a 20. Tenemos opciones sin lactosa." }] } },
   // Tanda 5.
   precios: {
-    datos: { listas: [{ listaId: "cafes", titulo: "Cafés", formato: "lista" }, { listaId: "tortas", titulo: "Tortas", formato: "lista" }] },
+    // Con la lista completa (`completa`), para «cartel»; las demás versiones solo leen el título y el formato.
+    datos: {
+      listas: [
+        { listaId: "cafes", titulo: "Cafés", formato: "lista", completa: { formato: "lista", titulo: "Cafés", orden: 0, activa: true, animacion: "aparecer", icono: "cafe", iconoTitulo: "cafe", grupos: [{ nombre: "Calientes", items: [{ nombre: "Espresso", precio: "$2.200" }, { nombre: "Capuchino", precio: "$3.200" }, { nombre: "Latte de avena", precio: "$3.500", agotado: true }] }, { nombre: "Fríos", items: [{ nombre: "Cold brew", precio: "$3.400" }, { nombre: "Té helado", precio: "$2.900" }] }] } },
+        { listaId: "tortas", titulo: "Tortas", formato: "tabla", completa: { formato: "tabla", titulo: "Tortas", orden: 1, activa: true, animacion: "ninguna", icono: "torta", iconoTitulo: "torta", columnas: ["Trozo", "Entera"], filas: [{ nombre: "Zanahoria", celdas: ["$3.800", "$28.000"] }, { nombre: "Mil hojas", celdas: ["$4.200", "$32.000"] }] } },
+      ],
+    },
     enlaces: { precios: "/demo/precios", lista: (id: string) => `/demo/precios/${id}` },
   },
   // Tanda 6.

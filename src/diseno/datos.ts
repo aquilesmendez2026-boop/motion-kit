@@ -26,7 +26,8 @@ export const BLOQUES = {
     "carta",
     "destacada",
     "iconos",
-    "viva"
+    "viva",
+    "cartel"
   ],
   "contacto": [
     "botones",
