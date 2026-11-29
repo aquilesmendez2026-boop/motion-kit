@@ -39,6 +39,9 @@ Librería propia de efectos y animaciones para React, y estudio de encabezados p
 - `motion-kit/carta`: la carta de cada lista de precios (`PreciosLista`, `CartaConEstilo`, `FichaProducto`,
   `LoMasPedido`); vitrina `#carta-precios`, parte `carta` de `verificar-bloques`. `motion-kit/variables`: `variablesDe`,
   las `--mk-*` de un tema sin los datos de motion-kit.
+- `motion-kit/piezas-pagina`: las piezas sueltas de la página (`ConVida`, `TarjetaSellos`, `EncabezadoSeccion`, el antes y
+  después, las fechas, `esLinkResenaGoogle`, `EncabezadoDelEquipo` suelto). `motion-kit/formulario`: las piezas de
+  formulario de las páginas internas; vitrina `#formulario`, prueba visual `verificar-formulario`.
 - `motion-kit/armazon-interna`: lo de alrededor de una página interna (`PaginaInterna`, `TemaArmazon`, `BarraPagina`,
   `SelloPagina`), liviano; vitrina `#armazon?interna`, parte `interna` de `verificar-armazon`.
 - `motion-kit/armazon`: la página pública entera (`Pagina`, `precargarPagina`) a partir del diseño y los datos; su
@@ -66,5 +69,5 @@ Librería propia de efectos y animaciones para React, y estudio de encabezados p
 - `motion-kit/comic`: el cómic del panel (la mano, globos, carteles, `Guia`, `useCelebrar`). Ver «Guardar y cómic del
   panel» en `docs/CATALOGO.md`; su prueba visual es `verificar-comic` (con `#comic` y `#panel-piezas`). El panel
   vivo (`#panel`, todas las secciones) se prueba con `node scripts/verificar-panel.mjs vivo`.
-- Pruebas visuales: `node scripts/verificar-<efectos|piezas|estilos|encabezados|escena|lamente|relatos|biblioteca|pelicula|momentos|momentos2|momentos3|momentos4|fotos|dedo|director|luz|hilos|panel|comic|growshop|temas|marco|bloques|armazon|taller>.mjs [url]` con el servidor
+- Pruebas visuales: `node scripts/verificar-<efectos|piezas|estilos|encabezados|escena|lamente|relatos|biblioteca|pelicula|momentos|momentos2|momentos3|momentos4|fotos|dedo|director|luz|hilos|panel|comic|growshop|temas|marco|bloques|armazon|taller|formulario>.mjs [url]` con el servidor
   arriba (usan Playwright).

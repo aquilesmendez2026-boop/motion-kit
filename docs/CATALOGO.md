@@ -1573,6 +1573,23 @@ cada bloque. Es donde se miran las versiones nuevas (diseño: `docs/superpowers/
   `demo/datos-muestra.ts`, compartidos con `#armazon`.
 - **Su prueba visual:** `verificar-taller` (partes `escritorio` y `telefono`).
 
+## Formularios de página (29-11-2026)
+
+`motion-kit/formulario` (3,8 KB): las piezas de formulario de las páginas internas (reservar, pedido, buzón, cotizar…),
+con los colores de la página (`--mk-*`, con respaldo `--lm-*`). motion-kit pone cómo se ven; el front, el flujo y los
+datos. Reemplazan los Input, Textarea, Button y elecciones de Chakra; al final, el front borra su puente `--lm-*`.
+
+- `FormularioPagina` (`<form noValidate>`), `CampoPagina` (etiqueta, ayuda y error enlazados), `EntradaPagina` y
+  `TextoLargoPagina` (16 px, 48 px de alto).
+- `ElegirPagina`: radio o casillas nativas en chips o filas, con detalle, extra (un precio) y opciones deshabilitadas.
+- `BotonPagina`: principal, secundario o texto; `cargando` (ocupado, no se toca dos veces), `deshabilitado` (sigue
+  enfocable), `completo`; con `href`, un enlace.
+- `CantidadPagina` («Quitar uno de…», «Agregar uno de…», el número anunciado, sus topes).
+- `TituloPaso` (h2 enfocable), `PasosPagina` («Paso n de m»), `MensajePagina` (error, bien, info) y `TarjetaPagina`.
+
+Vitrina `#formulario` (un buzón, un pedido y una reserva en cuatro temas; `?tema=<id>` muestra uno). Prueba visual
+`verificar-formulario`: 390 y 1280, 44 px, 16 px, AA en los cuatro temas, foco, los flujos y movimiento reducido.
+
 ## Piezas del Estudio (29-11-2026)
 
 Lo que pedía el análisis de la fase 5 (`cerebro-aquiles/lamente/ANALISIS_2026-11-28_estudio-fase5.md`, sección 5), en

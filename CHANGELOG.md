@@ -1,5 +1,16 @@
 # Cambios
 
+## 0.30.0 (29-11-2026)
+
+Alineación con el front, tanda 3: los formularios de las páginas internas (plan:
+`docs/superpowers/plans/2026-11-29-alineacion.md`).
+
+- **Entrada nueva, `motion-kit/formulario`** (3,8 KB): `FormularioPagina`, `CampoPagina`, `EntradaPagina`,
+  `TextoLargoPagina`, `ElegirPagina`, `BotonPagina`, `CantidadPagina`, `TituloPaso`, `PasosPagina`, `MensajePagina` y
+  `TarjetaPagina`, con los colores de la página. El flujo y los datos los pone el front.
+- Vitrina `#formulario` y prueba visual `verificar-formulario`.
+- Topes: `formulario` 4,1; `motion-kit` 109,7 y `interfaz { …Seccion, Selector }` 3,6 (por la tanda 2).
+
 ## 0.29.0 (29-11-2026)
 
 Alineación con el front, tanda 2: las piezas del Estudio (plan: `docs/superpowers/plans/2026-11-29-alineacion.md`).
