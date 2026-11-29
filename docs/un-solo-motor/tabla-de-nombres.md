@@ -33,7 +33,7 @@ Leído del front el 28-11-2026: `packages/ui/src`, `fronts/pagina-publica/src` y
 | `--lmt-tinta-suave` | `--mk-suave` | borrada del panel del front (fase 3, 28-11): ya nadie la lee |
 | `--lmt-hoja-fondo` | `--mk-superficie` | |
 | `--lmt-campo-fondo` | `--mk-superficie` | borrada del panel del front (fase 3, v0.9.2, 28-11): ya nadie la lee |
-| `--lmt-fantasma-borde` | fase 3 (pieza) | borde del botón fantasma |
+| `--lmt-fantasma-borde` | `--mk-fantasma-borde` | borde del botón fantasma (la definen los temas del panel; «lamente», el 28 % del texto) |
 | Chakra `fondo` | `--mk-fondo` | ya traducido en `theme.ts` |
 | Chakra `superficie` | `--mk-superficie` | ya traducido |
 | Chakra `tinta` | `--mk-texto` | ya traducido |
