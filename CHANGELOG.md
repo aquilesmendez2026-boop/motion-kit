@@ -1,5 +1,16 @@
 # Cambios
 
+## 0.21.0 (29-11-2026)
+
+Versiones nuevas, tanda 2 (plan: `docs/superpowers/plans/2026-11-29-versiones-tanda-2.md`).
+
+- `precios` **«cartel»**: cada lista completa como un cartel de imprenta (de cba): tabla de celdas sueltas o grupos
+  con banderín, con el trío de su ícono y su animación. `ResumenLista` suma `completa?` (la lista entera).
+- `encabezado` **«reserva»**: un botón por calendario de la agenda, hasta 3. `Pagina` los arma sola con
+  `bloques.agenda`; suelto, `DatosEncabezado.calendarios`.
+- El ejemplo de precios trae dos listas completas (para la vitrina y la vista de ejemplo).
+- Topes: precios 12,7; encabezado 14,3; `bloques-todos` 58,7.
+
 ## 0.20.0 (29-11-2026)
 
 Las primeras versiones nuevas de bloques y el taller (plan: `docs/superpowers/plans/2026-11-29-versiones-tanda-1.md`).

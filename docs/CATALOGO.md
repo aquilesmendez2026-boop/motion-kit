@@ -1494,8 +1494,15 @@ Los 22 bloques de la página pública de La Mente salen de `motion-kit/bloques` 
       sombra: luce con acentos de color).
   - **Ojo con `ICONOS`:** un `Object.keys(ICONOS)` sin `/* @__PURE__ */` dejaba los íconos de todos en cada bloque
     (1,3 KB de más). Un mapa «para la vitrina» no puede llamar a nada sin esa marca.
-- **Lo que sigue:** tanda 2 (precios «cartel», encabezado «reserva»), lo que pide backend y los bloques nuevos de cba y
-  Ni Tan Mal (`docs/superpowers/specs/2026-11-28-inventario-cba-nitanmal.md`).
+  - **v0.21.0, versiones nuevas (tanda 2):** `precios` «cartel» y `encabezado` «reserva» (plan:
+    `docs/superpowers/plans/2026-11-29-versiones-tanda-2.md`).
+    - **Cartel** (`src/bloques/PreciosCartel.tsx`): cada `ResumenLista` puede traer `completa` (la lista entera, que
+      el front pide a lo público de precios). Tabla de celdas sueltas o grupos con banderín; las listas sin `completa`
+      van como enlaces. «flotar» se para fuera de pantalla; con movimiento reducido no se anima nada.
+    - **Reserva:** un botón por calendario (hasta 3). `Pagina` los arma sola desde `bloques.agenda` cuando el
+      encabezado es «reserva»; usado suelto, se pasan en `datos.calendarios`.
+- **Lo que sigue:** lo que pide backend (precios «plan», encabezado «directo», seguidores y en vivo de las redes) y los
+  bloques nuevos de cba y Ni Tan Mal (`docs/superpowers/specs/2026-11-28-inventario-cba-nitanmal.md`).
 
 ## El armazón de la página (desde el 28-11-2026)
 
