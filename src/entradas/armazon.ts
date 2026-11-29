@@ -8,5 +8,8 @@ export type { EstiloPagina, TemaArmazonProps } from "../armazon/TemaArmazon";
 export { BarraPagina, TEXTOS_BARRA } from "../armazon/BarraPagina";
 export { SelloPagina, TEXTOS_SELLO } from "../armazon/SelloPagina";
 export { BotonFijo } from "../armazon/BotonFijo";
+// Quién carga los relatos y el encabezado del equipo: las pruebas de quien usa la página los cambian con su Provider.
+export { CargarRelatosArmazon, ESPERA_RELATOS_MS } from "../armazon/Relatos";
+export { CargarEncabezadoArmazon } from "../armazon/EncabezadoDelEquipo";
 export { accionesEncabezado, bandaPortada, bloquesVisibles, botonFijo, datosBarra, filasDe, franjaDe, tieneDatos, TEXTO_ENLACE } from "../armazon/componer";
 export type * from "../armazon/tipos";

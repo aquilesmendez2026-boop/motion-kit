@@ -2,7 +2,7 @@
 // motion-kit/encabezado se carga aparte, solo cuando hay receta (y el Director, solo con partitura). Mientras carga,
 // si no carga, si falla o si la receta trae fotos sin base para armarlas, se ve `respaldo` (el encabezado de siempre):
 // nunca queda en blanco. Del front: bloques/EncabezadoDelEquipo.tsx.
-import { Component, useEffect, useMemo, useState, type ComponentType, type CSSProperties, type ReactNode } from "react";
+import { Component, createContext, useContext, useEffect, useMemo, useState, type ComponentType, type CSSProperties, type ReactNode } from "react";
 
 type Receta = Record<string, unknown>;
 type ModuloEncabezado = {
@@ -22,6 +22,8 @@ export const cargarEncabezado: CargarModulo = () =>
     throw e;
   }));
 export const cargarDirector: CargarModulo = () => import("../entradas/director");
+/** Quién carga motion-kit/encabezado cuando no se pasa `cargar`: las pruebas lo cambian. */
+export const CargarEncabezadoArmazon = createContext<CargarModulo>(cargarEncabezado);
 
 /** Cuánto espera el encabezado a motion-kit antes de mostrar el de siempre (si llega después, igual se usa). */
 const ESPERA_ENCABEZADO_MS = 4000;
@@ -69,7 +71,7 @@ class SiFalla extends Component<{ respaldo: ReactNode; children: ReactNode }, { 
   }
 }
 
-export function EncabezadoDelEquipo({ receta, tema, paleta, urlArchivos, respaldo, colores, partitura, cargar = cargarEncabezado, cargarDir = cargarDirector }: {
+export function EncabezadoDelEquipo({ receta, tema, paleta, urlArchivos, respaldo, colores, partitura, atributos, cargar: cargarDado, cargarDir = cargarDirector }: {
   receta: Receta;
   tema?: string;
   paleta?: string;
@@ -77,9 +79,13 @@ export function EncabezadoDelEquipo({ receta, tema, paleta, urlArchivos, respald
   respaldo: ReactNode;
   colores?: ColoresBase;
   partitura?: unknown;
+  /** Atributos sueltos para su sección (por ejemplo, el `data-soporte` del panel). */
+  atributos?: Record<string, string | undefined>;
   cargar?: CargarModulo;
   cargarDir?: CargarModulo;
 }) {
+  const delContexto = useContext(CargarEncabezadoArmazon);
+  const cargar = cargarDado ?? delContexto;
   const [mk, setMk] = useState<ModuloEncabezado | null>(null);
   const [sinMk, setSinMk] = useState(false);
   const [director, setDirector] = useState<ModuloDirector | null | "esperando">(partitura ? "esperando" : null);
@@ -149,7 +155,7 @@ export function EncabezadoDelEquipo({ receta, tema, paleta, urlArchivos, respald
   const movido = valida && director ? <director.ConPartitura partitura={partitura}>{encabezado}</director.ConPartitura> : encabezado;
   return (
     <SiFalla respaldo={respaldo}>
-      <section id="encabezado" data-bloque="encabezado" data-del-equipo="">
+      <section {...atributos} id="encabezado" data-bloque="encabezado" data-del-equipo="">
         <EstiloLaMente tema={tema} paleta={paleta} base={typeof armado.r.estilo === "string" ? armado.r.estilo : undefined}>
           {colores ? (
             <div data-colores-base="" style={variablesDeBase(colores)}>

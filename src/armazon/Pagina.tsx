@@ -44,8 +44,9 @@ export interface PaginaProps extends Omit<HTMLAttributes<HTMLElement>, "children
   sello?: { sinMarca?: boolean; contacto?: string | null };
   /** La página pública: la barra queda fija arriba y la página llena la pantalla; en la vista previa del panel, no. */
   pantallaCompleta?: boolean;
-  /** Atributos sueltos para la barra y el pie (por ejemplo, los `data-soporte-*` del panel). */
+  /** Atributos sueltos para la barra, el encabezado y el pie (por ejemplo, los `data-soporte` del panel). */
   atributosBarra?: Record<string, string | undefined>;
+  atributosEncabezado?: Record<string, string | undefined>;
   atributosPie?: Record<string, string | undefined>;
   /** Solo en el editor del panel: la descripción del encabezado se escribe tocándola. */
   alEditarDescripcion?: (texto: string) => void;
@@ -91,7 +92,7 @@ function usePausa(raiz: React.RefObject<HTMLElement | null>) {
   });
 }
 
-export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, destacados = [], enlaceLista, sello = {}, pantallaCompleta = false, atributosBarra, atributosPie, alEditarDescripcion, alCerrarAviso, sinLetras, urlArchivos, ...resto }: PaginaProps) {
+export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, destacados = [], enlaceLista, sello = {}, pantallaCompleta = false, atributosBarra, atributosEncabezado, atributosPie, alEditarDescripcion, alCerrarAviso, sinLetras, urlArchivos, ...resto }: PaginaProps) {
   useStyles("armazon-pagina", estilos());
   const raiz = useRef<HTMLElement>(null);
   usePausa(raiz);
@@ -111,7 +112,7 @@ export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, de
     const dado = bloques[tipo];
     switch (tipo) {
       case "encabezado":
-        return { ...base, tema: estilo.tema.id, alEditarDescripcion, datos: { nombre: negocio.nombre, logoUrl: negocio.logoUrl, descripcion: negocio.descripcion, acciones, banda } } as BloqueProps;
+        return { ...base, ...atributosEncabezado, tema: estilo.tema.id, alEditarDescripcion, datos: { nombre: negocio.nombre, logoUrl: negocio.logoUrl, descripcion: negocio.descripcion, acciones, banda } } as BloqueProps;
       case "contacto":
         return { ...base, ...dado, datos: dado?.datos ?? negocio.contacto ?? {} } as BloqueProps;
       case "ubicacion":
@@ -151,6 +152,7 @@ export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, de
                   urlArchivos={urlArchivos}
                   colores={diseno.colores as ColoresBase | undefined}
                   partitura={diseno.partitura?.dato}
+                  atributos={atributosEncabezado}
                   respaldo={<Bloque {...props} />}
                 />
               ) : (
