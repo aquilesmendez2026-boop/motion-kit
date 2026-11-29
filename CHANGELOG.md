@@ -1,5 +1,19 @@
 # Cambios
 
+## 0.23.0 (29-11-2026)
+
+«En vivo»: la página dice cuándo el negocio transmite (diseño `docs/superpowers/specs/2026-11-29-en-vivo-design.md`).
+
+- **`encabezado` «directo»:** en vivo, la píldora «EN VIVO» con su punto que late, el título y «Ver en vivo»; con una
+  próxima transmisión, su título y la cuenta regresiva; sin nada, como «centrado».
+- **Bloque nuevo `envivo`** (versión `video`): el video incrustado (YouTube sin cookies, Twitch o Kick; carga perezosa,
+  sin reproducir solo, sin chat) y «Abrir en…»; o la tarjeta de la próxima con su cuenta. Sin nada, no se dibuja.
+- **La marca «En vivo»** en los enlaces de la red que transmite («botones», «marquesina» y «redes»).
+- **`Pagina`** reparte `negocio.envivo` y `negocio.proxima`; reloj inyectable (`ahora`). `CuentaRegresiva`,
+  `PildoraVivo` y lo puro (`restante`, `textoRestante`, `incrustable`) salen de `motion-kit/bloques-todos`.
+- **Contrato:** tipo nuevo `envivo: ["video"]` y `directo` al final de `encabezado` (sin cambiar su versión).
+- Topes: `bloques` 4,4; `bloques-todos` 62,6; enlaces 10,5; encabezado 15,6; `BloqueEnVivo` solo 9,2.
+
 ## 0.22.0 (29-11-2026)
 
 Dos pedidos del front.

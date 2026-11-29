@@ -11,6 +11,8 @@ import { CapaTema } from "./CapaTema";
 import { EscenaHamburguesa } from "./EscenaHamburguesa";
 import { SIN_FOTO, estilosEncabezado } from "./encabezado-css";
 import { Icono, icoCalendario, icoDerecha } from "./iconos";
+import { CuentaRegresiva, PildoraVivo } from "./CuentaRegresiva";
+import { proximaVigente, type EnVivo, type Proxima } from "./envivo";
 import type { PropsBloque } from "./tipos";
 
 export type Accion = { texto: string; href: string; externo?: boolean };
@@ -18,13 +20,16 @@ export type Accion = { texto: string; href: string; externo?: boolean };
 export type DatoPortada = { titulo: string; texto: string };
 /** Un calendario de la agenda, ya con su enlace (la composición «reserva»; el armazón los arma con la agenda). */
 export type CalendarioPortada = { nombre: string; href: string; externo?: boolean };
-export type DatosEncabezado = { nombre: string; logoUrl?: string; descripcion?: string; acciones?: Accion[]; banda?: DatoPortada[]; calendarios?: CalendarioPortada[] };
-export const TEXTOS_ENCABEZADO = { logo: "Logo de", descripcionVacia: "Escribe una frase sobre tu negocio", descripcion: "Descripción de la portada", hamburguesa: "Una hamburguesa", verHoras: "Ver horas disponibles" };
+/** `envivo`, `proxima` y `anclaEnVivo` son de «directo» (Pagina los pasa; `anclaEnVivo`: la página tiene el bloque envivo). */
+export type DatosEncabezado = { nombre: string; logoUrl?: string; descripcion?: string; acciones?: Accion[]; banda?: DatoPortada[]; calendarios?: CalendarioPortada[]; envivo?: EnVivo; proxima?: Proxima; anclaEnVivo?: boolean };
+export const TEXTOS_ENCABEZADO = { logo: "Logo de", descripcionVacia: "Escribe una frase sobre tu negocio", descripcion: "Descripción de la portada", hamburguesa: "Una hamburguesa", verHoras: "Ver horas disponibles", verVivo: "Ver en vivo", etiquetaVivo: "EN VIVO", etiquetaProxima: "PRÓXIMA TRANSMISIÓN" };
 export interface PropsEncabezado extends PropsBloque<DatosEncabezado, Record<string, never>, typeof TEXTOS_ENCABEZADO> {
   /** El tema de la página: pone su capa detrás (y el brillo, en «clasico»). */
   tema?: string;
   /** Solo en el editor del panel: la descripción se escribe tocándola. Se guarda al salir (o con Enter). */
   alEditarDescripcion?: (texto: string) => void;
+  /** El reloj de «directo» (por defecto Date.now): la demo y las pruebas lo fijan. */
+  ahora?: () => number;
 }
 
 /** El largo máximo de la descripción, igual que en el formulario del panel. */
@@ -98,7 +103,7 @@ function FotoPortada({ url, redonda = true, llena = false, clase = "" }: { url?:
   return <div className={`mk-bq-enc-foto ${clase}`.trim()} data-portada-foto="" data-redonda={redonda ? "" : undefined} data-llena={llena ? "" : undefined} aria-hidden="true" style={{ backgroundImage: url ? `url("${url}")` : SIN_FOTO }} />;
 }
 
-export function BloqueEncabezado({ version, datos, enlaces: _e, ejemplo: _ej, textos, tema = "clasico", alEditarDescripcion, ...marco }: PropsEncabezado) {
+export function BloqueEncabezado({ version, datos, enlaces: _e, ejemplo: _ej, textos, tema = "clasico", alEditarDescripcion, ahora = Date.now, ...marco }: PropsEncabezado) {
   useEstilosBloques();
   useStyles("bloque-encabezado", estilosEncabezado());
   const v = versionDe("encabezado", version);
@@ -233,6 +238,33 @@ export function BloqueEncabezado({ version, datos, enlaces: _e, ejemplo: _ej, te
           </div>
         )}
       </>,
+    );
+  }
+  if (v === "directo") {
+    // En vivo: la píldora, el título de la transmisión y «Ver en vivo». Con una próxima: su píldora, su título y la
+    // cuenta. Sin nada: como «centrado».
+    const vivo = datos.envivo;
+    const prox = vivo ? undefined : proximaVigente(datos.proxima, ahora());
+    const titulo = vivo?.titulo || prox?.titulo || nombre;
+    return enMarco(
+      { amplio: true, brillo, capa },
+      <div className="mk-bq-enc-pila mk-bq-enc-v-directo" data-centro="">
+        {logo("5rem", "6rem")}
+        {vivo ? <PildoraVivo texto={t.etiquetaVivo} vivo /> : prox && <PildoraVivo texto={t.etiquetaProxima} />}
+        {titulo !== nombre && <p className="mk-bq-enc-directo-negocio">{nombre}</p>}
+        <Nombre nombre={titulo} letras={letras} centrado />
+        {desc(true)}
+        {prox && <CuentaRegresiva inicio={prox.inicio} ahora={ahora} />}
+        {vivo ? (
+          <div className="mk-bq-enc-botones" data-centro="">
+            <a className="mk-bq-enc-boton" data-boton="lleno" href={datos.anclaEnVivo ? "#envivo" : vivo.url} {...(datos.anclaEnVivo ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
+              {t.verVivo}
+            </a>
+          </div>
+        ) : (
+          <Botones acciones={acciones} centrado />
+        )}
+      </div>,
     );
   }
   if (v === "reserva") {

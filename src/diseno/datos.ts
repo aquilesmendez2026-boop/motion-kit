@@ -16,7 +16,8 @@ export const BLOQUES = {
     "logo",
     "minimo",
     "neon",
-    "reserva"
+    "reserva",
+    "directo"
   ],
   "precios": [
     "boton",
@@ -119,6 +120,9 @@ export const BLOQUES = {
     "corre",
     "quieta",
     "viva"
+  ],
+  "envivo": [
+    "video"
   ]
 } as const;
 

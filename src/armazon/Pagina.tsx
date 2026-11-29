@@ -56,6 +56,8 @@ export interface PaginaProps extends Omit<HTMLAttributes<HTMLElement>, "children
   sinLetras?: boolean;
   /** La base de los archivos de la página (sin barra final): con ella se arman las fotos de la receta del equipo. */
   urlArchivos?: string;
+  /** El reloj de «en vivo» (por defecto Date.now): la demo y las pruebas lo fijan. */
+  ahora?: () => number;
 }
 
 /** Deja listo lo que la página va a dibujar (sus bloques y, si se pide, «lo más pedido»). Nunca rechaza: dice qué no bajó.
@@ -103,11 +105,12 @@ function usePausa(raiz: React.RefObject<HTMLElement | null>) {
   });
 }
 
-export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, destacados = [], enlaceLista, sello = {}, pantallaCompleta = false, atributosBarra, atributosEncabezado, atributosPie, alEditarDescripcion, alCerrarAviso, sinLetras, urlArchivos, ...resto }: PaginaProps) {
+export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, destacados = [], enlaceLista, sello = {}, pantallaCompleta = false, atributosBarra, atributosEncabezado, atributosPie, alEditarDescripcion, alCerrarAviso, sinLetras, urlArchivos, ahora = Date.now, ...resto }: PaginaProps) {
   useStyles("armazon-pagina", estilos());
   const raiz = useRef<HTMLElement>(null);
   usePausa(raiz);
-  const lista = bloquesVisibles(diseno, bloques, negocio);
+  const lista = bloquesVisibles(diseno, bloques, negocio, ahora());
+  const conBloqueVivo = lista.some((x) => x.tipo === "envivo");
   const barra = datosBarra({ negocio, lista, enlaces });
   const acciones = accionesEncabezado({ negocio, lista, reservar: barra.reservar });
   const banda = bandaPortada(negocio, { pedidos: bloques.pedidos != null, reservar: Boolean(barra.reservar) });
@@ -125,12 +128,19 @@ export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, de
       case "encabezado": {
         // «reserva»: un botón por calendario de la agenda, con su enlace (sale de lo que ya trae la agenda).
         const calendarios = b.version === "reserva" ? calendariosDeAgenda(bloques.agenda) : undefined;
-        return { ...base, ...atributosEncabezado, tema: estilo.tema.id, alEditarDescripcion, datos: { nombre: negocio.nombre, logoUrl: negocio.logoUrl, descripcion: negocio.descripcion, acciones, banda, ...(calendarios?.length ? { calendarios } : {}) } } as BloqueProps;
+        // «directo»: lo que transmite, la próxima y si «Ver en vivo» va al bloque de la página.
+        const directo = b.version === "directo" ? { envivo: negocio.envivo, proxima: negocio.proxima, anclaEnVivo: conBloqueVivo } : {};
+        return { ...base, ...atributosEncabezado, tema: estilo.tema.id, alEditarDescripcion, ahora, datos: { nombre: negocio.nombre, logoUrl: negocio.logoUrl, descripcion: negocio.descripcion, acciones, banda, ...(calendarios?.length ? { calendarios } : {}), ...directo } } as BloqueProps;
       }
       case "contacto":
         return { ...base, ...dado, datos: dado?.datos ?? negocio.contacto ?? {} } as BloqueProps;
       case "ubicacion":
         return { ...base, ...dado, datos: dado?.datos ?? { direccion: negocio.direccion, mapsUrl: negocio.mapsUrl, horario: negocio.horario, resenaGoogle: negocio.resenaGoogle } } as BloqueProps;
+      case "envivo":
+        return { ...base, ahora, datos: { envivo: negocio.envivo, proxima: negocio.proxima } } as BloqueProps;
+      case "enlaces":
+        // La marca «En vivo» en los enlaces de la red que transmite.
+        return { ...base, ...dado, datos: { ...(dado?.datos as object), ...(negocio.envivo ? { envivo: negocio.envivo.plataforma } : {}) } } as BloqueProps;
       case "cinta":
         return { ...base, ...dado, datos: dado?.datos ?? { lema: negocio.lema ?? "", palabras: conRelatos } } as BloqueProps;
       default: {

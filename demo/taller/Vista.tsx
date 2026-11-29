@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Pagina, precargarPagina } from "../../src/entradas/armazon";
 import { POR_DEFECTO, type BloqueGuardado } from "../../src/diseno";
-import { BLOQUES_MUESTRA, DISENOS, ENLACES_MUESTRA, NEGOCIO_MUESTRA, SELLO_MUESTRA, estiloDe } from "../datos-muestra";
+import { BLOQUES_MUESTRA, DISENOS, ENLACES_MUESTRA, ENVIVO_MUESTRA, NEGOCIO_MUESTRA, SELLO_MUESTRA, estiloDe, relojDemo } from "../datos-muestra";
 import { disenoDelTaller, leerEstado } from "./estado";
 
 /** Lo que la barra le manda a la vista, y lo que la vista le avisa a la barra. */
@@ -23,7 +23,12 @@ export function TallerVista() {
   const traer = useRef(true);
   const e = leerEstado(query);
   const base = baseDe(e.d);
-  const diseno = { ...disenoDelTaller(e, base as never), ...(base.motionkit ? { motionkit: base.motionkit } : {}) };
+  const disenoBase = { ...disenoDelTaller(e, base as never), ...(base.motionkit ? { motionkit: base.motionkit } : {}) };
+  // «En vivo» de muestra (`&envivo=vivo|proxima|twitch`): el negocio transmite (o tiene una próxima) y, si el diseño no
+  // tiene el bloque envivo, se suma después del encabezado.
+  const ev = new URLSearchParams(query).get("envivo") ?? "";
+  const vivoDemo = Object.prototype.hasOwnProperty.call(ENVIVO_MUESTRA, ev) ? ENVIVO_MUESTRA[ev] : undefined;
+  const diseno = vivoDemo && !disenoBase.bloques.some((b) => b.tipo === "envivo") ? { ...disenoBase, bloques: [disenoBase.bloques[0], { tipo: "envivo", version: "video", visible: true }, ...disenoBase.bloques.slice(1)] } : disenoBase;
 
   useEffect(() => {
     void precargarPagina({ bloques: Object.keys(BLOQUES_MUESTRA).concat(["encabezado", "contacto", "ubicacion", "cinta"]).map((tipo) => ({ tipo, version: "", visible: true })) as never }).then(() => {
@@ -69,7 +74,7 @@ export function TallerVista() {
   return (
     <>
       <style>{ESTILO}</style>
-      <Pagina data-prueba="taller-vista" diseno={diseno as never} estilo={{ tema, paleta }} negocio={NEGOCIO_MUESTRA} bloques={BLOQUES_MUESTRA as never} enlaces={ENLACES_MUESTRA} sello={SELLO_MUESTRA} pantallaCompleta />
+      <Pagina data-prueba="taller-vista" diseno={diseno as never} estilo={{ tema, paleta }} negocio={vivoDemo ? { ...NEGOCIO_MUESTRA, ...vivoDemo } : NEGOCIO_MUESTRA} bloques={BLOQUES_MUESTRA as never} enlaces={ENLACES_MUESTRA} sello={SELLO_MUESTRA} ahora={relojDemo} pantallaCompleta />
     </>
   );
 }

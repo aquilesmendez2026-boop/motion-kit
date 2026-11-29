@@ -27,7 +27,8 @@
       "logo",
       "minimo",
       "neon",
-      "reserva"
+      "reserva",
+      "directo"
     ],
     "precios": [
       "boton",
@@ -130,6 +131,9 @@
       "corre",
       "quieta",
       "viva"
+    ],
+    "envivo": [
+      "video"
     ]
   },
   "temas": {

@@ -10,12 +10,15 @@ import { BORDE, FONDO, MD, RADIO_BOTON, SUAVE, SUPERFICIE, claseBloque, conTexto
 import { ConVida } from "./ConVida";
 import { Icono, icoArroba, icoAudifonos, icoCamara, icoEnlace, icoMensaje, icoPlay } from "./iconos";
 import { redDe, type TipoRed } from "./redes";
+import { MarcaVivo } from "./CuentaRegresiva";
+import type { Plataforma } from "./envivo";
 import type { PropsBloque } from "./tipos";
 
 /** Un enlace activo, como llega de lo público del núcleo. */
 export type EnlaceBloque = { enlaceId: string; red: string; titulo: string; url: string };
-export type DatosEnlaces = { enlaces: EnlaceBloque[] };
-export const TEXTOS_ENLACES = { etiqueta: "Enlaces", pausar: "Pausar" };
+/** `envivo`: la red que está transmitiendo (Pagina la pasa): sus enlaces llevan la marca «En vivo». */
+export type DatosEnlaces = { enlaces: EnlaceBloque[]; envivo?: Plataforma };
+export const TEXTOS_ENLACES = { etiqueta: "Enlaces", pausar: "Pausar", enVivo: "En vivo" };
 export type PropsEnlaces = PropsBloque<DatosEnlaces, Record<string, never>, typeof TEXTOS_ENLACES>;
 
 /** El nombre de cada red, escrito. */
@@ -66,7 +69,7 @@ ${MD}{.mk-bq-redes{gap:1.25rem}.mk-bq-redes>li{flex-basis:calc(25% - 1rem)}}
 type Pieza = { e: EnlaceBloque; copia: boolean };
 
 /** El ícono de la red sobre su color, y su nombre y el título del enlace. */
-function Contenido({ e, tamano }: { e: EnlaceBloque; tamano: number }) {
+function Contenido({ e, tamano, vivo }: { e: EnlaceBloque; tamano: number; vivo?: string }) {
   const red = redDe(e.red);
   return (
     <>
@@ -76,12 +79,13 @@ function Contenido({ e, tamano }: { e: EnlaceBloque; tamano: number }) {
       <span>
         {red.nombre && <span className="mk-bq-red-nombre">{red.nombre}</span>}
         <span className={red.nombre ? "mk-bq-red-titulo" : "mk-bq-red-nombre"}>{e.titulo}</span>
+        {vivo && <MarcaVivo texto={vivo} />}
       </span>
     </>
   );
 }
 
-function Marquesina({ lista, ejemplo, pausar }: { lista: EnlaceBloque[]; ejemplo?: boolean; pausar: string }) {
+function Marquesina({ lista, ejemplo, pausar, vivoDe }: { lista: EnlaceBloque[]; ejemplo?: boolean; pausar: string; vivoDe: (e: EnlaceBloque) => string | undefined }) {
   const [pausada, setPausada] = useState(false);
   // Con el teclado: al enfocar un enlace, la banda queda quieta y deslizable (si siguiera trasladada, el enlace enfocado
   // podría estar fuera de la vista). Vuelve a correr cuando el foco sale de la banda.
@@ -98,8 +102,8 @@ function Marquesina({ lista, ejemplo, pausar }: { lista: EnlaceBloque[]; ejemplo
           {piezas.map(({ e, copia }, i) => {
             const { as: Como, props } = enlaceDe({ href: e.url, nuevaPestana: true }, ejemplo);
             return (
-              <Como key={i} className="mk-bq-marq-pildora" data-boton="" style={{ "--mk-red": redDe(e.red).color } as CSSProperties} {...props} {...(copia ? { "aria-hidden": true, tabIndex: -1 } : {})}>
-                <Contenido e={e} tamano={17} />
+              <Como key={i} className="mk-bq-marq-pildora" data-boton="" data-en-vivo={vivoDe(e) ? "" : undefined} style={{ "--mk-red": redDe(e.red).color } as CSSProperties} {...props} {...(copia ? { "aria-hidden": true, tabIndex: -1 } : {})}>
+                <Contenido e={e} tamano={17} vivo={vivoDe(e)} />
               </Como>
             );
           })}
@@ -112,15 +116,15 @@ function Marquesina({ lista, ejemplo, pausar }: { lista: EnlaceBloque[]; ejemplo
   );
 }
 
-function Redes({ lista, ejemplo }: { lista: EnlaceBloque[]; ejemplo?: boolean }) {
+function Redes({ lista, ejemplo, vivoDe }: { lista: EnlaceBloque[]; ejemplo?: boolean; vivoDe: (e: EnlaceBloque) => string | undefined }) {
   return (
     <ul className="mk-bq-redes">
       {lista.map((e) => {
         const { as: Como, props } = enlaceDe({ href: e.url, nuevaPestana: true }, ejemplo);
         return (
           <li key={e.enlaceId}>
-            <Como className="mk-bq-red-tarjeta" data-red-tarjeta="" data-tarjeta="" style={{ "--mk-red": redDe(e.red).color } as CSSProperties} {...props}>
-              <Contenido e={e} tamano={26} />
+            <Como className="mk-bq-red-tarjeta" data-red-tarjeta="" data-tarjeta="" data-en-vivo={vivoDe(e) ? "" : undefined} style={{ "--mk-red": redDe(e.red).color } as CSSProperties} {...props}>
+              <Contenido e={e} tamano={26} vivo={vivoDe(e)} />
             </Como>
           </li>
         );
@@ -136,15 +140,18 @@ export function BloqueEnlaces({ version, datos, enlaces: _e, ejemplo, textos, ..
   if (lista.length === 0) return null;
   const v = versionDe("enlaces", version);
   const t = conTextos(TEXTOS_ENLACES, textos);
+  // La marca «En vivo» va en cada enlace de la red que transmite.
+  const vivoDe = (e: EnlaceBloque) => (datos.envivo && e.red === datos.envivo ? t.enVivo : undefined);
   const deSiempre = (
     <div className="mk-bq-enlaces" aria-label={t.etiqueta}>
       {lista.map((e) => {
         const red = nombreDeRed(e.red);
         const { as: Como, props } = enlaceDe({ href: e.url, nuevaPestana: true }, ejemplo);
         return (
-          <Como key={e.enlaceId} className="mk-bq-enlace" data-boton="" {...props}>
+          <Como key={e.enlaceId} className="mk-bq-enlace" data-boton="" data-en-vivo={vivoDe(e) ? "" : undefined} {...props}>
             <p className="mk-bq-enlace-titulo">{e.titulo}</p>
             {red && <p className="mk-bq-enlace-red">{red}</p>}
+            {vivoDe(e) && <MarcaVivo texto={t.enVivo} />}
           </Como>
         );
       })}
@@ -154,9 +161,9 @@ export function BloqueEnlaces({ version, datos, enlaces: _e, ejemplo, textos, ..
     v === "viva" ? (
       <ConVida pieza="EnlacesDomino" props={{ enlaces: lista.map(({ titulo, red, url }) => ({ titulo, red, url })) }} respaldo={deSiempre} />
     ) : v === "marquesina" ? (
-      <Marquesina lista={lista} ejemplo={ejemplo} pausar={t.pausar} />
+      <Marquesina lista={lista} ejemplo={ejemplo} pausar={t.pausar} vivoDe={vivoDe} />
     ) : v === "redes" ? (
-      <Redes lista={lista} ejemplo={ejemplo} />
+      <Redes lista={lista} ejemplo={ejemplo} vivoDe={vivoDe} />
     ) : (
       deSiempre
     );

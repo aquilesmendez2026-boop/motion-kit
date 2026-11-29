@@ -1,5 +1,5 @@
 // La prueba visual de los bloques de la página (#bloques, motion-kit/bloques). Uso: npm run dev (en otra terminal) y
-// después `node scripts/verificar-bloques.mjs [http://localhost:5173] [vitrina|disenos|versiones]`. Revisa, en cada caso de la
+// después `node scripts/verificar-bloques.mjs [http://localhost:5173] [vitrina|disenos|versiones|envivo]`. Revisa, en cada caso de la
 // vitrina: sin errores, sin correrse de lado en 390 px, enlaces y botones de 44 px o más, el texto de los botones en AA
 // contra su fondo y, con movimiento reducido, nada que se mueva sin parar. Las capturas quedan en <tmp>/mk-bloques/.
 // La parte `carta` (`node scripts/verificar-bloques.mjs [url] carta`) prueba la carta de precios (#carta-precios,
@@ -321,6 +321,60 @@ if (!solo || solo === "versiones") {
       return { iconos, copias: [...m.querySelectorAll(".mk-bq-marq-pildora[aria-hidden]")].filter((x) => x.getBoundingClientRect().width).length, pausa: m.querySelector(".mk-bq-marq-pausa").getBoundingClientRect().width };
     });
     revisar(r.iconos.length > 0 && r.iconos.every((w) => w > 0) && r.copias === 0 && r.pausa === 0, `marquesina con movimiento reducido: quieta, sin copias ni «Pausar», con sus íconos (${r.iconos.join(", ")}; copias ${r.copias})`);
+    await ctx.close();
+  }
+}
+
+// «En vivo» (v0.23.0): el encabezado «directo», el bloque envivo y la marca de los enlaces, en el taller con el reloj de
+// la demo. El video no se baja (YouTube responde una página vacía): se revisa su iframe.
+if (!solo || solo === "envivo") {
+  const abrirVivo = async (ev, { ancho = 390, reducido = false } = {}) => {
+    const ctx = await navegador.newContext({ viewport: { width: ancho, height: 844 }, reducedMotion: reducido ? "reduce" : "no-preference" });
+    const pagina = await ctx.newPage();
+    const errores = [];
+    pagina.on("pageerror", (e) => errores.push(e.message));
+    pagina.on("console", (m) => m.type() === "error" && errores.push(m.text()));
+    await pagina.route(/youtube-nocookie|player\.twitch|player\.kick|fonts\.g/, (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<html></html>" }));
+    await pagina.goto(`${base}/#taller?vista&encabezado.version=directo&envivo=${ev}`);
+    await pagina.waitForSelector("[data-bloque=envivo]", { timeout: 20000 });
+    await pagina.waitForTimeout(500);
+    return { ctx, pagina, errores };
+  };
+  const medir = () => {
+    const toques = [...document.querySelectorAll("[data-bloque=encabezado] a, [data-bloque=envivo] a, [data-bloque=envivo] button, [data-bloque=enlaces] a")].filter((a) => a.getBoundingClientRect().width && !a.closest("[aria-hidden=true]"));
+    return { lado: document.documentElement.scrollWidth - document.documentElement.clientWidth, chicos: toques.filter((a) => a.getBoundingClientRect().height < 43.5).map((a) => a.textContent.trim().slice(0, 20)) };
+  };
+  for (const ancho of [390, 1280]) {
+    {
+      const { ctx, pagina, errores } = await abrirVivo("proxima", { ancho });
+      const r = await pagina.evaluate(medir);
+      const seg = () => pagina.evaluate(() => document.querySelector("[data-bloque=envivo] [data-cuenta] .mk-bq-cuenta-cajas > div:last-child > span:first-child").textContent);
+      const a = await seg();
+      await pagina.waitForTimeout(1200);
+      const b = await seg();
+      revisar(r.lado <= 1 && r.chicos.length === 0, `envivo próxima ${ancho}: sin correrse de lado (${r.lado}) y 44 px (${r.chicos.join(", ") || "todos"})`);
+      revisar(a !== b, `envivo próxima ${ancho}: la cuenta corre (${a} → ${b})`);
+      revisar(errores.length === 0, `envivo próxima ${ancho}: sin errores${errores.length ? ": " + errores[0] : ""}`);
+      await ctx.close();
+    }
+    {
+      const { ctx, pagina, errores } = await abrirVivo("vivo", { ancho });
+      const r = await pagina.evaluate(medir);
+      const f = await pagina.evaluate(() => {
+        const i = document.querySelector("[data-bloque=envivo] iframe");
+        return { lazy: i?.getAttribute("loading"), src: i?.getAttribute("src") ?? "", marca: document.querySelectorAll("[data-bloque=enlaces] [data-en-vivo]").length, pildora: Boolean(document.querySelector("[data-bloque=encabezado] [data-vivo]")) };
+      });
+      revisar(r.lado <= 1 && r.chicos.length === 0, `envivo en vivo ${ancho}: sin correrse de lado (${r.lado}) y 44 px (${r.chicos.join(", ") || "todos"})`);
+      revisar(f.lazy === "lazy" && /youtube-nocookie\.com\/embed\//.test(f.src) && !/autoplay/.test(f.src), `envivo en vivo ${ancho}: video perezoso, sin cookies y sin reproducir solo (${f.src})`);
+      revisar(f.pildora && f.marca === 1, `envivo en vivo ${ancho}: píldora en la portada y la marca en el enlace de YouTube (${f.marca})`);
+      revisar(errores.length === 0, `envivo en vivo ${ancho}: sin errores${errores.length ? ": " + errores[0] : ""}`);
+      await ctx.close();
+    }
+  }
+  {
+    const { ctx, pagina } = await abrirVivo("vivo", { reducido: true });
+    const anim = await pagina.evaluate(() => [...document.querySelectorAll(".mk-bq-vivo-punto")].map((p) => getComputedStyle(p).animationName));
+    revisar(anim.length > 0 && anim.every((a) => a === "none"), `envivo con movimiento reducido: los puntos no laten (${[...new Set(anim)].join(", ")})`);
     await ctx.close();
   }
 }

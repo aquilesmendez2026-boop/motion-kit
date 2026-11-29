@@ -4,6 +4,7 @@ import { BLOQUES, FIJOS, type BloqueGuardado, type TipoBloque } from "../diseno"
 import { versionDe } from "../bloques/comun";
 import { enlacesDeContacto } from "../bloques/contacto-enlaces";
 import { esLinkResenaGoogle } from "../bloques/resena-google";
+import { proximaVigente } from "../bloques/envivo";
 import type { Enlace } from "../bloques/tipos";
 import type { Franja } from "../pagina/MarcoBloque";
 import { hrefDe } from "./enlace";
@@ -23,15 +24,17 @@ export const NOMBRES: Record<TipoBloque, string> = {
   encabezado: "Portada", precios: "Precios", contacto: "Contacto", ubicacion: "Ubicación", agenda: "Agenda", sellos: "Tarjeta de sellos",
   pedidos: "Pedidos", buzon: "Buzón", encuestas: "Encuesta", resenas: "Reseñas", sorteos: "Sorteo", eventos: "Eventos",
   novedades: "Novedades", enlaces: "Enlaces", episodios: "Episodios", galeria: "Galería", secciones: "Secciones extra",
-  clases: "Horario de clases", cotizaciones: "Pedir presupuesto", calendario: "Calendario", avisos: "Avisos", cinta: "Cinta",
+  clases: "Horario de clases", cotizaciones: "Pedir presupuesto", calendario: "Calendario", avisos: "Avisos", cinta: "Cinta", envivo: "En vivo",
 };
 
 /** Una URL ya armada como `href`, y si va en otra pestaña (vive en enlace.ts). */
 export { hrefDe };
 
 /** ¿El bloque tiene algo que mostrar? Lo decide quien pasa `bloques`; encabezado, cinta, contacto y ubicación salen del negocio. */
-export function tieneDatos(tipo: string, bloques: BloquesPagina, negocio: NegocioPagina): boolean {
+export function tieneDatos(tipo: string, bloques: BloquesPagina, negocio: NegocioPagina, ahora = Date.now()): boolean {
   if (tipo === "encabezado") return true;
+  // En vivo: mientras transmite, o con una próxima que todavía no pasa (sale del negocio, no de `bloques`).
+  if (tipo === "envivo") return Boolean(negocio.envivo || proximaVigente(negocio.proxima, ahora));
   if (tipo === "avisos") return false;
   if ((bloques as Record<string, unknown>)[tipo] != null) return true;
   if (tipo === "cinta") return Boolean(negocio.lema);
@@ -42,14 +45,14 @@ export function tieneDatos(tipo: string, bloques: BloquesPagina, negocio: Negoci
 
 /** Los bloques que se dibujan, en orden y con su versión normalizada (sin avisos, que va arriba de la barra). Como en el
  * front, el encabezado sale siempre y primero (aunque falte o venga escondido; FIJOS.arriba) y un tipo repetido sale una vez. */
-export function bloquesVisibles(diseno: { bloques: BloqueGuardado[] }, bloques: BloquesPagina, negocio: NegocioPagina): BloqueGuardado[] {
+export function bloquesVisibles(diseno: { bloques: BloqueGuardado[] }, bloques: BloquesPagina, negocio: NegocioPagina, ahora = Date.now()): BloqueGuardado[] {
   const vistos = new Set<string>();
   const unicos = diseno.bloques.filter((x) => !vistos.has(x.tipo) && Boolean(vistos.add(x.tipo)));
   const propio = unicos.find((x) => x.tipo === "encabezado");
   const encabezado = { ...(propio ?? { tipo: "encabezado", version: versionDe("encabezado", undefined) }), visible: true } as BloqueGuardado;
   const conEncabezado = [encabezado, ...unicos.filter((x) => x.tipo !== "encabezado")];
   return conEncabezado
-    .filter((x) => x.visible && Object.prototype.hasOwnProperty.call(BLOQUES, x.tipo) && tieneDatos(x.tipo, bloques, negocio))
+    .filter((x) => x.visible && Object.prototype.hasOwnProperty.call(BLOQUES, x.tipo) && tieneDatos(x.tipo, bloques, negocio, ahora))
     .map((x) => ({ ...x, version: versionDe(x.tipo, x.version) }));
 }
 

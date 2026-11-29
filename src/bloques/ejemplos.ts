@@ -7,6 +7,8 @@ export const EJEMPLOS: Record<string, { datos: Record<string, unknown>; enlaces?
   buzon: { datos: {}, enlaces: { buzon: "/demo/buzon" } },
   encuestas: { datos: { pregunta: "¿Qué café quieres que sumemos?" }, enlaces: { votar: "/demo/encuesta" } },
   cinta: { datos: { lema: "Envíos a todo Chile · Retiro en tienda · Paga como quieras" } },
+  // En vivo, sin video (sin red ni hora: la demo pasa los otros estados con la hora fija).
+  envivo: { datos: { envivo: { plataforma: "youtube", url: "https://www.youtube.com/@cafe/live", titulo: "Cata de café en vivo" } } },
   enlaces: {
     datos: {
       enlaces: [

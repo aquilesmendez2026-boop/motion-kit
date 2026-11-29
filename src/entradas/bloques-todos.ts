@@ -51,3 +51,8 @@ export { BloquePrecios, TEXTOS_PRECIOS } from "../bloques/BloquePrecios";
 export { BloqueEncabezado, TEXTOS_ENCABEZADO } from "../bloques/BloqueEncabezado";
 export { CapaTema, TEMAS_CON_CAPA } from "../bloques/CapaTema";
 export { EscenaHamburguesa } from "../bloques/EscenaHamburguesa";
+
+// En vivo (29-11).
+export { BloqueEnVivo, TEXTOS_ENVIVO } from "../bloques/BloqueEnVivo";
+export { CuentaRegresiva, PildoraVivo, TEXTOS_CUENTA } from "../bloques/CuentaRegresiva";
+export { NOMBRE_PLATAFORMA, incrustable, proximaVigente, restante, textoRestante } from "../bloques/envivo";
