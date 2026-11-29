@@ -36,8 +36,8 @@ test("bloques: EncabezadoSeccion dibuja etiqueta, título (h2 o h1) y frase", ()
   assert.match(html(h(EncabezadoSeccion, { etiqueta: "X", titulo: "T", como: "h1" })), /<h1[^>]*>T<\/h1>/);
 });
 
-test("bloques: los 22 íconos dibujan un svg escondido para el lector", () => {
-  assert.equal(NOMBRES_ICONOS.length, 22);
+test("bloques: los 27 íconos dibujan un svg escondido para el lector", () => {
+  assert.equal(NOMBRES_ICONOS.length, 27);
   for (const n of NOMBRES_ICONOS) assert.match(html(h(Icono, { trazo: ICONOS[n] })), /^<svg[^>]*aria-hidden="true"/, n);
 });
 

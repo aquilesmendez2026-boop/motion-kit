@@ -42,8 +42,18 @@ test("diseño: el contrato es el del backend, salvo $comentario, $origen y versi
   const { contratoDiseno } = await import("../src/diseno/contrato");
   const backend = JSON.parse(readFileSync(BACKEND, "utf8"));
   // El contrato solo suma: lo que motion-kit sumó y el backend todavía no copió (entre la etiqueta y la copia) se acepta.
-  const nuevas = Object.keys(contratoDiseno()).filter((k) => !(k in backend));
-  assert.equal(JSON.stringify(sin(contratoDiseno(), "$comentario", "$origen", "version", ...nuevas)), JSON.stringify(sin(backend, "$comentario", "$origen", "version")));
+  // Lo mismo con las versiones de un bloque: las del backend son el comienzo de las nuestras (se suman al final).
+  const nuestro = contratoDiseno() as Record<string, unknown> & { bloques: Record<string, string[]> };
+  const nuevas = Object.keys(nuestro).filter((k) => !(k in backend));
+  const bloques = Object.fromEntries(
+    Object.entries(nuestro.bloques).map(([tipo, vs]) => {
+      const delBackend: string[] | undefined = backend.bloques?.[tipo];
+      if (!delBackend) return [tipo, vs];
+      assert.deepEqual(vs.slice(0, delBackend.length), delBackend, `${tipo}: las versiones del backend van primero y en el mismo orden`);
+      return [tipo, delBackend];
+    }),
+  );
+  assert.equal(JSON.stringify(sin({ ...nuestro, bloques }, "$comentario", "$origen", "version", ...nuevas)), JSON.stringify(sin(backend, "$comentario", "$origen", "version")));
 });
 
 test("diseño: las paletas, los temas y las mezclas del contrato son los del contrato de temas", async () => {

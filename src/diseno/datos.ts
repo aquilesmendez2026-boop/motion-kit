@@ -77,7 +77,9 @@ export const BLOQUES = {
   ],
   "enlaces": [
     "botones",
-    "viva"
+    "viva",
+    "marquesina",
+    "redes"
   ],
   "episodios": [
     "lista",
