@@ -100,6 +100,8 @@ const REGLAS = [
   [/^(src\/armazon\/|src\/entradas\/armazon|demo\/Armazon)/, ["armazon"]],
   // Los bloques de la página (motion-kit/bloques): su vitrina.
   // (src/bloques/ cubre src/bloques/carta/: la carta de precios, motion-kit/carta, y su parte `carta`.)
+  // Los colores comunes (bloques/colores.ts): los usan el marco, los bloques y lo de alrededor de la página.
+  [/^src\/bloques\/colores/, ["marco", "armazon"]],
   [/^(src\/bloques\/carta\/|src\/entradas\/carta|demo\/Carta)/, ["bloques:carta"]],
   [/^(src\/bloques\/|src\/entradas\/bloques|demo\/Bloques)/, ["bloques"]],
   // La página de muestra del growshop: usa encabezados, relatos, momentos y estilos.
