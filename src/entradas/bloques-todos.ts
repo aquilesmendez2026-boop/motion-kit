@@ -52,6 +52,9 @@ export { BloqueEncabezado, TEXTOS_ENCABEZADO } from "../bloques/BloqueEncabezado
 export { CapaTema, TEMAS_CON_CAPA } from "../bloques/CapaTema";
 export { EscenaHamburguesa } from "../bloques/EscenaHamburguesa";
 
+// Bloques sueltos (29-11).
+export { BloqueRegistro, TEXTOS_REGISTRO, beneficiosDeRegistro } from "../bloques/BloqueRegistro";
+export { BloqueDirectorio, TEXTOS_DIRECTORIO } from "../bloques/BloqueDirectorio";
 // En vivo (29-11).
 export { BloqueEnVivo, TEXTOS_ENVIVO } from "../bloques/BloqueEnVivo";
 export { CuentaRegresiva, PildoraVivo, TEXTOS_CUENTA } from "../bloques/CuentaRegresiva";

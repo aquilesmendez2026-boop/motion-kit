@@ -38,6 +38,9 @@ const CARGAS: Record<string, () => Promise<Componente>> = {
   encabezado: () => import("./BloqueEncabezado").then((m) => m.BloqueEncabezado as unknown as Componente),
   // «En vivo» (29-11).
   envivo: () => import("./BloqueEnVivo").then((m) => m.BloqueEnVivo as unknown as Componente),
+  // Bloques sueltos (29-11).
+  registro: () => import("./BloqueRegistro").then((m) => m.BloqueRegistro as unknown as Componente),
+  directorio: () => import("./BloqueDirectorio").then((m) => m.BloqueDirectorio as unknown as Componente),
 };
 
 const listos = new Map<string, Componente>();

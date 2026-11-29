@@ -15,6 +15,7 @@ import { SelloPagina } from "./SelloPagina";
 import { BotonFijo } from "./BotonFijo";
 import { perezoso } from "./perezoso";
 import { hrefDe } from "./enlace";
+import { beneficiosDeRegistro } from "../bloques/registro-beneficios";
 import { ConRelatos, RelatoDeBloque, cargarRelatos as cargarRelatosMk, tieneRelatos } from "./Relatos";
 import { EncabezadoDelEquipo, cargarDirector, cargarEncabezado as cargarEncabezadoMk, type ColoresBase } from "./EncabezadoDelEquipo";
 import type { BloquesPagina, DisenoPagina, EnlacesPagina, NegocioPagina } from "./tipos";
@@ -119,8 +120,10 @@ function usePausa(raiz: React.RefObject<HTMLElement | null>) {
   });
 }
 
-export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, destacados = [], enlaceLista, sello = {}, pantallaCompleta = false, atributosBarra, atributosEncabezado, atributosPie, alEditarDescripcion, alCerrarAviso, sinLetras, urlArchivos, ahora = Date.now, ...resto }: PaginaProps) {
+export function Pagina({ diseno, estilo, negocio, bloques: bloquesDados = {}, enlaces = {}, destacados = [], enlaceLista, sello = {}, pantallaCompleta = false, atributosBarra, atributosEncabezado, atributosPie, alEditarDescripcion, alCerrarAviso, sinLetras, urlArchivos, ahora = Date.now, ...resto }: PaginaProps) {
   useStyles("armazon-pagina", estilos());
+  // El registro se arma solo con «Mi cuenta» y los beneficios de los bloques de la página (sin datos del front).
+  const bloques: BloquesPagina = enlaces.cuenta && bloquesDados.registro == null ? { ...bloquesDados, registro: { datos: { beneficios: beneficiosDeRegistro(diseno.bloques.filter((b) => b.visible).map((b) => b.tipo)) }, enlaces: { cuenta: enlaces.cuenta } } } : bloquesDados;
   const raiz = useRef<HTMLElement>(null);
   usePausa(raiz);
   const lista = bloquesVisibles(diseno, bloques, negocio, ahora());

@@ -38,6 +38,9 @@ export type { DatosSecciones, SeccionBloque, PropsSecciones } from "../bloques/B
 export type { DatosPrecios, EnlacesPrecios, ResumenLista, PropsPrecios } from "../bloques/BloquePrecios";
 // Tanda 6.
 export type { Accion, DatoPortada, DatosEncabezado, PropsEncabezado } from "../bloques/BloqueEncabezado";
+// Bloques sueltos (29-11).
+export type { DatosRegistro, EnlacesRegistro, PropsRegistro } from "../bloques/BloqueRegistro";
+export type { DatosDirectorio, PropsDirectorio, TarjetaDirectorio } from "../bloques/BloqueDirectorio";
 // En vivo (29-11).
 export type { DatosEnVivo, PropsEnVivo } from "../bloques/BloqueEnVivo";
 export type { EnVivo, Plataforma, Proxima } from "../bloques/envivo";

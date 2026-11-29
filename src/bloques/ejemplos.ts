@@ -7,6 +7,9 @@ export const EJEMPLOS: Record<string, { datos: Record<string, unknown>; enlaces?
   buzon: { datos: {}, enlaces: { buzon: "/demo/buzon" } },
   encuestas: { datos: { pregunta: "¿Qué café quieres que sumemos?" }, enlaces: { votar: "/demo/encuesta" } },
   cinta: { datos: { lema: "Envíos a todo Chile · Retiro en tienda · Paga como quieras" } },
+  // Bloques sueltos (29-11).
+  registro: { datos: { beneficios: ["Junta sellos y canjéalos por premios", "Reserva más rápido y ve tus horas"] }, enlaces: { cuenta: "/demo/cuenta" } },
+  directorio: { datos: { tarjetas: [{ tarjetaId: "d1", titulo: "Ni Tan Mal", descripcion: "El podcast de los jueves, en vivo y en todas las plataformas.", url: "https://example.com/ntm" }, { tarjetaId: "d2", titulo: "La Esquina Norte", descripcion: "Nuestro segundo local." }, { tarjetaId: "d3", titulo: "Canal de recetas", url: "https://example.com/recetas" }] } },
   // En vivo, sin video (sin red ni hora: la demo pasa los otros estados con la hora fija).
   envivo: { datos: { envivo: { plataforma: "youtube", url: "https://www.youtube.com/@cafe/live", titulo: "Cata de café en vivo" } } },
   enlaces: {

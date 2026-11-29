@@ -10,7 +10,7 @@ test("diseño: el catálogo trae los 22 bloques de diseno.json, más «envivo» 
   assert.deepEqual(Object.keys(BLOQUES), [
     "encabezado", "precios", "contacto", "ubicacion", "agenda", "sellos", "pedidos", "buzon", "encuestas", "resenas", "sorteos",
     "eventos", "novedades", "enlaces", "episodios", "galeria", "secciones", "clases", "calendario", "cotizaciones", "avisos", "cinta",
-    "envivo",
+    "envivo", "registro", "directorio",
   ]);
   assert.deepEqual(Object.keys(AJUSTES), ["fondo", "corte", "entrada", "botones", "aire", "alineacion", "ancho", "tarjetas", "espacio", "efecto", "alto", "letras", "botonFijo"]);
   assert.deepEqual(FIJOS, { arriba: ["avisos", "encabezado"], abajo: ["contacto", "ubicacion"] });

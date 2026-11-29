@@ -124,6 +124,12 @@ export const BLOQUES = {
   ],
   "envivo": [
     "video"
+  ],
+  "registro": [
+    "beneficios"
+  ],
+  "directorio": [
+    "tarjetas"
   ]
 } as const;
 

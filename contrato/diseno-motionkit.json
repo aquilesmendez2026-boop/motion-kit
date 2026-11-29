@@ -135,6 +135,12 @@
     ],
     "envivo": [
       "video"
+    ],
+    "registro": [
+      "beneficios"
+    ],
+    "directorio": [
+      "tarjetas"
     ]
   },
   "temas": {
