@@ -2,20 +2,11 @@
 // Con foto y precio, deslizándose de lado; cada uno lleva a su carta. Del front: bloques/LoMasPedido.tsx.
 import { enlaceDe } from "../comun";
 import type { Enlace } from "../tipos";
-import type { ItemPrecio, ListaPrecios } from "./tipos";
+import type { DestacadoCarta } from "./destacados";
 import { useEstilosCarta } from "./usar-estilos";
 
-/** Un producto destacado (la estrella en la lista de precios) con foto, y la lista de la que viene. */
-export type DestacadoCarta = { nombre: string; precio?: string; fotoUrl: string; listaId: string };
-
-/** Los destacados con foto de unas listas (los de la estrella), hasta `max`. */
-export function destacadosDe(listas: ListaPrecios[], max = 8): DestacadoCarta[] {
-  const es = (it: ItemPrecio) => Boolean(it.ficha?.etiquetas?.includes("recomendado") && it.fotoUrl && !it.agotado);
-  return listas
-    .flatMap((l) => (l.grupos ?? []).flatMap((g) => g.items.filter(es).map((it) => ({ nombre: it.nombre, ...(it.precio ? { precio: it.precio } : {}), fotoUrl: it.fotoUrl as string, listaId: l.listaId ?? "" }))))
-    .filter((d) => d.listaId)
-    .slice(0, max);
-}
+// destacadosDe vive en destacados.ts (sin el componente); se sigue exportando desde aquí por quien lo importe así.
+export { destacadosDe, type DestacadoCarta } from "./destacados";
 
 /**
  * «Lo más pedido». `enlaceLista` arma la URL de la carta de cada destacado (el front arma las suyas con linkNegocio); si

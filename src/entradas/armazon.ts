@@ -15,5 +15,10 @@ export type { SelloPaginaProps } from "../armazon/SelloPagina";
 // Quién carga los relatos y el encabezado del equipo: las pruebas de quien usa la página los cambian con su Provider.
 export { CargarRelatosArmazon, ESPERA_RELATOS_MS } from "../armazon/Relatos";
 export { CargarEncabezadoArmazon } from "../armazon/EncabezadoDelEquipo";
+// Los destacados de «lo más pedido» (la página los arma al cargar; el componente baja aparte) y el cargador de letras
+// del tema (el mismo que usa TemaArmazon: una letra se pide una sola vez). Pedidos del front del 29-11.
+export { destacadosDe } from "../bloques/carta/destacados";
+export type { DestacadoCarta } from "../bloques/carta/destacados";
+export { cargarLetra } from "../temas/letras";
 export { accionesEncabezado, bandaPortada, bloquesVisibles, botonFijo, datosBarra, filasDe, franjaDe, tieneDatos, TEXTO_ENLACE } from "../armazon/componer";
 export type * from "../armazon/tipos";

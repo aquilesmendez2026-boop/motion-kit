@@ -1,5 +1,15 @@
 # Cambios
 
+## 0.22.0 (29-11-2026)
+
+Dos pedidos del front.
+
+- **`destacadosDe` vive solo** (`src/bloques/carta/destacados.ts`) y sale también de `motion-kit/armazon`. La página
+  principal arma «lo más pedido» sin arrastrar el componente `LoMasPedido`, que sigue bajando aparte (~3,9 KB menos al
+  cargar en el front). `motion-kit/carta` lo sigue exportando.
+- **`cargarLetra` sale de `motion-kit/armazon-interna` y `motion-kit/armazon`:** es el mismo cargador que usa
+  `TemaArmazon`, así una letra se pide una sola vez.
+
 ## 0.21.0 (29-11-2026)
 
 Versiones nuevas, tanda 2 (plan: `docs/superpowers/plans/2026-11-29-versiones-tanda-2.md`).

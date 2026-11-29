@@ -7,7 +7,7 @@ import { useStyles } from "../utils/styles";
 import { Bloque, precargarBloques, type BloqueProps } from "../bloques/Bloque";
 import type { Enlace } from "../bloques/tipos";
 import type { BloqueGuardado } from "../diseno";
-import type { DestacadoCarta } from "../bloques/carta/LoMasPedido";
+import type { DestacadoCarta } from "../bloques/carta/destacados";
 import { accionesEncabezado, bandaPortada, bloquesVisibles, botonFijo, datosBarra, filasDe, franjaDe } from "./componer";
 import { TemaArmazon, type EstiloPagina } from "./TemaArmazon";
 import { BarraPagina } from "./BarraPagina";

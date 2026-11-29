@@ -1527,6 +1527,8 @@ Los 22 bloques de la página pública de La Mente salen de `motion-kit/bloques` 
     "var(--mk-acento)", … }}` en `PaginaInterna` (va al final y pisa). La tabla `docs/un-solo-motor/tabla-de-nombres.md`
     dice a qué `--mk-*` va cada una.
   - El pie va después de lo propio, no pegado al fondo: en una página corta (en pausa, cerrado), lo propio pone su alto.
+- **`destacadosDe` y `cargarLetra`** (v0.22.0) también salen de `motion-kit/armazon` (y `cargarLetra` de
+  `armazon-interna`): «lo más pedido» se arma sin traer su componente, y las letras se piden una vez.
 - **Para el panel y las pruebas del front:** `atributosEncabezado` (como `atributosBarra` y `atributosPie`) llega a la
   sección del encabezado, también al del equipo; `CargarRelatosArmazon` y `CargarEncabezadoArmazon` son contextos para
   cambiar quién carga los relatos y el encabezado del equipo. `precargarPagina` no los lee: en una prueba, se le pasan
