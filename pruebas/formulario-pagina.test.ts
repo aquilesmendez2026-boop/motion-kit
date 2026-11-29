@@ -89,3 +89,25 @@ test("formulario: los colores salen de la página (--mk-* con respaldo --lm-*), 
   const sueltos = css.replace(/var\([^()]*(\([^()]*\))*[^()]*\)/g, "").match(/#[0-9a-f]{3,8}\b/gi) ?? [];
   assert.deepEqual(sueltos, []);
 });
+
+// ── Arreglos de la revisión final (Opus, 29-11) ──────────────────────────────────────────────────────────────────────
+test("revisión: BotonPagina es «button» si no se dice (no envía el formulario sin querer); submit, si se pide", async () => {
+  const { BotonPagina } = await F();
+  assert.match(html(h(BotonPagina, null, "Agregar")), /<button[^>]*type="button"/);
+  assert.match(html(h(BotonPagina, { type: "submit" }, "Enviar")), /<button[^>]*type="submit"/);
+});
+
+test("revisión: los bordes de campos, opciones y cantidad salen del texto (3:1), no del borde suave", async () => {
+  const { estilosFormulario } = await F();
+  const css = estilosFormulario();
+  for (const sel of [".mk-fp-control{", ".mk-fp-opcion{", ".mk-fp-cantidad{"]) {
+    const regla = css.slice(css.indexOf(sel), css.indexOf("}", css.indexOf(sel)));
+    assert.match(regla, /border:2px solid color-mix\(in srgb,var\(--mk-texto/, sel);
+  }
+});
+
+test("revisión: en el formulario solo se anima transform y opacity", async () => {
+  const { estilosFormulario } = await F();
+  for (const m of estilosFormulario().matchAll(/transition:([^;}]+)/g))
+    for (const parte of m[1].split(",")) assert.match(parte.trim(), /^(none|transform|opacity)\b/, m[1]);
+});

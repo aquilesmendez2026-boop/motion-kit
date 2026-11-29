@@ -75,3 +75,15 @@ test("estudio: los estados del oscuro de «lamente» son los de TONOS_OSCURO (un
   for (const [tono, fondo] of Object.entries(TONOS_OSCURO)) assert.equal(v[`--mk-estado-${tono}`], fondo, tono);
   assert.equal(v["--mk-estado-texto"], TEXTO_TONO_OSCURO);
 });
+
+// ── Arreglos de la revisión final (Opus, 29-11) ──────────────────────────────────────────────────────────────────────
+test("revisión: Campo y Selector chicos vuelven a 16 px con el dedo (el iPhone no acerca la página)", () => {
+  assert.match(estilosCampo(), /@media \(pointer:coarse\)\{[^@]*\.mk-campo\[data-tamano=chico\][^}]*font-size:16px/);
+});
+
+test("revisión: un tema claro no corta --mk-bien, --mk-aviso ni los estados (los pone el front en :root)", () => {
+  for (const id of ["lamente", "cancha"]) {
+    const v = variablesDeTema(id, { para: "panel" }) as Record<string, string>;
+    for (const x of ["--mk-bien", "--mk-aviso", "--mk-estado-verde", "--mk-estado-texto"]) assert.ok(!(x in v), `${id} corta ${x}`);
+  }
+});

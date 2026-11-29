@@ -47,7 +47,7 @@ ${C(":disabled")}{border-style:dashed;background-color:color-mix(in srgb,var(--m
 .mk-campo[data-tamano=chico]{gap:4px;font-size:.875rem}
 .mk-campo[data-tamano=chico] :is(input:not([type=checkbox]):not([type=radio]),select){min-height:2.25rem}
 .mk-campo[data-tamano=chico] textarea{min-height:4rem}
-@media (pointer:coarse){.mk-campo[data-tamano=chico] :is(input:not([type=checkbox]):not([type=radio]),select){min-height:44px}}
+@media (pointer:coarse){.mk-campo[data-tamano=chico] :is(input:not([type=checkbox]):not([type=radio]),select,textarea){min-height:44px;font-size:16px}}
 @media (prefers-reduced-motion:reduce){${C()}{transition:none}${C(":focus-visible")}{transform:none}}`);
 
 /**

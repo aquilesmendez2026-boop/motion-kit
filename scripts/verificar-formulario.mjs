@@ -33,13 +33,20 @@ const CONTRASTES = (raiz) => {
     }
     return { r: 255, g: 255, b: 255, a: 1 };
   };
+  // Los bordes de lo que se completa o se toca (WCAG 1.4.11): 3:1 contra el fondo de alrededor (revisión final, 29-11).
+  const bordes = [...raiz.querySelectorAll(".mk-fp-control, .mk-fp-opcion:not([data-elegida]):not([data-deshabilitada]), .mk-fp-cantidad")].map((el) => {
+    const t = canal(getComputedStyle(el).borderTopColor);
+    const f = fondoDe(el.parentElement);
+    const [a, b] = [lum(t), lum(f)].sort((x, y) => y - x);
+    return { que: "borde " + el.className.split(" ")[0], razon: (a + 0.05) / (b + 0.05), min: 3 };
+  });
   const sel = ".mk-fp-boton[data-variante=principal], .mk-fp-boton[data-variante=secundario], .mk-fp-opcion:not([data-deshabilitada]), .mk-fp-etiqueta, .mk-fp-leyenda, .mk-fp-ayuda, .mk-fp-error, .mk-fp-control, .mk-fp-mensaje, .mk-fp-titulo, .mk-fp-numero, .mk-fp-pasos-texto";
   return [...raiz.querySelectorAll(sel)].map((el) => {
     const t = canal(getComputedStyle(el).color);
     const f = fondoDe(el);
     const [a, b] = [lum(t), lum(f)].sort((x, y) => y - x);
-    return { que: el.className.split(" ")[0] + (el.dataset.variante ? `:${el.dataset.variante}` : "") + (el.hasAttribute("data-elegida") ? ":elegida" : ""), razon: (a + 0.05) / (b + 0.05) };
-  });
+    return { que: el.className.split(" ")[0] + (el.dataset.variante ? `:${el.dataset.variante}` : "") + (el.hasAttribute("data-elegida") ? ":elegida" : ""), razon: (a + 0.05) / (b + 0.05), min: 4.5 };
+  }).concat(bordes);
 };
 
 for (const [ancho, alto] of [
@@ -71,8 +78,8 @@ for (const [ancho, alto] of [
     // Elegir algo en cada tema, para medir también el contraste de lo elegido.
     for (const t of TEMAS) {
       const r = await p.$eval(`[data-prueba="tema-${t}"]`, CONTRASTES);
-      const malos = r.filter((x) => x.razon < 4.5);
-      ok(r.length > 20 && malos.length === 0, `${t}: contraste AA en ${r.length} textos${malos.length ? " → " + malos.slice(0, 3).map((m) => `${m.que} ${m.razon.toFixed(2)}`).join(", ") : ""}`);
+      const malos = r.filter((x) => x.razon < x.min);
+      ok(r.length > 20 && malos.length === 0, `${t}: contraste AA en ${r.length} textos y bordes${malos.length ? " → " + malos.slice(0, 3).map((m) => `${m.que} ${m.razon.toFixed(2)}`).join(", ") : ""}`);
     }
 
     // El foco se ve: la primera opción del buzón, con el teclado.

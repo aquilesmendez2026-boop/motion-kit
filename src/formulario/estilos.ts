@@ -8,6 +8,8 @@ const RADIO_BOTON = "var(--mk-radio-boton,var(--lm-boton,.75rem))";
 const MAL = col("mal", "mal", "#b42318");
 const BIEN = col("bien", "bien", "#15803d");
 const FOCO = `outline:3px solid ${ACENTO};outline-offset:2px`;
+/** El borde de lo que se completa o se toca: sale del texto (3:1 sobre el fondo, WCAG 1.4.11), no del borde suave. */
+const BORDE_CONTROL = `color-mix(in srgb,${TEXTO} 62%,${FONDO})`;
 
 let css: string | undefined;
 export const estilosFormulario = () =>
@@ -17,9 +19,9 @@ export const estilosFormulario = () =>
 .mk-fp-etiqueta,.mk-fp-leyenda{font-size:.875rem;font-weight:600;color:${TEXTO}}
 .mk-fp-ayuda{margin:0;font-size:.85rem;color:${SUAVE}}
 .mk-fp-error{margin:0;font-size:.875rem;font-weight:700;color:${MAL}}
-.mk-fp-control{box-sizing:border-box;width:100%;min-height:48px;padding:.625rem .875rem;font:inherit;font-size:16px;line-height:1.4;color:${TEXTO};background:${FONDO};border:2px solid ${BORDE};border-radius:${RADIO};transition:border-color 120ms ease-out}
+.mk-fp-control{box-sizing:border-box;width:100%;min-height:48px;padding:.625rem .875rem;font:inherit;font-size:16px;line-height:1.4;color:${TEXTO};background:${FONDO};border:2px solid ${BORDE_CONTROL};border-radius:${RADIO}}
 .mk-fp-control::placeholder{color:${SUAVE};opacity:.8}
-.mk-fp-control:hover:not(:disabled){border-color:color-mix(in srgb,${TEXTO} 45%,${BORDE})}
+.mk-fp-control:hover:not(:disabled){border-color:${TEXTO}}
 .mk-fp-control:focus-visible{${FOCO};border-color:${ACENTO}}
 .mk-fp-control[aria-invalid=true]{border-color:${MAL}}
 .mk-fp-control:disabled{border-style:dashed;color:${SUAVE};cursor:not-allowed}
@@ -28,7 +30,7 @@ textarea.mk-fp-control{min-height:7.5rem;resize:vertical}
 .mk-fp-leyenda{padding:0;margin-bottom:2px}
 .mk-fp-opciones{display:flex;flex-wrap:wrap;gap:8px}
 .mk-fp-elegir[data-como=filas] .mk-fp-opciones{flex-direction:column;flex-wrap:nowrap}
-.mk-fp-opcion{position:relative;box-sizing:border-box;display:flex;align-items:center;gap:.625rem;min-height:48px;padding:.5rem 1rem;cursor:pointer;color:${TEXTO};background:${FONDO};border:2px solid ${BORDE};border-radius:${RADIO_BOTON};transition:transform 120ms ease-out}
+.mk-fp-opcion{position:relative;box-sizing:border-box;display:flex;align-items:center;gap:.625rem;min-height:48px;padding:.5rem 1rem;cursor:pointer;color:${TEXTO};background:${FONDO};border:2px solid ${BORDE_CONTROL};border-radius:${RADIO_BOTON};transition:transform 120ms ease-out}
 .mk-fp-elegir[data-como=filas] .mk-fp-opcion{border-radius:${RADIO};padding:.75rem 1rem}
 .mk-fp-opcion input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 .mk-fp-opcion:has(input:focus-visible){${FOCO}}
@@ -52,7 +54,7 @@ textarea.mk-fp-control{min-height:7.5rem;resize:vertical}
 .mk-fp-boton[aria-busy=true]{opacity:.85;cursor:progress}
 .mk-fp-girando{width:1rem;height:1rem;border:2px solid currentColor;border-right-color:transparent;border-radius:999px;animation:mk-fp-girar 700ms linear infinite}
 @keyframes mk-fp-girar{to{transform:rotate(360deg)}}
-.mk-fp-cantidad{display:inline-flex;align-items:center;gap:.25rem;border:2px solid ${BORDE};border-radius:${RADIO_BOTON};background:${FONDO}}
+.mk-fp-cantidad{display:inline-flex;align-items:center;gap:.25rem;border:2px solid ${BORDE_CONTROL};border-radius:${RADIO_BOTON};background:${FONDO}}
 .mk-fp-cantidad button{display:inline-grid;place-items:center;min-width:44px;min-height:44px;padding:0;font:inherit;font-size:1.25rem;font-weight:700;color:${TEXTO};background:transparent;border:0;border-radius:${RADIO_BOTON};cursor:pointer;transition:transform 120ms ease-out}
 .mk-fp-cantidad button:focus-visible{${FOCO}}
 .mk-fp-cantidad button:active:not([aria-disabled=true]){transform:scale(.92)}
@@ -73,4 +75,4 @@ textarea.mk-fp-control{min-height:7.5rem;resize:vertical}
 .mk-fp-mensaje-texto{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
 .mk-fp-mensaje-titulo{font-weight:700}
 .mk-fp-tarjeta{box-sizing:border-box;display:flex;flex-direction:column;gap:1rem;padding:1.25rem;color:${TEXTO};background:${SUPERFICIE};border:1px solid ${BORDE};border-radius:var(--mk-esquina,1rem);min-width:0}
-@media (prefers-reduced-motion:reduce){.mk-fp-control,.mk-fp-opcion,.mk-fp-boton,.mk-fp-cantidad button{transition:none}.mk-fp-opcion:active,.mk-fp-boton:active,.mk-fp-cantidad button:active{transform:none}.mk-fp-girando{animation:none;border-right-color:currentColor;opacity:.6}}`);
+@media (prefers-reduced-motion:reduce){.mk-fp-opcion,.mk-fp-boton,.mk-fp-cantidad button{transition:none}.mk-fp-opcion:active,.mk-fp-boton:active,.mk-fp-cantidad button:active{transform:none}.mk-fp-girando{animation:none;border-right-color:currentColor;opacity:.6}}`);

@@ -59,7 +59,7 @@ function Buzon() {
           {(a11y) => <TextoLargoPagina {...a11y} value={mensaje} onChange={(e) => setMensaje(e.target.value)} maxLength={1000} />}
         </CampoPagina>
         <CampoPagina etiqueta="Tu nombre (opcional)">{(a11y) => <EntradaPagina {...a11y} autoComplete="name" />}</CampoPagina>
-        <BotonPagina cargando={enviando} completo data-prueba="enviar">
+        <BotonPagina type="submit" cargando={enviando} completo data-prueba="enviar">
           {enviando ? "Enviando…" : "Enviar"}
         </BotonPagina>
       </FormularioPagina>
@@ -118,6 +118,8 @@ function Reserva() {
   const [paso, setPaso] = useState(2);
   const [hora, setHora] = useState<string>();
   const titulo = useRef<HTMLHeadingElement>(null);
+  // Un ref de botón común, como lo usa el front (revisión final: el tipo antes lo rechazaba).
+  const siguiente = useRef<HTMLButtonElement>(null);
   const ir = (n: number) => {
     setPaso(n);
     requestAnimationFrame(() => titulo.current?.focus());
@@ -148,7 +150,7 @@ function Reserva() {
         <BotonPagina type="button" variante="secundario" deshabilitado={paso === 1} onClick={() => ir(paso - 1)}>
           Atrás
         </BotonPagina>
-        <BotonPagina type="button" deshabilitado={paso === 2 && !hora} onClick={() => ir(Math.min(3, paso + 1))} data-prueba="siguiente">
+        <BotonPagina ref={siguiente} type="button" deshabilitado={paso === 2 && !hora} onClick={() => ir(Math.min(3, paso + 1))} data-prueba="siguiente">
           Siguiente
         </BotonPagina>
       </div>

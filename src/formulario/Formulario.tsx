@@ -11,6 +11,7 @@ import {
   type InputHTMLAttributes,
   type MouseEvent,
   type ReactNode,
+  type Ref,
   type TextareaHTMLAttributes,
 } from "react";
 import { useStyles } from "../utils/styles";
@@ -161,7 +162,7 @@ export type BotonPaginaProps = BotonPropio &
   ((Omit<ButtonHTMLAttributes<HTMLButtonElement>, "disabled"> & { href?: undefined }) | (AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }));
 
 /** El botón de una página interna; con `href`, un enlace con el mismo aspecto. */
-export const BotonPagina = /* @__PURE__ */ forwardRef<HTMLButtonElement & HTMLAnchorElement, BotonPaginaProps>(function BotonPagina(props, ref) {
+export const BotonPagina = /* @__PURE__ */ forwardRef<HTMLButtonElement | HTMLAnchorElement, BotonPaginaProps>(function BotonPagina(props, ref) {
   useEstilos();
   const { variante = "principal", cargando = false, completo = false, deshabilitado = false, className, children, onClick, ...resto } = props as BotonPropio &
     ButtonHTMLAttributes<HTMLButtonElement> & { href?: string; onClick?: (e: MouseEvent<HTMLElement>) => void };
@@ -185,13 +186,14 @@ export const BotonPagina = /* @__PURE__ */ forwardRef<HTMLButtonElement & HTMLAn
   );
   if (typeof resto.href === "string")
     return (
-      <a ref={ref} {...(resto as AnchorHTMLAttributes<HTMLAnchorElement>)} {...comun}>
+      <a ref={ref as Ref<HTMLAnchorElement>} {...(resto as AnchorHTMLAttributes<HTMLAnchorElement>)} {...comun}>
         {contenido}
       </a>
     );
-  const { type = "submit", ...boton } = resto as ButtonHTMLAttributes<HTMLButtonElement>;
+  // «button» si no se dice, como el Button de Chakra y BotonPanel: un botón suelto dentro de un formulario no lo envía.
+  const { type = "button", ...boton } = resto as ButtonHTMLAttributes<HTMLButtonElement>;
   return (
-    <button ref={ref} type={type} {...boton} {...comun}>
+    <button ref={ref as Ref<HTMLButtonElement>} type={type} {...boton} {...comun}>
       {contenido}
     </button>
   );

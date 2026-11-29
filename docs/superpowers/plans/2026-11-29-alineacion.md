@@ -71,3 +71,28 @@ estilos propios y las páginas internas sin Chakra ni el puente `--lm-*`. Análi
 
 Revisión con Opus, arreglos con prueba, `verificar --desde=v0.27.2` y `humo`, documentos (CATALOGO y CHANGELOG),
 encargo al front, avance y mapa, y el OK de Aquiles para publicar.
+
+## Revisión final (Opus, 29-11)
+
+Sin críticos. Pruebas de las tres tandas: `verificar --desde=v0.27.2` (10 pruebas) y `humo`, todo bien.
+
+- **Arreglado, cada uno con una prueba que falló primero:**
+  - `BotonPagina` era `submit` si no se decía: un botón suelto enviaba el formulario. Ahora es `button`, como el
+    Button de Chakra y `BotonPanel`.
+  - Los bordes de campos, opciones y cantidad daban 1,3:1. Ahora salen del texto (`color-mix`, 62 %) y dan 3:1 o
+    más. `verificar-formulario` los mide en los cuatro temas.
+  - `Campo` y `Selector` chicos quedaban en 14 px y el iPhone acercaba la página. Con el dedo, vuelven a 16 px.
+  - El oscuro de «lamente» hacía que todos los temas cortaran `--mk-bien`, `--mk-aviso` y los estados, y lo que el
+    front pone en `:root` dejaba de llegar. `oscuroDetalle` ya no entra en la lista de corte.
+  - `.mk-fp-control` animaba `border-color`, y solo se anima transform y opacity.
+  - El `ref` de `BotonPagina` no aceptaba un `useRef<HTMLButtonElement>`. La vitrina lo usa y el chequeo de tipos
+    lo revisa.
+- **Menores, para después:**
+  - Un `MensajePagina` «bien» que se monta ya con su texto puede no leerse: dejar la región montada o darle el foco.
+  - El foco de una opción sale solo con `:has()` (Firefox anterior a la 121 y WebView anterior a la 105, sin foco
+    visible). Sumar `:focus-within` de respaldo.
+  - `ElegirPagina`: `aria-invalid` en el `fieldset` no lo lee nadie; falta `role="radiogroup"` o marcar cada control.
+    Un radio con un arreglo como valor marca varios.
+  - `BotonPagina` ocupado se anuncia como «no disponible», no como «enviando». Con `href`, el clic del medio navega.
+  - `CantidadPagina`: el número no queda unido a los botones (usar `<output>` o `aria-describedby`).
+  - `PasosPagina` con `nombres` vacío o `actual` NaN; el paso actual y los hechos se ven iguales.

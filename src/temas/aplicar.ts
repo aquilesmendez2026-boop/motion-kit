@@ -11,7 +11,9 @@ const LETRAS = ["fuenteTexto", "fuenteTitulo", "fuenteCartel"] as const;
 /** Lo que un tema de la página dice de sus títulos (TemaPagina del front). */
 const TITULO = ["--mk-titulo-peso", "--mk-titulo-espaciado", "--mk-titulo-mayusculas", "--mk-titulo-brillo"];
 /** Las variables de detalle que usa algún tema (por ejemplo `--mk-campo-foco`). */
-const DETALLES = [...new Set(TEMAS.flatMap((t) => [...Object.keys(t.detalle ?? {}), ...Object.keys(t.panel?.detalle ?? {}), ...Object.keys(t.oscuroDetalle ?? {})]))].sort();
+const DETALLES = [...new Set(TEMAS.flatMap((t) => [...Object.keys(t.detalle ?? {}), ...Object.keys(t.panel?.detalle ?? {})]))].sort();
+// Lo de `oscuroDetalle` (bien, aviso, los estados) no se corta: en claro lo pone el front en :root y las piezas lo heredan
+// (revisión final del 29-11). En oscuro, el tema lo pone igual.
 
 /** Todas las variables que declara un tema, en orden. */
 export const VARIABLES_TEMA: string[] = [
