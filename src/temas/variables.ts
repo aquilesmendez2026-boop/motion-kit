@@ -41,12 +41,22 @@ export interface OpcionesVariables {
   paleta?: Pick<Paleta, "colores">;
   /** Los colores del modo oscuro, si el tema los tiene. */
   oscuro?: boolean;
+  /** «compacta» (el inspector del Estudio): línea fina y esquinas chicas, encima de lo del tema. */
+  densidad?: "normal" | "compacta";
   /** Qué se pone en `initial` antes; por defecto, VARIABLES_TODAS. */
   cortar?: readonly string[];
 }
 
 /** Las variables del tema para ese lado (en el panel, su versión del panel es completa: no hereda de la página). */
-export function variablesDe(tema: Tema, { para, paleta, oscuro = false, cortar = VARIABLES_TODAS }: OpcionesVariables): Record<string, string> {
+/** La densidad del Estudio (de su capa en el front, 29-11): línea fina en vez del trazo grueso y esquinas más chicas. */
+export const DENSIDAD_COMPACTA: Record<string, string> = {
+  "--mk-trazo": "1px solid var(--mk-borde)",
+  "--mk-radio-tarjeta": "8px",
+  "--mk-radio-boton": "6px",
+  "--mk-radio-campo": "6px",
+};
+
+export function variablesDe(tema: Tema, { para, paleta, oscuro = false, densidad = "normal", cortar = VARIABLES_TODAS }: OpcionesVariables): Record<string, string> {
   const l: Lado = para === "panel" && tema.panel ? tema.panel : tema;
   const out: Record<string, string> = Object.fromEntries(cortar.map((v) => [v, "initial"]));
   const colores: Partial<Colores> = { ...(paleta ? paleta.colores : l.colores), ...(oscuro ? tema.oscuro : undefined) };
@@ -63,5 +73,6 @@ export function variablesDe(tema: Tema, { para, paleta, oscuro = false, cortar =
   }
   for (const [d, v] of Object.entries(l.detalle ?? {})) out[`--mk-${d}`] = v;
   if (oscuro) for (const [d, v] of Object.entries(tema.oscuroDetalle ?? {})) out[`--mk-${d}`] = v;
+  if (densidad === "compacta") Object.assign(out, DENSIDAD_COMPACTA);
   return out;
 }

@@ -1,5 +1,20 @@
 # Cambios
 
+## 0.31.0 (29-11-2026)
+
+Alineación con el front, tanda 4: lo último que el Estudio tomaba de Chakra o de su propia capa.
+
+- **En `motion-kit/interfaz`:** `MenuPanel`, `Dialogo`, `Pestanas` y `Tabla`; `BotonPanel` con `tono="texto"`;
+  `TONOS_OSCURO` y `TEXTO_TONO_OSCURO`.
+- **`densidad: "compacta"`** en `variablesDe` y `variablesDeTema` (`DENSIDAD_COMPACTA`): la capa del Estudio.
+- **En `motion-kit/piezas-pagina`, los textos del front:** `promedioLegible`, `totalLegible`, `fechaResena`,
+  `nombreDeRed`, `cuposLegible`, `lunesDe`, `etiquetaDiaMes`, `etiquetaFechaALas` y `ahoraEnChile`.
+- Vitrina `#inspector` y prueba visual `verificar-inspector`.
+- **Topes:**
+  - `interfaz` 30,9 y `piezas-pagina` 6,3;
+  - las piezas sueltas con `BotonPanel` (Toast 3,6, BotonQueGuarda 2,4, Copiar 2,1, BotonPanel 2 y
+    BarraLateral 3,5).
+
 ## 0.30.0 (29-11-2026)
 
 Alineación con el front, tanda 3: los formularios de las páginas internas (plan:

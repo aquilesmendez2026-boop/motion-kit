@@ -39,6 +39,7 @@ const VITRINAS = [
   ["#temas", "[data-prueba=selector-temas]"],
   ["#marco", "[data-prueba=marco]"],
   ["#formulario", "[data-prueba=formulario]"],
+  ["#inspector", "[data-prueba=inspector]"],
   ["#bloques", "[data-prueba=bloques]"],
   ["#armazon?d=comida-3", "[data-prueba=armazon]"],
   ["#taller", "[data-prueba=taller]"],

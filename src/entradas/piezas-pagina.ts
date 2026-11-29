@@ -10,5 +10,6 @@ export { ParAntesDespues, paresDe, nombreDelPar } from "../bloques/ParAntesDespu
 export type { FotoConPie, ParDeFotos } from "../bloques/ParAntesDespues";
 export * from "../bloques/fechas";
 export { esLinkResenaGoogle } from "../bloques/resena-google";
+export { promedioLegible, totalLegible, fechaResena, nombreDeRed, cuposLegible } from "../bloques/legibles";
 export { EncabezadoDelEquipo, CargarEncabezadoArmazon, cargarEncabezado } from "../armazon/EncabezadoDelEquipo";
 export type { CargarModulo } from "../armazon/EncabezadoDelEquipo";

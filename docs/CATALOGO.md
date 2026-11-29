@@ -1600,6 +1600,21 @@ Lo que pedía el análisis de la fase 5 (`cerebro-aquiles/lamente/ANALISIS_2026-
 - `BotonPanel` con `tamano="icono"` (44 × 44, lleva `aria-label`) y `tono="fantasma"`. Con `aria-pressed`, el presionado
   se marca con el acento.
 - `Pastilla` con el tono `azul`. `TONOS_OSCURO` y `TEXTO_TONO_OSCURO`: los mismos tonos sobre oscuro, todos AA.
+- **Tanda 4 (v0.31.0), lo que el Estudio tomaba de Chakra:**
+  - `MenuPanel`: un botón que abre una lista de acciones (flechas, Inicio, Fin, Escape con el foco de vuelta; Tab y
+    tocar afuera cierran; las deshabilitadas se saltan; `peligro` en rojo).
+  - `Dialogo`: modal con título, descripción y acciones. El foco entra y queda atrapado, Escape o tocar afuera
+    cierran, el foco vuelve y la página de atrás no se desplaza. Va al final del body, con las variables del tema de
+    donde se abrió.
+  - `Pestanas`: tablist, tab y tabpanel enlazados. Solo la activa se enfoca con Tab; las flechas activan.
+  - `Tabla`: título (`caption`), encabezados de columna y de fila, su propio desplazamiento (enfocable, con nombre) y
+    un texto sin filas.
+  - `BotonPanel` con `tono="texto"`.
+  - `densidad: "compacta"` en `variablesDe` y `variablesDeTema`: línea fina y esquinas de 8, 6 y 6 px
+    (`DENSIDAD_COMPACTA`).
+  - Vitrina `#inspector` (el Estudio de mentira, en oscuro y compacto) y prueba visual `verificar-inspector`.
+- En `motion-kit/piezas-pagina`, los textos del front tal cual: `promedioLegible`, `totalLegible`, `fechaResena`,
+  `nombreDeRed`, `cuposLegible`, `lunesDe`, `etiquetaDiaMes`, `etiquetaFechaALas` y `ahoraEnChile`.
 - **El oscuro de «lamente» es completo:** los 7 colores (el acento pasa a `#C084FC`, con su tinta oscura), el cartel y
   `oscuroDetalle` (bien, mal, aviso, el cielo, el foco del campo y los estados). `variablesDe(tema, { oscuro: true })`
   los pone. Para que la vista previa no herede el tema del Estudio, `variablesDe(tema, { cortar: VARIABLES_TODAS })`

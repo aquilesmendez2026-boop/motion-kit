@@ -45,10 +45,10 @@ export const adornosDe = (id: string | undefined, para: Para): string[] => lado(
  * Todas las variables de un tema para un lado. `paleta` cambia solo los colores (en la página, el negocio la elige);
  * `oscuro`, los colores del modo oscuro si el tema los tiene.
  */
-export function variablesDeTema(id: string | undefined, { para, paleta, oscuro = false }: { para: Para; paleta?: string; oscuro?: boolean }): Record<string, string> {
+export function variablesDeTema(id: string | undefined, { para, paleta, oscuro = false, densidad }: { para: Para; paleta?: string; oscuro?: boolean; densidad?: "normal" | "compacta" }): Record<string, string> {
   const t = buscarTema(id, para);
   const l = lado(t, para);
   // Una paleta que el catálogo aún no tiene (el backend puede sumarla antes) cae a la del tema.
   const pal = PALETAS.find((p) => p.id === paleta) ?? PALETAS.find((p) => p.id === t.paleta);
-  return variablesDe(t, { para, paleta: paleta || !l.colores ? pal : undefined, oscuro, cortar: VARIABLES_TEMA });
+  return variablesDe(t, { para, paleta: paleta || !l.colores ? pal : undefined, oscuro, densidad, cortar: VARIABLES_TEMA });
 }

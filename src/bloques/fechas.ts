@@ -67,3 +67,30 @@ export function duracionLegible(s: number): string {
 export const cupos = (n: number) => (n <= 0 ? "Sin cupos" : n === 1 ? "Queda 1 cupo" : `Quedan ${n} cupos`);
 /** «Ganó Camila. ¡Felicitaciones!» (agrega el punto si el nombre no lo trae). */
 export const textoGanador = (ganador: string): string => `Ganó ${ganador.trimEnd().endsWith(".") ? ganador.trimEnd() : `${ganador.trimEnd()}.`} ¡Felicitaciones!`;
+
+// ── Las que el front tenía aparte (lamente-front, packages/ui/src/fechas.ts), transcritas el 29-11 ──────────────────
+/** El lunes de la semana de la fecha (el domingo pertenece a la semana que termina). */
+export const lunesDe = (fecha: string): string => sumarDias(fecha, -((diaSemana(fecha) + 6) % 7));
+
+/** «30 de noviembre»: el día y el mes de una fecha de calendario, sin año; `""` si la fecha no es válida. */
+export const etiquetaDiaMes = (fecha: string): string => {
+  if (!diaValido(fecha)) return "";
+  const [, m, d] = fecha.split("-").map(Number);
+  return `${d} de ${MESES[m - 1]}`;
+};
+
+/** «el sábado 28 de noviembre a las 11:00»: para frases como «Te esperamos …». Sin hora válida, «el sábado 28 de noviembre»; con fecha inválida, `""`. */
+export const etiquetaFechaALas = (fecha: string, hora: string): string => {
+  if (!diaValido(fecha)) return "";
+  return horaValida(hora) ? `el ${etiquetaLarga(fecha)} a las ${hora}` : `el ${etiquetaLarga(fecha)}`;
+};
+
+/** La fecha y los minutos del día en Chile (para «abierto ahora» de pedidos en el navegador, página prearmada). */
+export const ahoraEnChile = (ahora: Date = new Date()): { fecha: string; minutos: number } => {
+  const partes = Object.fromEntries(
+    new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(ahora)
+      .map((p) => [p.type, p.value]),
+  );
+  return { fecha: `${partes.year}-${partes.month}-${partes.day}`, minutos: Number(partes.hour) * 60 + Number(partes.minute) };
+};

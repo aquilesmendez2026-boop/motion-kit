@@ -115,8 +115,10 @@ const REGLAS = [
   [/^(src\/bloques\/|src\/entradas\/bloques|demo\/Bloques)/, ["bloques", "taller"]],
   // La página de muestra del growshop: usa encabezados, relatos, momentos y estilos.
   [/^(demo\/Growshop|demo\/growshop\/|src\/(encabezados|relatos|momentos|estilos|receta)\/)/, ["growshop"]],
+  // El inspector del Estudio (tanda 4 de la alineación): sus piezas nuevas y su vitrina; también las del panel.
+  [/^(src\/interfaz\/(MenuPanel|Dialogo|Pestanas|Tabla)|demo\/Inspector)/, ["inspector", "panel"]],
   // Las piezas del panel (motion-kit/interfaz) y las que toman sus colores: la vitrina #panel y la de piezas.
-  [/^(src\/interfaz\/|src\/entradas\/interfaz|src\/components\/(Toast|BottomSheet|TabBar|Skeleton)|demo\/Panel)/, ["panel", "piezas"]],
+  [/^(src\/interfaz\/|src\/entradas\/interfaz|src\/components\/(Toast|BottomSheet|TabBar|Skeleton)|demo\/Panel)/, ["panel", "piezas", "inspector"]],
   // motion-kit/interfaz solo reexporta piezas de interfaz (su peso y lo que arrastra lo revisan npm test y probar-paquete).
   [/^(src\/(piezas|components)\/|src\/entradas\/interfaz|demo\/Piezas)/, ["piezas"]],
   [/^(src\/plantillas\/|demo\/(Estudio|Plantilla|plantillas\/))/, ["estilos", "biblioteca"]],

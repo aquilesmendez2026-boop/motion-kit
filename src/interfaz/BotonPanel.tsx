@@ -9,7 +9,7 @@ export interface BotonPanelProps extends ButtonHTMLAttributes<HTMLButtonElement>
   tamano?: "grande" | "chico" | "icono";
   /** En el chico o el de ícono: `principal` (amarillo de cartel), `peligro` (rojo) o `fantasma` (sin fondo ni sombra).
    * Con `aria-pressed`, el presionado se marca con el acento. */
-  tono?: "principal" | "peligro" | "fantasma";
+  tono?: "principal" | "peligro" | "fantasma" | "texto";
 }
 
 const T = "var(--mk-texto,#1C1A22)";
@@ -32,6 +32,8 @@ export const estilosBotonPanel = () =>
 .mk-bp[data-tamano=icono]:active:not(:disabled):not([aria-disabled=true]){transform:translateY(1px)}
 .mk-bp[data-tono=fantasma]{background:transparent;color:${T};border-color:var(--mk-fantasma-borde,color-mix(in srgb,${T} 28%,transparent));box-shadow:none}
 .mk-bp[data-tono=fantasma]:hover:not(:disabled):not([aria-disabled=true]){background:color-mix(in srgb,${T} 8%,transparent)}
+.mk-bp[data-tono=texto]{background:transparent;border-color:transparent;box-shadow:none;text-decoration:underline;text-underline-offset:3px}
+.mk-bp[data-tono=texto]:hover:not(:disabled):not([aria-disabled=true]){background:color-mix(in srgb,var(--mk-texto,#1C1A22) 6%,transparent)}
 .mk-bp[aria-pressed=true]{background:var(--mk-acento,#9333ea);color:var(--mk-sobre-acento,#fff);border-color:var(--mk-acento,#9333ea)}
 .mk-bp[aria-pressed=true]:hover:not(:disabled):not([aria-disabled=true]){background:var(--mk-acento,#9333ea)}
 @media (prefers-reduced-motion:reduce){.mk-bp{transition:none}.mk-bp:is(:hover,:active){transform:none!important}}`);

@@ -23,6 +23,7 @@ import { Growshop } from "./Growshop";
 import { TemasVitrina } from "./Temas";
 import { MarcoVitrina } from "./Marco";
 import { FormularioVitrina } from "./Formulario";
+import { InspectorVitrina } from "./Inspector";
 import { BloquesVitrina } from "./Bloques";
 import { ArmazonVitrina } from "./Armazon";
 import { Taller } from "./Taller";
@@ -36,7 +37,7 @@ import "./demo.css";
 
 // Navegación mínima por hash: "#landing" muestra la plantilla de ejemplo.
 // Sin hash o con «#» solo es la portada (los enlaces «← Demo» y el botón atrás del navegador llegan así).
-const RUTAS = /^(#(landing|efectos|piezas|estudio|encabezados(?:\?id=[\w-]+)?|biblioteca|relatos|hilos|momentos|profundidad|director(?:\?d=[\w-]*)?|luz(?:\?d=[\w-]*)?|panel-piezas|panel(?:\?s=[\w-]+)?|comic|growshop|temas|marco|formulario(?:\?[\w=&-]*)?|bloques(?:\?[\w=&-]*)?|armazon(?:\?[\w=&-]*)?|taller(?:\?[\w=&.%-]*)?|carta-precios(?:\?[\w=&-]*)?|propuesta|guia|pagina(?:\?d=[\w-]*)?|vista\?d=[\w-]*|banco\?d=[\w-]*|plantilla\/[\w-]+)?)?$/;
+const RUTAS = /^(#(landing|efectos|piezas|estudio|encabezados(?:\?id=[\w-]+)?|biblioteca|relatos|hilos|momentos|profundidad|director(?:\?d=[\w-]*)?|luz(?:\?d=[\w-]*)?|panel-piezas|panel(?:\?s=[\w-]+)?|comic|growshop|temas|marco|inspector|formulario(?:\?[\w=&-]*)?|bloques(?:\?[\w=&-]*)?|armazon(?:\?[\w=&-]*)?|taller(?:\?[\w=&.%-]*)?|carta-precios(?:\?[\w=&-]*)?|propuesta|guia|pagina(?:\?d=[\w-]*)?|vista\?d=[\w-]*|banco\?d=[\w-]*|plantilla\/[\w-]+)?)?$/;
 
 // Navegación mínima por hash. Los enlaces internos de una página (#carta, #contacto) solo desplazan.
 function Root() {
@@ -72,6 +73,7 @@ function Root() {
   if (ruta === "#temas") return <TemasVitrina />;
   if (ruta === "#marco") return <MarcoVitrina />;
   if (ruta.startsWith("#formulario")) return <FormularioVitrina key={ruta} />;
+  if (ruta === "#inspector") return <InspectorVitrina />;
   if (ruta.startsWith("#bloques")) return <BloquesVitrina key={ruta} />;
   if (ruta.startsWith("#armazon")) return <ArmazonVitrina key={ruta} />;
   // El taller no se vuelve a montar con cada cambio: la barra y la vista guardan su estado en la dirección sin hashchange.
