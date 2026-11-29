@@ -111,3 +111,38 @@ test("tanda1: eventos con fecha mala, sin descripción ni lugar, o sin eventos, 
   }
   assert.equal([...eventos("lista").matchAll(/data-mk-parte="linea"/g)].length, 3);
 });
+
+// ── Tarea 3: encabezado «neon» ───────────────────────────────────────────────────────────────────────────────────────
+import { BloqueEncabezado } from "../src/bloques/BloqueEncabezado";
+import { estilosEncabezado } from "../src/bloques/encabezado-css";
+
+const neon = (datos: Record<string, unknown>) => html(h(BloqueEncabezado, { franja: "fondo", version: "neon", datos: { nombre: "Café La Esquina", descripcion: "Café de especialidad.", acciones: [{ texto: "Reservar", href: "#agenda" }], ...datos } } as never));
+
+test("tanda1: el contrato suma neon al final del encabezado", () => {
+  assert.equal(BLOQUES.encabezado[BLOQUES.encabezado.length - 1], "neon");
+  assert.equal(BLOQUES.encabezado[0], "centrado");
+});
+
+test("tanda1: neon con logo — el logo es el letrero y el h1 queda para el lector", () => {
+  const a = neon({ logoUrl: "https://x/logo.png" });
+  assert.match(a, /data-version="neon"/);
+  assert.match(a, /<div[^>]*data-neon=""[^>]*>[^]*?<img[^>]*alt="Logo de Café La Esquina"/);
+  assert.match(a, /<h1[^>]*class="mk-bq-enc-oculto"[^>]*>Café La Esquina<\/h1>/);
+  assert.equal([...a.matchAll(/<h1/g)].length, 1);
+  assert.match(a, /data-halo=""/);
+  assert.match(a, /href="#agenda"/);
+});
+
+test("tanda1: neon sin logo — el nombre es el letrero y se ve", () => {
+  const a = neon({});
+  assert.match(a, /<h1[^>]*data-neon=""/);
+  assert.doesNotMatch(a, /mk-bq-enc-oculto/);
+});
+
+test("tanda1: el titileo del neón anima solo la opacidad y se apaga con movimiento reducido", () => {
+  const c = estilosEncabezado();
+  const k = /@keyframes mk-enc-neon\{([^]*?)\}\}/.exec(c)?.[1] ?? "";
+  assert.ok(k.length > 0, "hay keyframes del neón");
+  assert.deepEqual([...new Set([...k.matchAll(/([a-z-]+):/g)].map((m) => m[1]))], ["opacity"]);
+  assert.match(c, /@media \(prefers-reduced-motion:reduce\)\{[^}]*\[data-neon\][^}]*animation:none/);
+});

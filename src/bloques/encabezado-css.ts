@@ -1,4 +1,4 @@
-// El CSS del encabezado (la portada) en sus nueve composiciones. Perezoso. Los cortes de pantalla (`md`, 48rem) son los
+// El CSS del encabezado (la portada) en sus diez composiciones. Perezoso. Los cortes de pantalla (`md`, 48rem) son los
 // del front; las dos columnas dependen del ancho de la página (container query, 40rem), como allá.
 import { ACENTO, BORDE, FONDO, FUENTE_TITULO, MD, RADIO_BOTON, REDONDA, SOBRE_ACENTO, SUAVE, SUPERFICIE, TEXTO, esquina, ACENTO_TEXTO } from "./comun";
 
@@ -74,6 +74,17 @@ ${MD}{.mk-bq-enc-v-banda{padding-block:2rem}}
 .mk-bq-enc-v-editorial{display:grid;grid-template-columns:1fr;gap:1.25rem;align-items:center;padding-block:1rem}
 ${MD}{.mk-bq-enc-v-editorial{padding-block:2.5rem}}
 ${COL}{.mk-bq-enc-v-editorial{grid-template-columns:1fr auto;column-gap:3rem}}
+@keyframes mk-enc-neon{0%{opacity:0}12%{opacity:1}18%{opacity:.25}26%{opacity:1}32%{opacity:.4}40%,100%{opacity:1}}
+.mk-bq-enc-v-neon{position:relative;justify-content:center;min-height:24rem;padding-block:2rem}
+${MD}{.mk-bq-enc-v-neon{min-height:32rem;gap:1.5rem}}
+.mk-bq-enc-v-neon>*:not(.mk-bq-enc-halo):not(.mk-bq-enc-oculto){position:relative}
+.mk-bq-enc-halo{position:absolute;top:42%;left:50%;width:min(22rem,90%);aspect-ratio:1;border-radius:9999px;transform:translate(-50%,-50%);background:radial-gradient(circle,color-mix(in srgb,${ACENTO} 30%,transparent) 0%,color-mix(in srgb,${ACENTO} 10%,transparent) 45%,transparent 70%);filter:blur(20px);pointer-events:none;animation:mk-enc-neon 1.6s cubic-bezier(.2,.8,.2,1) backwards}
+${MD}{.mk-bq-enc-halo{width:36rem}}
+.mk-bq-enc-letrero{animation:mk-enc-neon 1.6s cubic-bezier(.2,.8,.2,1) backwards}
+div.mk-bq-enc-letrero{filter:drop-shadow(0 0 1.75rem color-mix(in srgb,${ACENTO} 50%,transparent))}
+h1.mk-bq-enc-letrero{font-size:clamp(2.5rem,12cqi,6.5rem);text-shadow:0 0 .35em color-mix(in srgb,${ACENTO} 70%,transparent),0 0 1.2em color-mix(in srgb,${ACENTO} 40%,transparent)}
+.mk-bq-enc-oculto{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.mk-bq-enc-halo,[data-neon]{animation:none}}
 .mk-bq-enc-escena{width:14rem}
 ${MD}{.mk-bq-enc-escena{width:var(--escena-md,18rem)}}
 `);

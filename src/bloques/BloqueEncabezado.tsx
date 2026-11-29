@@ -1,5 +1,6 @@
-// El encabezado (la portada): logo, nombre y descripción en nueve composiciones (centrado, editorial, partido, tarjeta,
-// gigante, banda, foto, logo y mínimo). Siempre se muestra. Detrás, la capa del tema (CapaTema); con el tema
+// El encabezado (la portada): logo, nombre y descripción en diez composiciones (centrado, editorial, partido, tarjeta,
+// gigante, banda, foto, logo, mínimo y neón; «neon» es de Ni Tan Mal: el logo, o el nombre, es un letrero que enciende
+// titilando y queda con brillo). Siempre se muestra. Detrás, la capa del tema (CapaTema); con el tema
 // Hamburguesería y la entrada «escena», la hamburguesa que se arma (EscenaHamburguesa). Del front: bloques/Encabezado.tsx.
 import type { CSSProperties, ReactNode } from "react";
 import { MarcoBloque } from "../pagina/MarcoBloque";
@@ -229,6 +230,30 @@ export function BloqueEncabezado({ version, datos, enlaces: _e, ejemplo: _ej, te
           </div>
         )}
       </>,
+    );
+  }
+  if (v === "neon") {
+    // El letrero enciende con un titileo de opacidad y queda con su brillo fijo. Con logo, el logo es el titular y el h1
+    // (el nombre) queda para el lector de pantalla; sin logo, el nombre es el letrero.
+    return enMarco(
+      { amplio: true, capa },
+      <div className="mk-bq-enc-pila mk-bq-enc-v-neon" data-centro="">
+        <span className="mk-bq-enc-halo" data-halo="" aria-hidden="true" />
+        {logoUrl ? (
+          <>
+            <h1 className="mk-bq-enc-oculto">{nombre}</h1>
+            <div className="mk-bq-enc-letrero" data-neon="">
+              {logo("12rem", "18rem")}
+            </div>
+          </>
+        ) : (
+          <h1 className="mk-bq-enc-nombre mk-bq-enc-letrero" data-centro="" data-neon="">
+            <LetrasTitulo texto={nombre} letras={letras} />
+          </h1>
+        )}
+        {desc(true)}
+        <Botones acciones={acciones} centrado />
+      </div>,
     );
   }
   if (v === "editorial") {

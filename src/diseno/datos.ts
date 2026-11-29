@@ -14,7 +14,8 @@ export const BLOQUES = {
     "banda",
     "foto",
     "logo",
-    "minimo"
+    "minimo",
+    "neon"
   ],
   "precios": [
     "boton",
