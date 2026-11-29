@@ -1,6 +1,6 @@
 {
   "name": "motion-kit",
-  "version": "0.27.2",
+  "version": "0.28.0",
   "description": "Librería propia de efectos y animaciones para React",
   "license": "MIT",
   "type": "module",
@@ -72,6 +72,11 @@
       "types": "./dist/entradas/armazon.d.ts",
       "import": "./dist/armazon.js",
       "require": "./dist/armazon.cjs"
+    },
+    "./piezas-pagina": {
+      "types": "./dist/entradas/piezas-pagina.d.ts",
+      "import": "./dist/piezas-pagina.js",
+      "require": "./dist/piezas-pagina.cjs"
     },
     "./articulo": {
       "types": "./dist/entradas/articulo.d.ts",

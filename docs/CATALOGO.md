@@ -1573,6 +1573,21 @@ cada bloque. Es donde se miran las versiones nuevas (diseño: `docs/superpowers/
   `demo/datos-muestra.ts`, compartidos con `#armazon`.
 - **Su prueba visual:** `verificar-taller` (partes `escritorio` y `telefono`).
 
+## Piezas sueltas de la página (29-11-2026)
+
+`motion-kit/piezas-pagina` (4,7 KB al cargar): lo que el front usaba suelto de sus bloques, sin traer los 22 bloques.
+
+- `ConVida`, `CargarMomentosBloques` y `SiFalla`: la versión «viva» de un bloque, cargada aparte.
+- `TarjetaSellos`, `EncabezadoSeccion`, `ParAntesDespues`, `paresDe` y `nombreDelPar`.
+- Las fechas legibles: `fechaCorta` (la de novedades y episodios), `duracionLegible`, `etiquetaFechaHora`, `diaYMes`,
+  `hoyEnChile` y las demás de `src/bloques/fechas.ts`.
+- `esLinkResenaGoogle`.
+- `EncabezadoDelEquipo` suelto (las vistas previas del panel), con `CargarEncabezadoArmazon` para las pruebas y
+  `mientrasCarga`: `"espacio"` (por defecto; el de siempre invisible, con su alto) o `"respaldo"` (a la vista).
+
+El contrato de diseño suma `ajustesDe` (qué ajustes van por bloque y cuáles en la marca) y `conEscena` (el tema, la
+entrada y las versiones del encabezado con la hamburguesa). El encabezado lee `CON_ESCENA` de ahí.
+
 ## Regla de los contratos (28-11-2026)
 
 Si un contrato cambia el nombre o el sentido de un campo, sube su `version` (y la de `contrato/indice.json`) y el

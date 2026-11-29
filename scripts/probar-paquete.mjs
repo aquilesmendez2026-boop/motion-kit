@@ -432,5 +432,34 @@ for (const pend = [raizD]; pend.length; ) for (const i of salD[pend.pop()].impor
 const conLoMas = [...alCargarD].flatMap((f) => Object.keys(salD[f].inputs)).filter((f) => /LoMasPedido/.test(f));
 ok(conLoMas.length === 0, "destacadosDe y cargarLetra (de motion-kit/armazon) no traen LoMasPedido al cargar" + conLoMas.join(", "));
 
+// 18. Las piezas sueltas de la página (motion-kit/piezas-pagina, alineación con el front del 29-11): al cargar no traen
+// los bloques, la página ni la carta (la versión viva y el encabezado del equipo bajan aparte, con import()).
+writeFileSync(join(P, "piezas-pagina.tsx"), `
+import { createRoot } from "react-dom/client";
+import { TarjetaSellos, EncabezadoSeccion, ParAntesDespues, fechaCorta, esLinkResenaGoogle, EncabezadoDelEquipo } from "motion-kit/piezas-pagina";
+
+createRoot(document.getElementById("raiz")!).render(
+  <main>
+    <EncabezadoSeccion etiqueta="Sellos" titulo={fechaCorta("2026-11-29")} />
+    <TarjetaSellos sellosPremio={8} premio="un café" sellos={3} />
+    <ParAntesDespues antes={{ url: "a.jpg" }} despues={{ url: "b.jpg" }} />
+    <EncabezadoDelEquipo receta={{ titulo: "Hola" }} respaldo={<p>{String(esLinkResenaGoogle("x"))}</p>} mientrasCarga="respaldo" />
+  </main>,
+);
+`);
+const pie = await build({
+  entryPoints: [join(P, "piezas-pagina.tsx")], absWorkingDir: P, bundle: true, splitting: true, format: "esm", minify: true,
+  outdir: join(P, "salida-piezas"), metafile: true, write: true, jsx: "automatic", external: ["react", "react-dom", "react-dom/client", "react/jsx-runtime"], logLevel: "error",
+});
+const salP = pie.metafile.outputs;
+const raizP = Object.keys(salP).find((f) => salP[f].entryPoint?.endsWith("piezas-pagina.tsx"));
+const alCargarP = new Set([raizP]);
+for (const pend = [raizP]; pend.length; ) for (const i of salP[pend.pop()].imports) if (i.kind === "import-statement" && !i.external && !alCargarP.has(i.path)) alCargarP.add(i.path), pend.push(i.path);
+const delKitP = [...alCargarP].flatMap((f) => Object.keys(salP[f].inputs)).filter((f) => f.includes("node_modules/motion-kit/"));
+const deMas = delKitP.filter((f) => /\/(armazon|bloques|bloques-todos|carta|momentos|encabezado)\.js$|\/Bloque[A-Z][A-Za-z]*-[^/]*\.js$/.test(f));
+ok(delKitP.length > 0 && deMas.length === 0, "las piezas sueltas de la página no traen los bloques, la página, la carta, los momentos ni el encabezado al cargar" + deMas.join(", "));
+const pesoP = gzipSync([...alCargarP].map((f) => readFileSync(join(P, f), "utf8")).join(""), { level: 9 }).length / 1000;
+console.log(`      (las piezas sueltas pesan ${pesoP.toFixed(1)} KB comprimidos al cargar)`);
+
 console.log(fallos ? `\n${fallos} fallas` : "\ntodo bien");
 process.exit(fallos ? 1 : 0);

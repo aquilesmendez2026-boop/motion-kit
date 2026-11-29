@@ -2,7 +2,7 @@
 import { AJUSTES } from "./datos";
 import type { Ajuste, ValorDe } from "./tipos";
 
-export { AJUSTES, BLOQUES, CARTA, FIJOS, POR_DEFECTO } from "./datos";
+export { AJUSTES, AJUSTES_DE, BLOQUES, CARTA, CON_ESCENA, FIJOS, POR_DEFECTO } from "./datos";
 export type * from "./tipos";
 
 /**

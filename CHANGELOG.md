@@ -1,5 +1,17 @@
 # Cambios
 
+## 0.28.0 (29-11-2026)
+
+Alineación con el front, tanda 1 (plan: `docs/superpowers/plans/2026-11-29-alineacion.md`).
+
+- **Entrada nueva, `motion-kit/piezas-pagina`** (4,7 KB al cargar, sin los bloques): `ConVida` (con
+  `CargarMomentosBloques` y `SiFalla`), `TarjetaSellos`, `EncabezadoSeccion`, `ParAntesDespues`, `paresDe`, las fechas
+  legibles (`fechaCorta` y las demás), `esLinkResenaGoogle` y `EncabezadoDelEquipo` suelto.
+- `EncabezadoDelEquipo` suma `mientrasCarga: "espacio" | "respaldo"` (por defecto «espacio», el de siempre).
+- **El contrato de diseño suma `ajustesDe`** (`bloque` y `marca`) **y `conEscena`** (la hamburguesa del encabezado:
+  tema, entrada y versiones). El encabezado lee `CON_ESCENA`. Así el front deja de escribirlos a mano.
+- Tope: `piezas-pagina` 5,8.
+
 ## 0.27.2 (29-11-2026)
 
 - **`Pagina` suma `atributosBloque(tipo)`** (pedido del front): atributos sueltos para cada bloque, como `data-soporte="pagina.<tipo>"` del botón «Soporte» del panel. Llegan también a los que `Pagina` arma sola (`registro`, `envivo`), que no reciben nada del front. Lo que trae `bloques[tipo]` manda sobre ellos.

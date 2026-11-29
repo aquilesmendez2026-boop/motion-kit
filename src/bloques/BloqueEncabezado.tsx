@@ -7,6 +7,7 @@ import { MarcoBloque } from "../pagina/MarcoBloque";
 import { LetrasTitulo } from "../pagina/LetrasTitulo";
 import { useStyles } from "../utils/styles";
 import { claseBloque, conTextos, useEstilosBloques, versionDe } from "./comun";
+import { CON_ESCENA } from "../diseno/datos";
 import { CapaTema } from "./CapaTema";
 import { EscenaHamburguesa } from "./EscenaHamburguesa";
 import { SIN_FOTO, estilosEncabezado } from "./encabezado-css";
@@ -112,7 +113,7 @@ export function BloqueEncabezado({ version, datos, enlaces: _e, ejemplo: _ej, te
   const t = conTextos(TEXTOS_ENCABEZADO, textos);
   const { nombre, logoUrl, descripcion, acciones = [], banda = [], calendarios = [] } = datos;
   const letras = marco.ajustes?.letras;
-  const escena = tema === "hamburgueseria" && marco.ajustes?.entrada === "escena";
+  const escena = tema === CON_ESCENA.tema && marco.ajustes?.entrada === CON_ESCENA.entrada && (CON_ESCENA.versiones as readonly string[]).includes(v);
   const brillo = tema === "clasico";
   const capa = <CapaTema tema={capaElegida === "ninguna" ? "" : (capaElegida ?? tema)} nombre={nombre} />;
   const logo = (tamano: string, tamanoMd?: string) => logoUrl && <Logo nombre={nombre} logoUrl={logoUrl} tamano={tamano} tamanoMd={tamanoMd} prefijo={t.logo} />;

@@ -381,3 +381,12 @@ export const CARTA = {
   sinFotos: ["clasica", "fila", "pizarra"],
   conFotos: ["fotos", "revista", "carrusel", "libro"],
 } as const;
+
+/** Qué ajustes van en cada bloque y cuáles en la marca de la página (alineación con el front, 29-11). */
+export const AJUSTES_DE = {
+  bloque: ["fondo", "corte", "entrada", "alineacion", "ancho", "tarjetas", "espacio", "efecto", "alto", "letras"],
+  marca: ["botones", "aire", "botonFijo"],
+} as const;
+
+/** La escena del encabezado (la hamburguesa que se arma): solo con ese tema, esa entrada y en esas versiones. */
+export const CON_ESCENA = { tema: "hamburgueseria", entrada: "escena", versiones: ["centrado", "editorial", "partido"] } as const;

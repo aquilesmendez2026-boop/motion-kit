@@ -175,3 +175,21 @@ test("diseño: el por defecto trae cada tipo del catálogo, con su primera versi
   for (const b of bloques) assert.equal(b.version, (BLOQUES as unknown as Record<string, string[]>)[b.tipo][0], b.tipo);
   assert.deepEqual(bloques.slice(-3).map((b) => [b.tipo, b.visible]), [["envivo", true], ["registro", false], ["directorio", true]]);
 });
+
+// ── Lo que el front escribía a mano (alineación, 29-11) ──────────────────────────────────────────────────────────────
+test("diseño: el contrato dice qué ajustes van por bloque y cuáles por marca, y qué encabezados llevan escena", async () => {
+  const { contratoDiseno } = await import("../src/diseno/contrato");
+  const c = contratoDiseno() as unknown as { ajustes: Record<string, unknown>; ajustesDe: { bloque: string[]; marca: string[] }; conEscena: { tema: string; entrada: string; versiones: string[] } };
+  assert.deepEqual(c.ajustesDe.marca, ["botones", "aire", "botonFijo"]);
+  assert.deepEqual([...c.ajustesDe.bloque, ...c.ajustesDe.marca].sort(), Object.keys(c.ajustes).sort());
+  assert.deepEqual(c.conEscena, { tema: "hamburgueseria", entrada: "escena", versiones: ["centrado", "editorial", "partido"] });
+});
+
+test("diseño: la escena del encabezado sale solo en las versiones del contrato", async () => {
+  const { createElement: h } = await import("react");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { BloqueEncabezado } = await import("../src/bloques/BloqueEncabezado");
+  const con = (version: string) => renderToStaticMarkup(h(BloqueEncabezado, { franja: "fondo", version, tema: "hamburgueseria", ajustes: { entrada: "escena" }, datos: { nombre: "N" } } as never));
+  assert.match(con("centrado"), /mk-bq-enc-escena|data-escena|hamburguesa/i);
+  assert.doesNotMatch(con("gigante"), /mk-bq-enc-escena/);
+});

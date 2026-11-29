@@ -71,7 +71,7 @@ class SiFalla extends Component<{ respaldo: ReactNode; children: ReactNode }, { 
   }
 }
 
-export function EncabezadoDelEquipo({ receta, tema, paleta, urlArchivos, respaldo, colores, partitura, atributos, cargar: cargarDado, cargarDir = cargarDirector }: {
+export function EncabezadoDelEquipo({ receta, tema, paleta, urlArchivos, respaldo, colores, partitura, atributos, cargar: cargarDado, cargarDir = cargarDirector, mientrasCarga = "espacio" }: {
   receta: Receta;
   tema?: string;
   paleta?: string;
@@ -83,6 +83,9 @@ export function EncabezadoDelEquipo({ receta, tema, paleta, urlArchivos, respald
   atributos?: Record<string, string | undefined>;
   cargar?: CargarModulo;
   cargarDir?: CargarModulo;
+  /** Mientras carga motion-kit: «espacio» (la página: el de siempre invisible, con el alto del encabezado) o «respaldo»
+   * (las vistas previas del panel: el de siempre a la vista). */
+  mientrasCarga?: "espacio" | "respaldo";
 }) {
   const delContexto = useContext(CargarEncabezadoArmazon);
   const cargar = cargarDado ?? delContexto;
@@ -135,7 +138,7 @@ export function EncabezadoDelEquipo({ receta, tema, paleta, urlArchivos, respald
     }
   }, [mk, clave, urlArchivos]);
   if (!mk || director === "esperando") {
-    if (sinMk && !mk) return <>{respaldo}</>;
+    if ((sinMk && !mk) || mientrasCarga === "respaldo") return <>{respaldo}</>;
     // Mientras carga, el de siempre invisible y con el alto del encabezado: queda su ancla, su orden y su texto.
     return (
       <div data-encabezado-cargando="" aria-busy="true" style={{ minHeight: altoDe(receta), visibility: "hidden" }}>

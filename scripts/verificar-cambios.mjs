@@ -100,6 +100,8 @@ const REGLAS = [
   [/^(src\/armazon\/|src\/entradas\/armazon|demo\/Armazon)/, ["armazon", "taller"]],
   // El artículo de una novedad (motion-kit/articulo): su vitrina va en #armazon?articulo.
   [/^(src\/articulo\/|src\/entradas\/articulo)/, ["armazon"]],
+  // Las piezas sueltas de la página (motion-kit/piezas-pagina): las usan los bloques y el armazón.
+  [/^src\/entradas\/piezas-pagina/, ["bloques", "armazon"]],
   // El taller de bloques (#taller, solo la demo); los datos de muestra los comparten el taller y la vitrina del armazón.
   [/^demo\/datos-muestra/, ["taller", "armazon"]],
   [/^demo\/(Taller|taller\/)/, ["taller"]],
