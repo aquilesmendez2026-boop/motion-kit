@@ -54,7 +54,10 @@ test("diseño: el contrato es el del backend, salvo $comentario, $origen y versi
       return [tipo, delBackend];
     }),
   );
-  assert.equal(JSON.stringify(sin({ ...nuestro, bloques }, "$comentario", "$origen", "version", ...nuevas)), JSON.stringify(sin(backend, "$comentario", "$origen", "version")));
+  // El por defecto de esos tipos nuevos, igual (va al final, junto con el tipo).
+  const pd = nuestro.porDefecto as { bloques: { tipo: string }[] };
+  const porDefecto = { ...pd, bloques: pd.bloques.filter((b) => b.tipo in (backend.bloques ?? {})) };
+  assert.equal(JSON.stringify(sin({ ...nuestro, bloques, porDefecto }, "$comentario", "$origen", "version", ...nuevas)),JSON.stringify(sin(backend, "$comentario", "$origen", "version")));
 });
 
 test("diseño: las paletas, los temas y las mezclas del contrato son los del contrato de temas", async () => {
@@ -163,4 +166,12 @@ test("diseño: la carta según el look (encargo del 28-11): estilos, sin fotos y
   assert.deepEqual([...ESTILOS_CARTA], [...CARTA.estilos]);
   const contrato = JSON.parse(readFileSync("contrato/diseno-motionkit.json", "utf8"));
   assert.deepEqual(contrato.carta, { estilos: [...CARTA.estilos], sinFotos: [...CARTA.sinFotos], conFotos: [...CARTA.conFotos] });
+});
+
+// ── El por defecto trae cada tipo (pedido del backend, 29-11) ────────────────────────────────────────────────────────
+test("diseño: el por defecto trae cada tipo del catálogo, con su primera versión; «registro» oculto (Aquiles, 29-11)", () => {
+  const bloques = POR_DEFECTO.bloques as readonly { tipo: string; version: string; visible: boolean }[];
+  assert.deepEqual(bloques.map((b) => b.tipo).sort(), Object.keys(BLOQUES).sort());
+  for (const b of bloques) assert.equal(b.version, (BLOQUES as unknown as Record<string, string[]>)[b.tipo][0], b.tipo);
+  assert.deepEqual(bloques.slice(-3).map((b) => [b.tipo, b.visible]), [["envivo", true], ["registro", false], ["directorio", true]]);
 });

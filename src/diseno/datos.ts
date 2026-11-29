@@ -353,6 +353,21 @@ export const POR_DEFECTO = {
       "tipo": "cinta",
       "version": "corre",
       "visible": true
+    },
+    {
+      "tipo": "envivo",
+      "version": "video",
+      "visible": true
+    },
+    {
+      "tipo": "registro",
+      "version": "beneficios",
+      "visible": false
+    },
+    {
+      "tipo": "directorio",
+      "version": "tarjetas",
+      "visible": true
     }
   ]
 } as const;

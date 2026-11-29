@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.27.1 (29-11-2026)
+
+- **El por defecto del diseño trae cada tipo del catálogo** (pedido del backend: su `normalizarDiseno` suma al final los tipos que faltan y su por defecto tiene que ser el del contrato). Al final de `porDefecto.bloques`: `envivo` «video», `registro` «beneficios» **oculto** (decisión de Aquiles: ninguna página con «Mi cuenta» muestra «Únete» sin que el dueño lo prenda) y `directorio` «tarjetas». Los otros dos no dibujan nada sin datos.
+- Una prueba exige que cada tipo esté en el por defecto con su primera versión.
+
 ## 0.27.0 (29-11-2026)
 
 Cierre de «Un solo motor» (fase 5, el Estudio): el front y el Estudio leen todo de motion-kit, sin copias (plan:
