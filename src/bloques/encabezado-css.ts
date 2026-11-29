@@ -85,6 +85,9 @@ div.mk-bq-enc-letrero{filter:drop-shadow(0 0 1.75rem color-mix(in srgb,${ACENTO}
 h1.mk-bq-enc-letrero{font-size:clamp(2.5rem,12cqi,6.5rem);text-shadow:0 0 .35em color-mix(in srgb,${ACENTO} 70%,transparent),0 0 1.2em color-mix(in srgb,${ACENTO} 40%,transparent)}
 .mk-bq-enc-oculto{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.mk-bq-enc-halo,[data-neon]{animation:none}}
+.mk-bq-enc-v-directo{box-sizing:border-box;width:100%;padding-block:1.5rem}
+${MD}{.mk-bq-enc-v-directo{padding-block:3rem;gap:1.25rem}}
+.mk-bq-enc-directo-negocio{margin:0;font-size:.875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:${SUAVE}}
 .mk-bq-enc-v-reserva{box-sizing:border-box;width:100%;padding-block:1.5rem}
 ${MD}{.mk-bq-enc-v-reserva{padding-block:3rem;gap:1.5rem}}
 .mk-bq-enc-calendarios{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;width:100%;margin-top:.5rem}

@@ -92,3 +92,55 @@ test("envivo: sin nada no dibuja; con los dos, manda en vivo", () => {
   assert.match(a, /<iframe/);
   assert.doesNotMatch(a, /PRÓXIMA TRANSMISIÓN/);
 });
+
+// ── Tarea 3: el encabezado «directo» y el punto en los enlaces ───────────────────────────────────────────────────────
+import { BloqueEncabezado } from "../src/bloques/BloqueEncabezado";
+import { BloqueEnlaces } from "../src/bloques/BloqueEnlaces";
+
+const directo = (datos: Record<string, unknown>) => html(h(BloqueEncabezado, { franja: "fondo", version: "directo", ahora: AHORA, datos: { nombre: "Ni Tan Mal", descripcion: "Un podcast.", acciones: [{ texto: "Escúchanos", href: "#episodios" }], ...datos } } as never));
+const sinEtiquetas = (a: string) => a.replace(/<[^>]+>/g, "");
+
+test("envivo: el contrato suma directo al final del encabezado", () => {
+  assert.equal(BLOQUES.encabezado[BLOQUES.encabezado.length - 1], "directo");
+});
+
+test("envivo: directo en vivo — la píldora, el título y «Ver en vivo»", () => {
+  const a = directo({ envivo: YT, anclaEnVivo: true });
+  assert.match(a, /data-version="directo"/);
+  assert.match(a, /data-vivo=""[^>]*>[^]*EN VIVO/);
+  assert.match(a, /<h1/);
+  assert.match(sinEtiquetas(a), /Hoy en vivo/);
+  assert.match(a, /<a[^>]*href="#envivo"[^>]*>Ver en vivo<\/a>/);
+  const b = directo({ envivo: { plataforma: "twitch", url: "https://twitch.tv/ntm", canal: "ntm" } });
+  assert.match(sinEtiquetas(b), /Ni Tan Mal/);
+  assert.match(b, /<a[^>]*href="https:\/\/twitch\.tv\/ntm"[^>]*target="_blank"[^>]*>Ver en vivo<\/a>/);
+});
+
+test("envivo: directo con próxima — la píldora, el título y la cuenta", () => {
+  const a = directo({ proxima: PROXIMA });
+  assert.match(a, /PRÓXIMA TRANSMISIÓN/);
+  assert.match(sinEtiquetas(a), /Episodio 40/);
+  assert.match(a, /data-cuenta=""/);
+});
+
+test("envivo: directo sin nada — como centrado, con los botones de siempre", () => {
+  const a = directo({});
+  assert.doesNotMatch(a, /data-cuenta|EN VIVO|PRÓXIMA/);
+  assert.match(sinEtiquetas(a), /Ni Tan Mal/);
+  assert.match(a, /href="#episodios"/);
+});
+
+test("envivo: el punto va en cada enlace de la red que transmite", () => {
+  const enlaces = [
+    { enlaceId: "1", red: "twitch", titulo: "Canal", url: "https://twitch.tv/a" },
+    { enlaceId: "2", red: "twitch", titulo: "Otro", url: "https://twitch.tv/b" },
+    { enlaceId: "3", red: "instagram", titulo: "Fotos", url: "https://instagram.com/c" },
+  ];
+  for (const version of ["botones", "marquesina", "redes"]) {
+    const a = html(h(BloqueEnlaces, { franja: "fondo", version, datos: { enlaces, envivo: "twitch" } } as never));
+    const visibles = a.split(/(?=<a )/).filter((x) => /^<a /.test(x) && !/aria-hidden="true"/.test(x.slice(0, x.indexOf(">"))));
+    assert.equal(visibles.filter((x) => /data-en-vivo=""/.test(x)).length, 2, version);
+    assert.ok(visibles.filter((x) => /data-en-vivo/.test(x)).every((x) => /En vivo/.test(x)), version);
+  }
+  assert.doesNotMatch(html(h(BloqueEnlaces, { franja: "fondo", version: "botones", datos: { enlaces } } as never)), /data-en-vivo/);
+});

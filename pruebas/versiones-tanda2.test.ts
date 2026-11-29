@@ -76,7 +76,8 @@ const CAL = [1, 2, 3, 4, 5].map((n) => ({ nombre: `Calendario ${n}`, href: `/r/c
 const reserva = (datos: Record<string, unknown>) => html(h(BloqueEncabezado, { franja: "fondo", version: "reserva", datos: { nombre: "Peluquería Pelusa", descripcion: "Reserva tu hora.", acciones: [{ texto: "Escríbenos", href: "#contacto" }], ...datos } } as never));
 
 test("tanda2: el contrato suma reserva al final del encabezado", () => {
-  assert.equal(BLOQUES.encabezado[BLOQUES.encabezado.length - 1], "reserva");
+  const i = BLOQUES.encabezado.indexOf("reserva" as never);
+  assert.equal(BLOQUES.encabezado[i - 1], "neon", "reserva va después de neon (al final de la tanda 2)");
 });
 
 test("tanda2: reserva — un botón por calendario (hasta 3) con «Ver horas disponibles»", () => {

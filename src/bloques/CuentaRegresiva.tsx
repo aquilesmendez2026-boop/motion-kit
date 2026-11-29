@@ -22,6 +22,7 @@ export const estilosVivo = () =>
 [data-vivo] .mk-bq-vivo-punto,.mk-bq-vivo-punto[data-vivo]{background:${ROJO};animation:mk-vivo-late 1.4s ease-in-out infinite}
 [data-quieto] .mk-bq-vivo-punto{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.mk-bq-vivo-punto{animation:none!important}}
+.mk-bq-en-vivo{display:inline-flex;align-items:center;gap:.375rem;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .mk-bq-cuenta{display:flex;flex-direction:column;align-items:center}
 .mk-bq-cuenta-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .mk-bq-cuenta-cajas{display:flex;gap:.5rem}
@@ -29,6 +30,17 @@ export const estilosVivo = () =>
 .mk-bq-cuenta-cajas>div>span:first-child{font-size:1.75rem;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;font-family:${FUENTE_TITULO}}
 .mk-bq-cuenta-cajas>div>span:last-child{margin-top:.25rem;font-size:.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:${SUAVE}}
 `);
+
+/** La marca «En vivo» de un enlace de la red que transmite: el punto que late y su texto. */
+export function MarcaVivo({ texto }: { texto: string }) {
+  useStyles("bloque-vivo", estilosVivo());
+  return (
+    <span className="mk-bq-en-vivo">
+      <span className="mk-bq-vivo-punto" data-vivo="" aria-hidden="true" />
+      {texto}
+    </span>
+  );
+}
 
 /** «EN VIVO» (con el punto que late) o, sin `vivo`, una píldora tranquila («PRÓXIMA TRANSMISIÓN»). */
 export function PildoraVivo({ texto, vivo = false }: { texto: string; vivo?: boolean }) {
