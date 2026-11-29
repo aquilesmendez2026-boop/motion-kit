@@ -1,7 +1,7 @@
 // El CSS del tema de la página (TemaArmazon): el fondo, la letra, los dibujos de los botones de la marca, los títulos del
 // tema, el parpadeo de neón y la pausa. Del front: TemaPagina.tsx (MARCOS, los títulos, el neón). Solo se anima opacity
 // y transform.
-import { ACENTO, FONDO, TEXTO } from "../bloques/comun";
+import { ACENTO, FONDO, TEXTO } from "../bloques/colores";
 
 const mezcla = (color: string, pct: number) => `color-mix(in srgb,${color} ${pct}%,transparent)`;
 

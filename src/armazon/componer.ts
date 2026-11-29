@@ -6,6 +6,7 @@ import { enlacesDeContacto } from "../bloques/contacto-enlaces";
 import { esLinkResenaGoogle } from "../bloques/resena-google";
 import type { Enlace } from "../bloques/tipos";
 import type { Franja } from "../pagina/MarcoBloque";
+import { hrefDe } from "./enlace";
 import type { Accion, BloquesPagina, BotonFijoMarca, DatoPortada, EnlaceBarra, EnlacesPagina, NegocioPagina } from "./tipos";
 
 const FIJO = new Set<string>([...FIJOS.arriba, ...FIJOS.abajo]);
@@ -25,9 +26,8 @@ export const NOMBRES: Record<TipoBloque, string> = {
   clases: "Horario de clases", cotizaciones: "Pedir presupuesto", calendario: "Calendario", avisos: "Avisos", cinta: "Cinta",
 };
 
-/** Una URL ya armada como `href`, y si va en otra pestaña. */
-export const hrefDe = (e: Enlace | undefined): { href: string; externo?: boolean } | undefined =>
-  !e ? undefined : typeof e === "string" ? { href: e } : { href: e.href, ...(e.nuevaPestana ? { externo: true } : {}) };
+/** Una URL ya armada como `href`, y si va en otra pestaña (vive en enlace.ts). */
+export { hrefDe };
 
 /** ¿El bloque tiene algo que mostrar? Lo decide quien pasa `bloques`; encabezado, cinta, contacto y ubicación salen del negocio. */
 export function tieneDatos(tipo: string, bloques: BloquesPagina, negocio: NegocioPagina): boolean {

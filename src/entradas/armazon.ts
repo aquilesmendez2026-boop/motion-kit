@@ -8,6 +8,10 @@ export type { EstiloPagina, TemaArmazonProps } from "../armazon/TemaArmazon";
 export { BarraPagina, TEXTOS_BARRA } from "../armazon/BarraPagina";
 export { SelloPagina, TEXTOS_SELLO } from "../armazon/SelloPagina";
 export { BotonFijo } from "../armazon/BotonFijo";
+export { PaginaInterna } from "../armazon/PaginaInterna";
+export type { PaginaInternaProps } from "../armazon/PaginaInterna";
+export type { BarraPaginaProps } from "../armazon/BarraPagina";
+export type { SelloPaginaProps } from "../armazon/SelloPagina";
 // Quién carga los relatos y el encabezado del equipo: las pruebas de quien usa la página los cambian con su Provider.
 export { CargarRelatosArmazon, ESPERA_RELATOS_MS } from "../armazon/Relatos";
 export { CargarEncabezadoArmazon } from "../armazon/EncabezadoDelEquipo";

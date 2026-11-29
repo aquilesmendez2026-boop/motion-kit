@@ -73,6 +73,11 @@
       "import": "./dist/armazon.js",
       "require": "./dist/armazon.cjs"
     },
+    "./armazon-interna": {
+      "types": "./dist/entradas/armazon-interna.d.ts",
+      "import": "./dist/armazon-interna.js",
+      "require": "./dist/armazon-interna.cjs"
+    },
     "./variables": {
       "types": "./dist/entradas/variables.d.ts",
       "import": "./dist/variables.js",
