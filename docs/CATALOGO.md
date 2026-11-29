@@ -1518,6 +1518,23 @@ Los 22 bloques de la página pública de La Mente salen de `motion-kit/bloques` 
   - la comparación con el front: `.superpowers/comparar-bloques/comparar-armazon.mjs [ancho]`, por partes, con la
     página de la copia fija del front.
 
+## El taller de bloques (desde el 28-11-2026)
+
+`#taller`, en la demo (no va en el paquete): la página entera con `Pagina` y una barra lateral para cambiar cómo se ve
+cada bloque. Es donde se miran las versiones nuevas (diseño: `docs/superpowers/specs/2026-11-28-taller-bloques-design.md`).
+
+- **La barra:** desde qué diseño se parte (la página de siempre o uno de los 29 de dev), tema, paleta y ancho
+  (teléfono de 390 px o escritorio); la lista de bloques; bajo el elegido, su versión, sus ajustes del contrato, si se
+  ve y si va junto al siguiente; la marca (botones, aire, botón fijo); copiar el enlace y volver a empezar.
+- **Todo sale del contrato** (`BLOQUES`, `AJUSTES`, `FIJOS`): una versión nueva aparece sola.
+- **Tocar un bloque en la página lo elige.** En una pantalla angosta, la barra va en una hoja («Ajustar»).
+- **Lo elegido queda en la dirección** (`#taller?tema=rock&precios.version=mosaico&b=precios`), para compartirlo o
+  abrirlo por QR con `npm run dev:red`.
+- **Cómo está hecho:** la página va en un iframe (`#taller?vista&…`), así el ancho «teléfono» es una ventana de verdad.
+  El estado puro vive en `demo/taller/estado.ts` (prueba `pruebas/taller.test.ts`) y los datos de muestra en
+  `demo/datos-muestra.ts`, compartidos con `#armazon`.
+- **Su prueba visual:** `verificar-taller` (partes `escritorio` y `telefono`).
+
 ## Regla de los contratos (28-11-2026)
 
 Si un contrato cambia el nombre o el sentido de un campo, sube su `version` (y la de `contrato/indice.json`) y el
