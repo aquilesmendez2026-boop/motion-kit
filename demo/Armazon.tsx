@@ -11,6 +11,7 @@
 import { useEffect, useState } from "react";
 import { CargarEncabezadoArmazon, Pagina, precargarPagina } from "../src/entradas/armazon";
 import { PaginaInterna } from "../src/entradas/armazon-interna";
+import { Articulo } from "../src/entradas/articulo";
 import { BarraPagina } from "../src/armazon/BarraPagina";
 import { SelloPagina } from "../src/armazon/SelloPagina";
 import { BotonFijo } from "../src/armazon/BotonFijo";
@@ -95,6 +96,30 @@ function Piezas() {
   );
 }
 
+/** El artículo de una novedad dentro de una página interna (verificar-armazon articulo). El video no se baja en la prueba. */
+function ArticuloMuestra() {
+  const estilo = { tema: TEMAS.find((x) => x.id === "clasico")!, paleta: PALETAS.find((x) => x.id === "clasica") };
+  const entrada = {
+    titulo: "Así tostamos nuestro café",
+    resumen: "Del grano verde a tu taza, paso a paso.",
+    fecha: "2026-11-20",
+    portadaUrl: foto,
+    bloques: [
+      { tipo: "texto" as const, texto: "Compramos el grano verde a productores de Colombia y Perú.\n\nLo tostamos dos veces por semana, en tandas chicas." },
+      { tipo: "imagen" as const, url: foto, pie: "El tostador, recién encendido" },
+      { tipo: "video" as const, youtube: "aqz-KE-bpKQ" },
+      { tipo: "texto" as const, texto: "Ven a probarlo: los sábados hay cata abierta." },
+    ],
+  };
+  return (
+    <PaginaInterna data-prueba="armazon" estilo={estilo} pantallaCompleta barra={{ nombre: NEGOCIO.nombre, logoUrl: NEGOCIO.logoUrl, enlaces: [{ texto: "Novedades", href: "#novedades" }] }} pie={{ privacidad: "#privacidad" }}>
+      <main>
+        <Articulo entrada={entrada} volver="#armazon" />
+      </main>
+    </PaginaInterna>
+  );
+}
+
 function Indice() {
   return (
     <main data-prueba="armazon-indice" style={{ padding: 24, fontFamily: "Inter, system-ui, sans-serif" }}>
@@ -119,6 +144,7 @@ export function ArmazonVitrina() {
   const p = q();
   if (p.has("piezas")) return <Piezas />;
   if (p.has("interna")) return <Interna />;
+  if (p.has("articulo")) return <ArticuloMuestra />;
   const d = p.get("d");
   return d && DISENOS[d] ? <Disenada key={location.hash} nombre={d} /> : <Indice />;
 }

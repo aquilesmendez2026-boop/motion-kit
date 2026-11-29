@@ -131,6 +131,32 @@ if (!solo || solo === "interna") {
   }
 }
 
+// El artículo de una novedad (motion-kit/articulo), dentro de una página interna. El video no se baja.
+if (!solo || solo === "articulo") {
+  for (const ancho of [390, 1280]) {
+    const ctx = await navegador.newContext({ viewport: { width: ancho, height: 844 } });
+    const pagina = await ctx.newPage();
+    const errores = [];
+    pagina.on("pageerror", (e) => errores.push(e.message));
+    pagina.on("console", (m) => m.type() === "error" && errores.push(m.text()));
+    await pagina.route(/youtube-nocookie|fonts\.g/, (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<html></html>" }));
+    await pagina.goto(`${base}/#armazon?articulo`);
+    await pagina.waitForSelector("[data-articulo]", { timeout: 20000 });
+    await pagina.waitForTimeout(400);
+    const r = await pagina.evaluate(() => {
+      const a = document.querySelector("[data-articulo]");
+      const toques = [...a.querySelectorAll("a[href]")].map((x) => x.getBoundingClientRect().height);
+      const i = a.querySelector("iframe");
+      return { lado: document.documentElement.scrollWidth - document.documentElement.clientWidth, toques, parrafos: a.querySelectorAll("[data-parrafo]").length, lazy: i?.getAttribute("loading"), src: i?.getAttribute("src") ?? "" };
+    });
+    revisar(r.lado <= 1, `artículo ${ancho}: sin correrse de lado (${r.lado})`);
+    revisar(r.toques.length > 0 && r.toques.every((x) => x >= 43.5), `artículo ${ancho}: «Volver» mide 44 px (${r.toques.map((x) => x.toFixed(0)).join(", ")})`);
+    revisar(r.parrafos === 3 && r.lazy === "lazy" && /youtube-nocookie/.test(r.src), `artículo ${ancho}: párrafos y video sin cookies, perezoso (${r.parrafos}, ${r.lazy})`);
+    revisar(errores.length === 0, `artículo ${ancho}: sin errores${errores.length ? ": " + errores[0] : ""}`);
+    await ctx.close();
+  }
+}
+
 if (!solo || solo === "vitrina") {
   const { readdirSync } = await import("node:fs");
   const disenos = readdirSync("pruebas/casos-diseno").filter((f) => f.endsWith(".json")).map((f) => f.replace(".json", ""));

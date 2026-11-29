@@ -1,5 +1,21 @@
 # Cambios
 
+## 0.26.0 (29-11-2026)
+
+Bloques sueltos, para cualquier página: local, influencer, podcast o streamer (plan:
+`docs/superpowers/plans/2026-11-29-bloques-sueltos.md`).
+
+- **Bloque nuevo `registro`** («Únete», versión `beneficios`): invita a crear una cuenta, con hasta 4 beneficios que
+  salen de los bloques de la página (sellos, agenda, pedidos, eventos, sorteos, encuestas, clases) y «Crear mi cuenta».
+  `Pagina` lo arma sola con `enlaces.cuenta`: sin datos del front.
+- **Bloque nuevo `directorio`** (versión `tarjetas`): tarjetas con imagen, título, descripción y enlace (http(s); los de
+  afuera en otra pestaña), hasta 24. Necesita que el backend guarde las tarjetas.
+- **Entrada nueva, `motion-kit/articulo`:** `Articulo`, la entrada de una novedad para su página interna: título,
+  fecha, resumen, portada y los bloques que el backend ya guarda (texto, imagen con pie, video de YouTube sin cookies y
+  perezoso). Un bloque raro se salta. Vitrina `#armazon?articulo`, parte `articulo` de `verificar-armazon`.
+- Contrato: tipos `registro: ["beneficios"]` y `directorio: ["tarjetas"]`, al final.
+- Topes: `bloques` 4,7; `bloques-todos` 66,4; `articulo` 2,6; cinta sola 7,9.
+
 ## 0.25.0 (29-11-2026)
 
 Temas propios: los temas de página creados en el Estudio (plan: `docs/superpowers/plans/2026-11-29-temas-propios.md`).

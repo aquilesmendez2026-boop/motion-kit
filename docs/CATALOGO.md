@@ -1512,6 +1512,9 @@ Los 22 bloques de la página pública de La Mente salen de `motion-kit/bloques` 
     de la casa y cambia colores (AA revisado), letra de títulos, peso, mayúsculas, espaciado, radios y capa;
     `validarTemaPropio` lo arma como `Tema`. El catálogo va en `temas-motionkit.json` (`propio`). Los adornos con nombre
     del panel no entran (son del panel).
+  - **v0.26.0, bloques sueltos:** `registro` (lo arma `Pagina` con «Mi cuenta» y los bloques de la página),
+    `directorio` (tarjetas: podcasts de una red, canales, marcas, locales) y `motion-kit/articulo` (la entrada de una
+    novedad). La Mente es para cualquier necesidad: locales, influencers, podcasts y streamers.
 - **Lo que sigue:** lo que pide backend (seguidores de las redes, detectar el en vivo solo, la zona de miembros) y los
   bloques nuevos de cba y Ni Tan Mal (`docs/superpowers/specs/2026-11-28-inventario-cba-nitanmal.md`).
 
