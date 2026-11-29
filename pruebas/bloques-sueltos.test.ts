@@ -70,3 +70,21 @@ test("sueltos: Pagina arma el registro sola, con «Mi cuenta» y los beneficios 
   const sin = renderToStaticMarkup(h(Pagina, { diseno, estilo, negocio: { nombre: "Café", slug: "cafe" }, bloques: {} } as never));
   assert.doesNotMatch(sin, /data-bloque="registro"/);
 });
+
+// ── Arreglos de la revisión (Sonnet, 29-11) ──────────────────────────────────────────────────────────────────────────
+test("revisión: la precarga baja el registro aunque el front no lo pase en bloques", async () => {
+  const pedidos: string[] = [];
+  const diseno = { bloques: [{ tipo: "encabezado", version: "centrado", visible: true }, { tipo: "registro", version: "beneficios", visible: true }] };
+  await precargarPagina(diseno as never, { cargar: (t) => (pedidos.push(t), Promise.resolve()), bloques: {}, negocio: { nombre: "Café", slug: "cafe" } });
+  assert.ok(pedidos.includes("registro"), pedidos.join(", "));
+});
+
+test("revisión: el registro solo promete lo que la página de verdad dibuja", async () => {
+  const diseno = { bloques: [{ tipo: "encabezado", version: "centrado", visible: true }, { tipo: "pedidos", version: "boton", visible: true }, { tipo: "sellos", version: "tarjeta", visible: true }, { tipo: "registro", version: "beneficios", visible: true }] };
+  await precargarPagina(diseno as never);
+  const estilo = { tema: TEMAS.find((t) => t.id === "clasico")!, paleta: PALETAS.find((p) => p.id === "clasica") };
+  const a = renderToStaticMarkup(h(Pagina, { diseno, estilo, negocio: { nombre: "Café", slug: "cafe" }, bloques: { sellos: { datos: { sellosPremio: 8, premio: "un café", semilla: "x" } } }, enlaces: { cuenta: "/c" } } as never));
+  const reg = a.slice(a.indexOf('data-bloque="registro"'));
+  assert.match(reg, /Junta sellos/);
+  assert.doesNotMatch(reg, /Pide de nuevo/);
+});

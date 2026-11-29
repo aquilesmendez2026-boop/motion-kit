@@ -68,6 +68,8 @@ export async function precargarPagina(
   { cargar, loMasPedido = false, cargarRelatos = cargarRelatosMk, cargarEncabezado = cargarEncabezadoMk, bloques, negocio }: { cargar?: (tipo: string) => Promise<unknown>; loMasPedido?: boolean; cargarRelatos?: () => Promise<unknown>; cargarEncabezado?: () => Promise<unknown>; bloques?: BloquesPagina; negocio?: NegocioPagina } = {},
 ): Promise<string[]> {
   const tipos = (bloques && negocio ? bloquesVisibles(diseno, bloques, negocio) : diseno.bloques.filter((b) => b.visible)).map((b) => b.tipo as string);
+  // El registro lo arma Pagina con «Mi cuenta» (no viene en `bloques`): si el diseño lo tiene, se baja igual.
+  if (diseno.bloques.some((b) => b.tipo === "registro" && b.visible) && !tipos.includes("registro")) tipos.push("registro");
   const nada = () => undefined;
   const [fallaron] = await Promise.all([
     precargarBloques(tipos, cargar),
@@ -123,7 +125,11 @@ function usePausa(raiz: React.RefObject<HTMLElement | null>) {
 export function Pagina({ diseno, estilo, negocio, bloques: bloquesDados = {}, enlaces = {}, destacados = [], enlaceLista, sello = {}, pantallaCompleta = false, atributosBarra, atributosEncabezado, atributosPie, alEditarDescripcion, alCerrarAviso, sinLetras, urlArchivos, ahora = Date.now, ...resto }: PaginaProps) {
   useStyles("armazon-pagina", estilos());
   // El registro se arma solo con «Mi cuenta» y los beneficios de los bloques de la página (sin datos del front).
-  const bloques: BloquesPagina = enlaces.cuenta && bloquesDados.registro == null ? { ...bloquesDados, registro: { datos: { beneficios: beneficiosDeRegistro(diseno.bloques.filter((b) => b.visible).map((b) => b.tipo)) }, enlaces: { cuenta: enlaces.cuenta } } } : bloquesDados;
+  // Los beneficios salen de los bloques que de verdad se dibujan (no de los que el diseño nombra sin datos).
+  const bloques: BloquesPagina =
+    enlaces.cuenta && bloquesDados.registro == null
+      ? { ...bloquesDados, registro: { datos: { beneficios: beneficiosDeRegistro(bloquesVisibles(diseno, bloquesDados, negocio, ahora()).map((b) => b.tipo)) }, enlaces: { cuenta: enlaces.cuenta } } }
+      : bloquesDados;
   const raiz = useRef<HTMLElement>(null);
   usePausa(raiz);
   const lista = bloquesVisibles(diseno, bloques, negocio, ahora());
