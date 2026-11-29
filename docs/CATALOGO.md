@@ -1501,7 +1501,12 @@ Los 22 bloques de la página pública de La Mente salen de `motion-kit/bloques` 
       van como enlaces. «flotar» se para fuera de pantalla; con movimiento reducido no se anima nada.
     - **Reserva:** un botón por calendario (hasta 3). `Pagina` los arma sola desde `bloques.agenda` cuando el
       encabezado es «reserva»; usado suelto, se pasan en `datos.calendarios`.
-- **Lo que sigue:** lo que pide backend (precios «plan», encabezado «directo», seguidores y en vivo de las redes) y los
+  - **v0.23.0, «En vivo»** (diseño `docs/superpowers/specs/2026-11-29-en-vivo-design.md`): el encabezado «directo», el
+    bloque nuevo `envivo` (el 23) y la marca «En vivo» en los enlaces. El dueño lo marca a mano en el panel (se apaga
+    solo a las 4 h); el backend lo manda en `/publico/enlaces` y `Pagina` lo reparte desde `negocio.envivo` y
+    `negocio.proxima`. En el taller: `#taller?vista&encabezado.version=directo&envivo=vivo|proxima|twitch` (reloj de
+    demo). Prueba: `verificar-bloques envivo`.
+- **Lo que sigue:** lo que pide backend (precios «plan», seguidores de las redes, detectar el en vivo solo) y los
   bloques nuevos de cba y Ni Tan Mal (`docs/superpowers/specs/2026-11-28-inventario-cba-nitanmal.md`).
 
 ## El armazón de la página (desde el 28-11-2026)

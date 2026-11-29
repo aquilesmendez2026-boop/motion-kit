@@ -1,4 +1,5 @@
 // Los tipos del armazón de la página (motion-kit/armazon). Ver docs/superpowers/specs/2026-11-28-armazon-pagina-design.md.
+import type { EnVivo, Proxima } from "../bloques/envivo";
 import type { BloqueGuardado, TipoBloque } from "../diseno";
 import type { Colores } from "../temas/tipos";
 import type { Enlace } from "../bloques/tipos";
@@ -39,6 +40,10 @@ export interface NegocioPagina {
   resenaGoogle?: string;
   contacto?: DatosContacto;
   menu?: ItemMenu[];
+  /** Lo que transmite ahora (el backend solo lo manda mientras dura): «directo», el bloque envivo y el punto en las redes. */
+  envivo?: EnVivo;
+  /** La próxima transmisión (`inicio` en ISO con desfase). */
+  proxima?: Proxima;
 }
 
 /** Los datos de cada bloque, por su tipo. Un tipo sin entrada no se dibuja (salvo encabezado, cinta, contacto y ubicación, que salen del negocio). */

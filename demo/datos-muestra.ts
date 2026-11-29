@@ -23,3 +23,16 @@ export function estiloDe(tema: string | undefined, paleta: string | undefined) {
   const p = PALETAS.find((x) => x.id === (paleta ?? t.paleta)) ?? PALETAS.find((x) => x.id === "clasica");
   return { tema: t, paleta: p };
 }
+
+/**
+ * «En vivo» de muestra (el taller, `&envivo=vivo|proxima|twitch`), con un reloj de demo que parte del 3-12-2026 a las
+ * 20:59:30 de Chile y avanza: la próxima (el 5-12 a las 21:00) siempre está a dos días y la cuenta corre.
+ */
+export const ENVIVO_MUESTRA: Record<string, Record<string, unknown>> = {
+  vivo: { envivo: { plataforma: "youtube", url: "https://www.youtube.com/watch?v=aqz-KE-bpKQ", videoId: "aqz-KE-bpKQ", titulo: "Cata de café en vivo" } },
+  twitch: { envivo: { plataforma: "twitch", url: "https://www.twitch.tv/cafe", canal: "cafe" } },
+  proxima: { proxima: { inicio: "2026-12-05T21:00:00-03:00", titulo: "Cata de café de diciembre" } },
+};
+const T0_DEMO = Date.parse("2026-12-03T20:59:30-03:00");
+const montaje = Date.now();
+export const relojDemo = () => T0_DEMO + (Date.now() - montaje);

@@ -144,3 +144,31 @@ test("envivo: el punto va en cada enlace de la red que transmite", () => {
   }
   assert.doesNotMatch(html(h(BloqueEnlaces, { franja: "fondo", version: "botones", datos: { enlaces } } as never)), /data-en-vivo/);
 });
+
+// ── Tarea 4: Pagina reparte el en vivo ───────────────────────────────────────────────────────────────────────────────
+import { Pagina, precargarPagina } from "../src/armazon/Pagina";
+import { PALETAS, TEMAS } from "../src/entradas/temas";
+
+const ESTILO = { tema: TEMAS.find((x) => x.id === "clasico")!, paleta: PALETAS.find((p) => p.id === "clasica") };
+const DISENO = { bloques: [{ tipo: "encabezado", version: "directo", visible: true }, { tipo: "envivo", version: "video", visible: true }, { tipo: "enlaces", version: "botones", visible: true }] };
+const ENLACES = { datos: { enlaces: [{ enlaceId: "1", red: "twitch", titulo: "Canal", url: "https://twitch.tv/ntm" }, { enlaceId: "2", red: "instagram", titulo: "Fotos", url: "https://instagram.com/ntm" }] } };
+const pagina = (negocio: Record<string, unknown>) => html(h(Pagina, { diseno: DISENO, estilo: ESTILO, negocio: { nombre: "Ni Tan Mal", slug: "ntm", ...negocio }, bloques: { enlaces: ENLACES }, ahora: AHORA } as never));
+
+test("envivo: Pagina reparte el en vivo al encabezado, al bloque y a los enlaces", async () => {
+  await precargarPagina(DISENO as never);
+  const a = pagina({ envivo: { plataforma: "twitch", url: "https://twitch.tv/ntm", canal: "ntm", titulo: "Episodio 40 en vivo" } });
+  const enc = a.slice(a.indexOf('data-bloque="encabezado"'), a.indexOf('data-bloque="envivo"'));
+  assert.match(enc, /data-vivo=""/);
+  assert.match(enc, /href="#envivo"[^>]*>Ver en vivo/);
+  assert.match(a, /data-bloque="envivo"/);
+  assert.match(a, /Abrir en Twitch/);
+  const enl = a.slice(a.indexOf('data-bloque="enlaces"'));
+  assert.equal([...enl.matchAll(/data-en-vivo=""/g)].length, 1);
+});
+
+test("envivo: sin en vivo ni próxima, Pagina salta el bloque envivo; con una próxima, lo dibuja", async () => {
+  await precargarPagina(DISENO as never);
+  assert.doesNotMatch(pagina({}), /data-bloque="envivo"/);
+  assert.match(pagina({ proxima: PROXIMA }), /data-bloque="envivo"[^]*PRÓXIMA TRANSMISIÓN/);
+  assert.doesNotMatch(pagina({ proxima: { inicio: "2020-01-01T00:00:00-03:00", titulo: "vieja" } }), /data-bloque="envivo"/);
+});
