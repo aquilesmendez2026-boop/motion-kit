@@ -5,7 +5,7 @@
 import type { ReactNode } from "react";
 import { MarcoBloque } from "../pagina/MarcoBloque";
 import { useStyles } from "../utils/styles";
-import { BotonBloque, EncabezadoSeccion, MarcaEjemplo, claseBloque, enlaceDe, useEstilosBloques, versionDe } from "./comun";
+import { BotonBloque, EncabezadoSeccion, MarcaEjemplo, claseBloque, conTextos, enlaceDe, useEstilosBloques, versionDe } from "./comun";
 import { ConVida } from "./ConVida";
 import { Icono, icoDerecha, icoEtiqueta, icoGrilla, icoLista } from "./iconos";
 import { estilosPrecios } from "./precios-css";
@@ -43,7 +43,7 @@ export function BloquePrecios({ version, datos, enlaces, ejemplo, textos, ...mar
   useStyles("bloque-precios-cartel", estilosCartel());
   const listas = datos.listas ?? [];
   if (listas.length === 0) return null;
-  const t = { ...TEXTOS_PRECIOS, ...textos };
+  const t = conTextos(TEXTOS_PRECIOS, textos);
   const marcoDe = (amplio: boolean, contenido: ReactNode, extra: Record<string, string> = {}) => (
     <MarcoBloque {...marco} className={claseBloque(marco.className)} tipo="precios" version={v} amplio={amplio}>
       <div className="mk-bq-precios" {...extra}>
@@ -55,27 +55,36 @@ export function BloquePrecios({ version, datos, enlaces, ejemplo, textos, ...mar
   );
 
   if (v === "cartel") {
-    const sueltas = listas.filter((l) => !l.completa);
+    // En el orden en que vienen: cada lista completa es un cartel; las que no traen la lista completa van como
+    // enlace, juntas las que vienen seguidas.
+    const tramos: { completa?: ResumenLista; sueltas: ResumenLista[] }[] = [];
+    for (const l of listas) {
+      const ultimo = tramos[tramos.length - 1];
+      if (l.completa) tramos.push({ completa: l, sueltas: [] });
+      else if (ultimo && !ultimo.completa) ultimo.sueltas.push(l);
+      else tramos.push({ sueltas: [l] });
+    }
     return marcoDe(
       true,
-      <>
-        <div className="mk-bq-cartel">
-          {listas.map((l) => (l.completa ? <Cartel key={l.listaId} lista={l.completa} ver={enlaces?.lista?.(l.listaId)} ejemplo={ejemplo} textos={{ ver: t.ver, agotado: t.agotado }} /> : null))}
-        </div>
-        {sueltas.length > 0 && (
-          <div className="mk-bq-pr-tarjetas" data-columnas="precios">
-            {sueltas.map((l) => (
-              <A key={l.listaId} e={enlaces?.lista?.(l.listaId)} ejemplo={ejemplo} clase="mk-bq-tarjeta mk-bq-pr-tarjeta" data-tarjeta="" data-mk-parte="tarjeta">
-                <span className="mk-bq-pr-con-icono" data-gap="chico">
-                  <IconoLista l={l} />
-                  {l.titulo}
-                </span>
-                <Icono trazo={icoDerecha} />
-              </A>
-            ))}
-          </div>
+      <div className="mk-bq-cartel">
+        {tramos.map((tr) =>
+          tr.completa?.completa ? (
+            <Cartel key={tr.completa.listaId} lista={tr.completa.completa} ver={enlaces?.lista?.(tr.completa.listaId)} ejemplo={ejemplo} textos={{ ver: t.ver, agotado: t.agotado }} />
+          ) : (
+            <div key={tr.sueltas[0].listaId} className="mk-bq-pr-tarjetas" data-columnas="precios">
+              {tr.sueltas.map((l) => (
+                <A key={l.listaId} e={enlaces?.lista?.(l.listaId)} ejemplo={ejemplo} clase="mk-bq-tarjeta mk-bq-pr-tarjeta" data-tarjeta="" data-mk-parte="tarjeta">
+                  <span className="mk-bq-pr-con-icono" data-gap="chico">
+                    <IconoLista l={l} />
+                    {l.titulo}
+                  </span>
+                  <Icono trazo={icoDerecha} />
+                </A>
+              ))}
+            </div>
+          ),
         )}
-      </>,
+      </div>,
     );
   }
   if (v === "viva") {

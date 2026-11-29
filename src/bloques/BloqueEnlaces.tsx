@@ -6,7 +6,7 @@
 import { useState, type CSSProperties } from "react";
 import { MarcoBloque } from "../pagina/MarcoBloque";
 import { useStyles } from "../utils/styles";
-import { BORDE, FONDO, MD, RADIO_BOTON, SUAVE, SUPERFICIE, claseBloque, enlaceDe, esquina, useEstilosBloques, versionDe } from "./comun";
+import { BORDE, FONDO, MD, RADIO_BOTON, SUAVE, SUPERFICIE, claseBloque, conTextos, enlaceDe, esquina, useEstilosBloques, versionDe } from "./comun";
 import { ConVida } from "./ConVida";
 import { Icono, icoArroba, icoAudifonos, icoCamara, icoEnlace, icoMensaje, icoPlay } from "./iconos";
 import { redDe, type TipoRed } from "./redes";
@@ -34,7 +34,7 @@ export const estilos = () =>
 .mk-bq-enlace:hover{opacity:.9;text-decoration:none}
 .mk-bq-enlace-titulo{margin:0;font-weight:700;overflow-wrap:anywhere}
 .mk-bq-enlace-red{margin:0;font-size:.75rem;color:${SUAVE}}
-.mk-bq-red-ico{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:9999px;background:color-mix(in srgb,var(--mk-red) 14%,transparent);color:var(--mk-red)}
+.mk-bq-red-ico{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:9999px;background:color-mix(in srgb,var(--mk-red) 14%,transparent);color:color-mix(in srgb,var(--mk-red) 60%,var(--mk-texto,#1c1a22))}
 .mk-bq-red-nombre{display:block;font-weight:800;line-height:1.2}
 .mk-bq-red-titulo{display:block;font-size:.8125rem;color:${SUAVE};overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @keyframes mk-marq-corre{to{transform:translateX(-50%)}}
@@ -52,8 +52,9 @@ export const estilos = () =>
 .mk-bq-marq-pildora>span:last-child{min-width:0}
 .mk-bq-marq-pausa{min-height:44px;padding:0 1.25rem;border:1px solid ${BORDE};border-radius:9999px;background:transparent;color:inherit;font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
 .mk-bq-marq-pausa[aria-pressed=true]{background:${SUPERFICIE}}
-.mk-bq-redes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;width:100%;max-width:56rem;margin:0 auto;padding:0;list-style:none}
-${MD}{.mk-bq-redes{grid-template-columns:repeat(var(--mk-redes-n,4),minmax(0,1fr));gap:1.25rem}}
+.mk-bq-redes{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;width:100%;max-width:56rem;margin:0 auto;padding:0;list-style:none}
+.mk-bq-redes>li{flex:0 1 calc(50% - .5rem);max-width:14rem;min-width:0}
+${MD}{.mk-bq-redes{gap:1.25rem}.mk-bq-redes>li{flex-basis:calc(25% - 1rem)}}
 .mk-bq-red-tarjeta{display:flex;flex-direction:column;align-items:center;gap:.5rem;height:100%;box-sizing:border-box;padding:1.5rem 1rem;border:1px solid ${BORDE};border-radius:${esquina("2xl", "1rem")};background:${SUPERFICIE};color:inherit;text-align:center;text-decoration:none;transition:transform .2s ease-out}
 .mk-marco[data-franja=superficie] .mk-bq-red-tarjeta{background:${FONDO}}
 .mk-bq-red-tarjeta .mk-bq-red-ico{width:3.25rem;height:3.25rem;border-radius:${esquina("xl", ".75rem")}}
@@ -113,7 +114,7 @@ function Marquesina({ lista, ejemplo, pausar }: { lista: EnlaceBloque[]; ejemplo
 
 function Redes({ lista, ejemplo }: { lista: EnlaceBloque[]; ejemplo?: boolean }) {
   return (
-    <ul className="mk-bq-redes" style={{ "--mk-redes-n": Math.min(lista.length, 4) } as CSSProperties}>
+    <ul className="mk-bq-redes">
       {lista.map((e) => {
         const { as: Como, props } = enlaceDe({ href: e.url, nuevaPestana: true }, ejemplo);
         return (
@@ -134,7 +135,7 @@ export function BloqueEnlaces({ version, datos, enlaces: _e, ejemplo, textos, ..
   const lista = datos.enlaces ?? [];
   if (lista.length === 0) return null;
   const v = versionDe("enlaces", version);
-  const t = { ...TEXTOS_ENLACES, ...textos };
+  const t = conTextos(TEXTOS_ENLACES, textos);
   const deSiempre = (
     <div className="mk-bq-enlaces" aria-label={t.etiqueta}>
       {lista.map((e) => {

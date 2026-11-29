@@ -105,7 +105,7 @@ function Tabla({ lista }: { lista: ListaPrecios }) {
                 </span>
               </th>
               {columnas.map((_, j) => (
-                <td key={j}>{f.celdas[j] ?? ""}</td>
+                <td key={j}>{f.celdas?.[j] || "—"}</td>
               ))}
             </tr>
           ))}
@@ -116,7 +116,7 @@ function Tabla({ lista }: { lista: ListaPrecios }) {
 }
 
 function Grupos({ lista, agotado }: { lista: ListaPrecios; agotado: string }) {
-  const grupos = (lista.grupos ?? []).filter((g) => g.items.length > 0);
+  const grupos = (lista.grupos ?? []).filter((g) => (g.items ?? []).length > 0);
   return (
     <div className="mk-bq-cartel-grupos" data-dos={grupos.length > 1 ? "" : undefined}>
       {grupos.map((g, i) => (
