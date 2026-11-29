@@ -1,0 +1,1010 @@
+{
+  "$comentario": "Nombres para mostrar de motion-kit, versión 1. Generado por scripts/generar-contrato.mjs desde src/diseno/nombres.ts: no editar a mano. bloques: el nombre de cada tipo; versiones: { nombre, frase } por tipo y versión (la frase va en minúscula, se muestra «Nombre: frase» o con su primera letra en mayúscula); ajustes: el nombre de cada valor; marca: botones y botón fijo; encabezado: las listas de la receta del equipo; relatos y figuras; reglas: lo que el contrato de diseño no dice (maxConAjuste). Cada id del contrato de diseño tiene su nombre (una prueba lo exige).",
+  "version": 1,
+  "bloques": {
+    "encabezado": "Encabezado",
+    "precios": "Precios",
+    "contacto": "Contacto",
+    "ubicacion": "Dirección y horario",
+    "agenda": "Reservar hora",
+    "sellos": "Tarjeta de sellos",
+    "pedidos": "Pedidos",
+    "buzon": "Buzón",
+    "encuestas": "Encuestas",
+    "sorteos": "Sorteos",
+    "eventos": "Eventos",
+    "resenas": "Reseñas",
+    "novedades": "Novedades",
+    "enlaces": "Enlaces a redes",
+    "episodios": "Episodios del podcast",
+    "galeria": "Galería de fotos",
+    "secciones": "Secciones extra",
+    "clases": "Horario de clases",
+    "calendario": "Calendario",
+    "cotizaciones": "Pedir presupuesto",
+    "avisos": "Avisos",
+    "cinta": "Cinta",
+    "envivo": "En vivo",
+    "registro": "Únete",
+    "directorio": "Directorio"
+  },
+  "versiones": {
+    "encabezado": {
+      "centrado": {
+        "nombre": "Centrado",
+        "frase": "logo, nombre y descripción al medio"
+      },
+      "editorial": {
+        "nombre": "Editorial",
+        "frase": "el texto a un lado y el logo al otro"
+      },
+      "partido": {
+        "nombre": "Partido",
+        "frase": "el texto a un lado y la foto de portada al otro"
+      },
+      "tarjeta": {
+        "nombre": "Tarjeta",
+        "frase": "el texto en una tarjeta sobre la foto de portada"
+      },
+      "gigante": {
+        "nombre": "Gigante",
+        "frase": "el nombre enorme, como un afiche"
+      },
+      "banda": {
+        "nombre": "Banda",
+        "frase": "la portada con tus datos en una franja abajo"
+      },
+      "foto": {
+        "nombre": "Foto",
+        "frase": "tu foto de portada de lado a lado, con el texto encima"
+      },
+      "logo": {
+        "nombre": "Logo",
+        "frase": "tu logo grande al centro, con el nombre debajo"
+      },
+      "minimo": {
+        "nombre": "Mínimo",
+        "frase": "solo el nombre y la frase, para que se vean los bloques de inmediato"
+      },
+      "neon": {
+        "nombre": "Neón",
+        "frase": "tu logo o tu nombre enciende titilando y queda con brillo"
+      },
+      "reserva": {
+        "nombre": "Reserva",
+        "frase": "un botón por calendario que lleva a sus horas"
+      },
+      "directo": {
+        "nombre": "Directo",
+        "frase": "la píldora «En vivo» y el título de la transmisión, o la cuenta regresiva de la próxima"
+      }
+    },
+    "precios": {
+      "boton": {
+        "nombre": "Botón",
+        "frase": "un botón «Ver precios»"
+      },
+      "tarjetas": {
+        "nombre": "Tarjetas",
+        "frase": "una tarjeta por cada lista"
+      },
+      "lista": {
+        "nombre": "Lista",
+        "frase": "una fila por lista, como un índice"
+      },
+      "mosaico": {
+        "nombre": "Mosaico",
+        "frase": "baldosas grandes con su ícono"
+      },
+      "pestanas": {
+        "nombre": "Pestañas",
+        "frase": "una fila de botones"
+      },
+      "carta": {
+        "nombre": "Carta",
+        "frase": "como la carta de un restorán, con línea de puntos"
+      },
+      "destacada": {
+        "nombre": "Destacada",
+        "frase": "la primera lista en grande y de color"
+      },
+      "iconos": {
+        "nombre": "Íconos",
+        "frase": "íconos redondos, como las apps de un teléfono"
+      },
+      "viva": {
+        "nombre": "Con vida",
+        "frase": "tu carta se abre para mostrar las listas"
+      },
+      "cartel": {
+        "nombre": "Cartel",
+        "frase": "cada lista entera, como un cartel de imprenta"
+      },
+      "plan": {
+        "nombre": "Plan",
+        "frase": "cada lista es un plan: el precio grande, sus beneficios con check y «Elegir»"
+      }
+    },
+    "contacto": {
+      "botones": {
+        "nombre": "Botones",
+        "frase": "uno debajo del otro"
+      },
+      "partido": {
+        "nombre": "Partido",
+        "frase": "una invitación a un lado y los datos al otro"
+      },
+      "viva": {
+        "nombre": "Con vida",
+        "frase": "un dibujo animado acompaña tus botones de contacto"
+      }
+    },
+    "ubicacion": {
+      "simple": {
+        "nombre": "Simple",
+        "frase": "dirección y horario en texto"
+      },
+      "tarjeta": {
+        "nombre": "Tarjeta",
+        "frase": "caja de color con «Cómo llegar»"
+      },
+      "viva": {
+        "nombre": "Con vida",
+        "frase": "un mapa se dibuja hasta tu dirección"
+      }
+    },
+    "agenda": {
+      "boton": {
+        "nombre": "Botón",
+        "frase": "un botón «Reservar hora»"
+      },
+      "calendarios": {
+        "nombre": "Calendarios",
+        "frase": "una tarjeta por calendario"
+      },
+      "viva": {
+        "nombre": "Con vida",
+        "frase": "un dibujo animado acompaña tu botón «Reservar hora»"
+      }
+    },
+    "sellos": {
+      "boton": {
+        "nombre": "Botón",
+        "frase": "un botón «Ver mi tarjeta»"
+      },
+      "tarjeta": {
+        "nombre": "Tarjeta",
+        "frase": "una tarjeta de muestra con el premio"
+      },
+      "viva": {
+        "nombre": "Con vida",
+        "frase": "los sellos se estampan en la tarjeta"
+      }
+    },
+    "pedidos": {
+      "boton": {
+        "nombre": "Botón",
+        "frase": "un botón «Hacer pedido»"
+      },
+      "destacado": {
+        "nombre": "Destacado",
+        "frase": "una franja de color con «Hacer pedido» y si está abierto"
+      },
+      "viva": {
+        "nombre": "Con vida",
+        "frase": "un dibujo animado acompaña tu botón «Hacer pedido»"
+      }
+    },
+    "buzon": {
+      "boton": {
+        "nombre": "Botón",
+        "frase": "un botón «Dejar un mensaje»"
+      },
+      "viva": {
+        "nombre": "Con vida",
+        "frase": "un dibujo animado acompaña tu botón «Dejar un mensaje»"
+      }
+    },
+    "encuestas": {
+      "tarjeta": {
+        "nombre": "Tarjeta",
+        "frase": "la pregunta abierta y un botón «Votar»"
+      },
+      "viva": {
+        "nombre": "Con vida",
+        "frase": "un dibujo animado acompaña tu encuesta"
+      }
+    },
+    "resenas": {
+      "tarjetas": {
+        "nombre": "Tarjetas",
+        "frase": "el promedio con sus estrellas y las tres reseñas más nuevas"
+      },
+      "viva": {
+        "nombre": "Con vida",
+        "frase": "tus reseñas aparecen en una pila que se reparte"
+      }
+    },
+    "sorteos": {
+      "tarjeta": {
+        "nombre": "Tarjeta",
+        "frase": "el sorteo abierto con su premio y «Participar»"
+      },
+      "viva": {
+        "nombre": "Con vida",
+        "frase": "el ganador aparece al raspar, con fuegos artificiales"
+      }
+    },
+    "eventos": {
+      "lista": {
+        "nombre": "Lista",
+        "frase": "los próximos eventos y un botón «Ver eventos»"
+      },
+      "riel": {
+        "nombre": "Agenda",
+        "frase": "las fechas en columna, unidas por una línea"
+      },
+      "destacado": {
+        "nombre": "Destacado",
+        "frase": "el próximo en grande y tres más abajo"
+      }
+    },
+    "novedades": {
+      "tarjetas": {
+        "nombre": "Tarjetas",
+        "frase": "una tarjeta por novedad"
+      },
+      "viva": {
+        "nombre": "Con vida",
+        "frase": "tus novedades llegan una a una, como cartas"
+      }
+    },
+    "enlaces": {
+      "botones": {
+        "nombre": "Botones",
+        "frase": "uno debajo del otro"
+      },
+      "viva": {
+        "nombre": "Con vida",
+        "frase": "tus enlaces caen como fichas de dominó"
+      },
+      "marquesina": {
+        "nombre": "Marquesina",
+        "frase": "tus redes en una banda que corre, cada una con su color"
+      },
+      "redes": {
+        "nombre": "Redes",
+        "frase": "una tarjeta por red, con su ícono sobre su color"
+      }
+    },
+    "episodios": {
+      "lista": {
+        "nombre": "Lista",
+        "frase": "los últimos 3 episodios con su reproductor"
+      },
+      "viva": {
+        "nombre": "Con vida",
+        "frase": "una onda se mueve mientras suena el episodio"
+      }
+    },
+    "galeria": {
+      "mosaico": {
+        "nombre": "Mosaico",
+        "frase": "las fotos de tus álbumes en una grilla"
+      },
+      "viva": {
+        "nombre": "Con vida",
+        "frase": "tus fotos caen y arman el mosaico; al tocar una, se agranda"
+      },
+      "carrusel": {
+        "nombre": "Carrusel",
+        "frase": "tus fotos en un anillo que gira con el dedo"
+      }
+    },
+    "secciones": {
+      "apiladas": {
+        "nombre": "Apiladas",
+        "frase": "tus secciones una debajo de la otra"
+      },
+      "viva": {
+        "nombre": "Con vida",
+        "frase": "tus secciones se abren con movimiento al llegar a ellas"
+      }
+    },
+    "clases": {
+      "semana": {
+        "nombre": "Semana",
+        "frase": "las clases de hoy y mañana con «Ver el horario»"
+      },
+      "viva": {
+        "nombre": "Con vida",
+        "frase": "las clases de hoy se ordenan solas y los cupos se mueven al llenarse"
+      }
+    },
+    "calendario": {
+      "proximas": {
+        "nombre": "Próximas",
+        "frase": "lo que viene, con «Ver el calendario»"
+      },
+      "viva": {
+        "nombre": "Con vida",
+        "frase": "tus fechas aparecen una tras otra y la próxima se marca sola"
+      }
+    },
+    "cotizaciones": {
+      "boton": {
+        "nombre": "Botón",
+        "frase": "un botón «Pedir presupuesto»"
+      },
+      "viva": {
+        "nombre": "Con vida",
+        "frase": "un dibujo animado acompaña tu botón «Pedir presupuesto»"
+      }
+    },
+    "avisos": {
+      "franja": {
+        "nombre": "Franja",
+        "frase": "una línea arriba de todo con el aviso de hoy"
+      },
+      "viva": {
+        "nombre": "Con vida",
+        "frase": "el aviso se despliega desde arriba"
+      }
+    },
+    "cinta": {
+      "corre": {
+        "nombre": "Corre",
+        "frase": "tu lema pasa de lado a lado"
+      },
+      "quieta": {
+        "nombre": "Quieta",
+        "frase": "tu lema en una franja"
+      },
+      "viva": {
+        "nombre": "Con vida",
+        "frase": "tu lema corre con impulso y se frena al tocarlo"
+      }
+    },
+    "envivo": {
+      "video": {
+        "nombre": "Video",
+        "frase": "la transmisión incrustada con su título y «Abrir en»; sin transmisión, la próxima con su cuenta regresiva"
+      }
+    },
+    "registro": {
+      "beneficios": {
+        "nombre": "Beneficios",
+        "frase": "una invitación a crear tu cuenta, con los beneficios de lo que tiene tu página y «Crear mi cuenta»"
+      }
+    },
+    "directorio": {
+      "tarjetas": {
+        "nombre": "Tarjetas",
+        "frase": "una tarjeta por elemento, con su imagen, título, descripción y enlace"
+      }
+    }
+  },
+  "ajustes": {
+    "fondo": {
+      "liso": "Liso",
+      "superficie": "Superficie",
+      "acento": "Color de acento",
+      "foto": "Foto de portada",
+      "degradado": "Degradado",
+      "malla": "Malla de color",
+      "puntos": "Puntos",
+      "rejilla": "Rejilla",
+      "rayas": "Rayas",
+      "grano": "Grano"
+    },
+    "corte": {
+      "recto": "Recto",
+      "ola": "Ola",
+      "diagonal": "Diagonal",
+      "rasgado": "Rasgado"
+    },
+    "entrada": {
+      "ninguna": "Ninguna",
+      "suave": "Suave",
+      "escena": "Escena"
+    },
+    "botones": {
+      "pildora": "Píldora",
+      "redondo": "Redondeados",
+      "cuadrado": "Rectos",
+      "dura": "Sombra dura",
+      "doble": "Doble borde",
+      "neon": "Neón",
+      "sello": "Sello",
+      "subrayado": "Subrayado"
+    },
+    "aire": {
+      "compacto": "Compacto",
+      "normal": "Normal",
+      "amplio": "Amplio"
+    },
+    "alineacion": {
+      "izquierda": "Izquierda",
+      "centro": "Centro",
+      "derecha": "Derecha"
+    },
+    "ancho": {
+      "angosto": "Angosto",
+      "normal": "Normal",
+      "completo": "Completo"
+    },
+    "tarjetas": {
+      "plano": "Planas",
+      "borde": "Con borde",
+      "sombra": "Con sombra",
+      "inclinacion": "Con inclinación"
+    },
+    "espacio": {
+      "compacto": "Compacto",
+      "normal": "Normal",
+      "amplio": "Amplio"
+    },
+    "efecto": {
+      "ninguno": "Ninguno",
+      "destellos": "Destellos",
+      "barrido": "Brillo",
+      "aurora": "Aurora",
+      "letras": "Letras",
+      "flotar": "Flotar",
+      "parallax": "Parallax",
+      "rayos": "Rayos que giran",
+      "foco": "Foco que sigue"
+    },
+    "alto": {
+      "normal": "Normal",
+      "media": "Media pantalla",
+      "pantalla": "Pantalla completa"
+    },
+    "letras": {
+      "ninguno": "Sin efecto",
+      "suben": "Suben una a una",
+      "maquina": "Máquina de escribir",
+      "onda": "Onda",
+      "brillo": "Brillo",
+      "neon": "Neón",
+      "falla": "Falla de señal",
+      "contorno": "Contorno",
+      "sombra": "Sombra larga",
+      "degradado": "Degradado"
+    },
+    "botonFijo": {
+      "auto": "Automático",
+      "pedir": "Pedir",
+      "reservar": "Reservar",
+      "whatsapp": "WhatsApp",
+      "ninguno": "Ninguno"
+    }
+  },
+  "marca": {
+    "botones": {
+      "pildora": {
+        "nombre": "Píldora",
+        "etiqueta": "Botones en píldora"
+      },
+      "redondo": {
+        "nombre": "Redondeados",
+        "etiqueta": "Botones redondeados"
+      },
+      "cuadrado": {
+        "nombre": "Rectos",
+        "etiqueta": "Botones cuadrados"
+      },
+      "dura": {
+        "nombre": "Sombra dura",
+        "etiqueta": "Botones con sombra dura"
+      },
+      "doble": {
+        "nombre": "Doble borde",
+        "etiqueta": "Botones con doble borde"
+      },
+      "neon": {
+        "nombre": "Neón",
+        "etiqueta": "Botones de neón"
+      },
+      "sello": {
+        "nombre": "Sello",
+        "etiqueta": "Botones tipo sello"
+      },
+      "subrayado": {
+        "nombre": "Subrayado",
+        "etiqueta": "Botones subrayados"
+      }
+    },
+    "botonFijo": {
+      "auto": {
+        "nombre": "Auto",
+        "etiqueta": "Botón fijo: Automático"
+      },
+      "pedir": {
+        "nombre": "Pedir",
+        "etiqueta": "Botón fijo: Pedir"
+      },
+      "reservar": {
+        "nombre": "Reservar",
+        "etiqueta": "Botón fijo: Reservar"
+      },
+      "whatsapp": {
+        "nombre": "WhatsApp",
+        "etiqueta": "Botón fijo: WhatsApp"
+      },
+      "ninguno": {
+        "nombre": "Ninguno",
+        "etiqueta": "Botón fijo: Ninguno"
+      }
+    }
+  },
+  "encabezado": {
+    "estilo": {
+      "neon": {
+        "nombre": "Neón",
+        "detalle": "Luces de neón sobre oscuro."
+      },
+      "retro": {
+        "nombre": "Retro",
+        "detalle": "Colores y letras de los 70 y 80."
+      },
+      "rock": {
+        "nombre": "Rock",
+        "detalle": "Fuerte, de contraste y letra pesada."
+      },
+      "anime": {
+        "nombre": "Anime",
+        "detalle": "Viñetas, líneas de velocidad y color."
+      },
+      "pelicula": {
+        "nombre": "Película",
+        "detalle": "Como el comienzo de una película."
+      }
+    },
+    "composicion": {
+      "centrado": {
+        "nombre": "Centrado",
+        "detalle": "Todo al centro, sobre el efecto de fondo."
+      },
+      "izquierda": {
+        "nombre": "A la izquierda",
+        "detalle": "Texto a la izquierda, el efecto respira a la derecha."
+      },
+      "dividido": {
+        "nombre": "Dividido",
+        "detalle": "Texto a un lado y foto al otro (en celular, la foto arriba)."
+      },
+      "gigante": {
+        "nombre": "Título gigante",
+        "detalle": "El título ocupa todo el ancho; el resto va abajo en una fila."
+      },
+      "tarjeta": {
+        "nombre": "Tarjeta flotante",
+        "detalle": "Foto de fondo y el texto en una tarjeta de vidrio."
+      },
+      "imagen": {
+        "nombre": "Foto completa",
+        "detalle": "Foto a pantalla completa con degradado y texto abajo."
+      },
+      "letrero": {
+        "nombre": "Letrero",
+        "detalle": "El título dentro de un marco iluminado, como un cartel."
+      },
+      "poster": {
+        "nombre": "Póster",
+        "detalle": "Título apilado y datos en columna, como afiche de gira."
+      },
+      "boleto": {
+        "nombre": "Boleto",
+        "detalle": "El texto en una entrada de cine con talón."
+      },
+      "pantalla": {
+        "nombre": "Pantalla",
+        "detalle": "Dentro de un monitor antiguo."
+      },
+      "vinetas": {
+        "nombre": "Viñetas",
+        "detalle": "Texto junto a un collage de paneles de cómic."
+      },
+      "marquesina": {
+        "nombre": "Marquesina",
+        "detalle": "El título gigante corre detrás, el texto al frente."
+      }
+    },
+    "entrada": {
+      "ninguna": {
+        "nombre": "Sin entrada"
+      },
+      "cascada": {
+        "nombre": "Cascada (uno tras otro)"
+      },
+      "deslizar": {
+        "nombre": "Deslizar (texto y foto se cruzan)"
+      },
+      "zoom": {
+        "nombre": "Zoom (la foto se acerca)"
+      },
+      "foco": {
+        "nombre": "Foco (se enciende la luz)"
+      },
+      "telon": {
+        "nombre": "Telón (se abre)"
+      },
+      "golpe": {
+        "nombre": "Golpe (aparece y sacude)"
+      }
+    },
+    "efectoTexto": {
+      "revelar": {
+        "nombre": "Revelar",
+        "detalle": "Las letras aparecen de a poco."
+      },
+      "voltear": {
+        "nombre": "Voltear",
+        "detalle": "Las letras giran y quedan de frente."
+      },
+      "rebote": {
+        "nombre": "Rebote",
+        "detalle": "Las letras caen y rebotan."
+      },
+      "encender": {
+        "nombre": "Encender",
+        "detalle": "El título se prende como un tubo de neón."
+      },
+      "glitch": {
+        "nombre": "Glitch",
+        "detalle": "Una falla de pantalla que se repite (se mueve sin parar)."
+      },
+      "maquina": {
+        "nombre": "Máquina de escribir",
+        "detalle": "Las letras se escriben una a una."
+      },
+      "impacto": {
+        "nombre": "Impacto",
+        "detalle": "El título llega de golpe."
+      },
+      "temblor": {
+        "nombre": "Temblor",
+        "detalle": "Las letras tiemblan (se mueve sin parar)."
+      },
+      "caer": {
+        "nombre": "Caer",
+        "detalle": "Las letras caen desde arriba."
+      },
+      "trailer": {
+        "nombre": "Tráiler",
+        "detalle": "Como el título de un tráiler de cine."
+      },
+      "onda": {
+        "nombre": "Onda",
+        "detalle": "Una ola recorre las letras (se mueve sin parar)."
+      },
+      "descifrar": {
+        "nombre": "Descifrar",
+        "detalle": "Letras al azar que se ordenan hasta formar el título."
+      }
+    },
+    "pack": {
+      "clasico": {
+        "nombre": "Clásico"
+      },
+      "minimal": {
+        "nombre": "Mínimo"
+      },
+      "neon-tubo": {
+        "nombre": "Tubo de neón"
+      },
+      "arcade": {
+        "nombre": "Arcade"
+      },
+      "tecla": {
+        "nombre": "Tecla"
+      },
+      "sello": {
+        "nombre": "Sello"
+      },
+      "ticket": {
+        "nombre": "Entrada de cine"
+      },
+      "manga": {
+        "nombre": "Manga"
+      },
+      "vidrio": {
+        "nombre": "Vidrio"
+      },
+      "degradado": {
+        "nombre": "Degradado"
+      },
+      "flecha": {
+        "nombre": "Flecha"
+      },
+      "borde": {
+        "nombre": "Borde giratorio"
+      }
+    },
+    "alto": {
+      "pantalla": {
+        "nombre": "Pantalla completa"
+      },
+      "grande": {
+        "nombre": "Grande"
+      },
+      "medio": {
+        "nombre": "Medio"
+      },
+      "compacto": {
+        "nombre": "Compacto"
+      },
+      "auto": {
+        "nombre": "Lo justo"
+      }
+    },
+    "efecto": {
+      "cafe": {
+        "nombre": "Café",
+        "detalle": "Una taza humeante (comida)."
+      },
+      "petalos": {
+        "nombre": "Pétalos",
+        "detalle": "Pétalos que caen (belleza)."
+      },
+      "pulso": {
+        "nombre": "Pulso",
+        "detalle": "Un latido en línea (salud)."
+      },
+      "abecedario": {
+        "nombre": "Abecedario",
+        "detalle": "Letras que flotan (clases)."
+      },
+      "letrero": {
+        "nombre": "Letrero de neón",
+        "detalle": "Un cartel que parpadea (barrio)."
+      },
+      "cometas": {
+        "nombre": "Cometas",
+        "detalle": "Cometas que cruzan el cielo."
+      },
+      "niebla": {
+        "nombre": "Niebla",
+        "detalle": "Una niebla suave que se mueve."
+      },
+      "burbujas": {
+        "nombre": "Burbujas",
+        "detalle": "Burbujas que suben."
+      },
+      "olas": {
+        "nombre": "Olas",
+        "detalle": "Olas tranquilas."
+      },
+      "puntos": {
+        "nombre": "Puntos que respiran",
+        "detalle": "Una grilla de puntos que late."
+      },
+      "lluvia": {
+        "nombre": "Lluvia de luz",
+        "detalle": "Gotas de luz que caen."
+      },
+      "estrellas": {
+        "nombre": "Estrellas",
+        "detalle": "Un cielo con estrellas."
+      },
+      "rejilla": {
+        "nombre": "Rejilla neón",
+        "detalle": "Una grilla de neón en perspectiva."
+      },
+      "tubo": {
+        "nombre": "Pantalla de tubo",
+        "detalle": "Líneas de un televisor antiguo."
+      },
+      "ecualizador": {
+        "nombre": "Ecualizador",
+        "detalle": "Barras que siguen un ritmo."
+      },
+      "velocidad": {
+        "nombre": "Líneas de velocidad",
+        "detalle": "Como en un cómic en movimiento."
+      },
+      "grano": {
+        "nombre": "Grano de película",
+        "detalle": "El grano de una película antigua."
+      },
+      "granos": {
+        "nombre": "Granos que caen",
+        "detalle": "Granos de café que caen (comida)."
+      },
+      "tijeras": {
+        "nombre": "Tijeras que caen",
+        "detalle": "Tijeras que caen (belleza)."
+      },
+      "huellas": {
+        "nombre": "Huellas que caen",
+        "detalle": "Huellas de mascota que caen."
+      },
+      "pesas": {
+        "nombre": "Pesas que caen",
+        "detalle": "Pesas que caen (salud y deporte)."
+      },
+      "lapices": {
+        "nombre": "Lápices que caen",
+        "detalle": "Lápices que caen (clases)."
+      },
+      "constelacion": {
+        "nombre": "Constelación",
+        "detalle": "Puntos que se unen al pasar el dedo."
+      },
+      "bandada": {
+        "nombre": "Bandada",
+        "detalle": "Una bandada de pájaros que vuela junta."
+      },
+      "luciernagas": {
+        "nombre": "Luciérnagas",
+        "detalle": "Luces que flotan y se encienden."
+      },
+      "corrientes": {
+        "nombre": "Corrientes",
+        "detalle": "Líneas que fluyen como agua."
+      },
+      "gotas": {
+        "nombre": "Gotas",
+        "detalle": "Gotas que caen y dejan ondas."
+      },
+      "relieve": {
+        "nombre": "Relieve",
+        "detalle": "Un relieve que se mueve con el dedo."
+      }
+    },
+    "shader": {
+      "aurora": {
+        "nombre": "Aurora",
+        "detalle": "Cortinas de luz que ondulan y se corren hacia el dedo."
+      },
+      "liquido": {
+        "nombre": "Líquido",
+        "detalle": "Colores que se mezclan como tinta en agua; el dedo los revuelve."
+      },
+      "humo": {
+        "nombre": "Humo",
+        "detalle": "Humo lento que sube, con el color del estilo."
+      },
+      "luz": {
+        "nombre": "Foco de luz",
+        "detalle": "Un foco con rayos que sigue al dedo o al cursor."
+      },
+      "lava": {
+        "nombre": "Lámpara de lava",
+        "detalle": "Manchas de color que suben, bajan y se funden; el dedo suma una."
+      }
+    },
+    "tratamiento": {
+      "duotono": {
+        "nombre": "Dos tonos",
+        "detalle": "La foto en dos colores de la paleta."
+      },
+      "grano": {
+        "nombre": "Grano",
+        "detalle": "Grano de película sobre la foto."
+      },
+      "trama": {
+        "nombre": "Trama",
+        "detalle": "Puntos de imprenta, como un afiche."
+      },
+      "bn": {
+        "nombre": "Blanco y negro"
+      }
+    },
+    "salida": {
+      "ninguna": {
+        "nombre": "Sin salida"
+      },
+      "achicar": {
+        "nombre": "Achicar"
+      },
+      "desvanecer": {
+        "nombre": "Desvanecer"
+      },
+      "abrir": {
+        "nombre": "Abrir"
+      },
+      "barra": {
+        "nombre": "Queda una barra arriba"
+      },
+      "telon": {
+        "nombre": "Telón"
+      }
+    }
+  },
+  "relatos": {
+    "bloque": {
+      "escenas": {
+        "nombre": "Escenas que aparecen",
+        "detalle": "Cada bloque entra al bajar, con el movimiento del estilo."
+      },
+      "pelicula": {
+        "nombre": "Película continua",
+        "detalle": "El encabezado se aleja como un plano que termina y cada bloque entra tras un telón del color del acento."
+      },
+      "cuento": {
+        "nombre": "Cuento por capítulos",
+        "detalle": "El bloque se queda quieto mientras bajas y cuenta su parte línea por línea (secciones, clases, calendario, eventos)."
+      },
+      "profundidad": {
+        "nombre": "Profundidad",
+        "detalle": "Capas que se mueven a distinta velocidad y tarjetas que suben en cascada (precios, reseñas, novedades)."
+      },
+      "iris": {
+        "nombre": "Iris",
+        "detalle": "El bloque se revela desde un círculo de luz que crece, como en el cine antiguo."
+      },
+      "carrete": {
+        "nombre": "Carrete",
+        "detalle": "Al bajar, las fotos o tarjetas pasan de lado como una tira de película (galería, precios)."
+      },
+      "subtitulos": {
+        "nombre": "Subtítulos",
+        "detalle": "Una frase grande se enciende palabra por palabra mientras bajas (la cinta quieta)."
+      },
+      "pila": {
+        "nombre": "Cartas apiladas",
+        "detalle": "Cada bloque queda pegado arriba y el siguiente sube y lo tapa."
+      }
+    },
+    "fondo": {
+      "hilo": {
+        "nombre": "Hilo",
+        "detalle": "Una línea une los bloques mientras bajas y una luz viaja contigo."
+      },
+      "luz": {
+        "nombre": "Luz que cambia",
+        "detalle": "El cielo de la página pasa por las horas del día mientras bajas."
+      },
+      "impulso": {
+        "nombre": "Inclinación por velocidad",
+        "detalle": "Mientras más rápido bajas, más se inclinan los bloques."
+      },
+      "rulos": {
+        "nombre": "Hilo con rulos",
+        "detalle": "Baja serpenteando por la orilla y hace un rulo cada vez que cruza de un bloque al siguiente."
+      },
+      "hebras": {
+        "nombre": "Hebras",
+        "detalle": "Donde hay tarjetas se abre en varias hebras, deja un nudo en cada una y se vuelve a juntar."
+      },
+      "figura": {
+        "nombre": "Hilo que dibuja",
+        "detalle": "Al final de la página, el mismo hilo dibuja una figura de un solo trazo."
+      },
+      "rastro": {
+        "nombre": "Rastro",
+        "detalle": "Sin línea: huellas de la figura aparecen por el recorrido."
+      },
+      "enredadera": {
+        "nombre": "Enredadera",
+        "detalle": "Un tallo con hojas que se mecen baja por la página y termina en una flor."
+      },
+      "ramas": {
+        "nombre": "Ramas",
+        "detalle": "Un tronco baja hasta el final; unas ramas chocan con el contenido con una chispa y otras vuelven al tronco."
+      },
+      "esfera": {
+        "nombre": "Esfera de puntos",
+        "detalle": "Arriba gira una esfera de puntos; al bajar se disuelve y sus puntos dibujan el contorno de los bloques."
+      }
+    }
+  },
+  "figuras": {
+    "taza": "Taza",
+    "hamburguesa": "Hamburguesa",
+    "plato": "Plato",
+    "poste": "Poste de barbería",
+    "tijera": "Tijera",
+    "huella": "Huella",
+    "pesa": "Pesa",
+    "lapiz": "Lápiz",
+    "bolsa": "Bolsa",
+    "corazon": "Corazón",
+    "estrella": "Estrella"
+  },
+  "reglas": {
+    "maxConAjuste": 3
+  }
+}

@@ -1,5 +1,6 @@
 // El índice de los contratos (encargo del backend del 27-11): la versión de motion-kit y la lista de contratos con su
 // versión, para que el backend y el front copien todo de una vez y sepan de qué etiqueta salió.
+import { contratoNombres } from "../diseno/contrato-nombres";
 import { contratoPartitura } from "./contrato-partitura";
 import { contratoCasa } from "./contrato-casa";
 import { contratoEncabezado } from "../receta/contrato";
@@ -20,6 +21,7 @@ export function indiceContratos(motionKit: string) {
       { archivo: "partituras-casa-motionkit.json", version: contratoCasa().version },
       { archivo: "temas-motionkit.json", version: contratoTemas().version },
       { archivo: "diseno-motionkit.json", version: contratoDiseno().version },
+      { archivo: "nombres-motionkit.json", version: contratoNombres().version },
     ],
   };
 }

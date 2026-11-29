@@ -1515,6 +1515,9 @@ Los 22 bloques de la página pública de La Mente salen de `motion-kit/bloques` 
   - **v0.26.0, bloques sueltos:** `registro` (lo arma `Pagina` con «Mi cuenta» y los bloques de la página),
     `directorio` (tarjetas: podcasts de una red, canales, marcas, locales) y `motion-kit/articulo` (la entrada de una
     novedad). La Mente es para cualquier necesidad: locales, influencers, podcasts y streamers.
+  - **v0.27.0, cierre de «Un solo motor»:** `contrato/nombres-motionkit.json` (los nombres para mostrar de todo el
+    catálogo; fuente `src/diseno/nombres.ts`) y `formulario` en el contrato del encabezado. Los nombres del menú de la
+    página (`componer.ts`) son otros a propósito: los del editor nombran opciones, los del menú secciones.
 - **Lo que sigue:** lo que pide backend (seguidores de las redes, detectar el en vivo solo, la zona de miembros) y los
   bloques nuevos de cba y Ni Tan Mal (`docs/superpowers/specs/2026-11-28-inventario-cba-nitanmal.md`).
 

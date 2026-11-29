@@ -1,5 +1,24 @@
 # Cambios
 
+## 0.27.0 (29-11-2026)
+
+Cierre de «Un solo motor» (fase 5, el Estudio): el front y el Estudio leen todo de motion-kit, sin copias (plan:
+`docs/superpowers/plans/2026-11-29-cierre-unificacion.md`).
+
+- **Contrato nuevo, `contrato/nombres-motionkit.json`** (fuente: `src/diseno/nombres.ts`): el nombre de cada bloque, una
+  frase por versión (76, sin huecos), el nombre de cada valor de ajuste (68), la marca, las listas del encabezado del
+  equipo, los relatos, las figuras y las reglas sueltas (`maxConAjuste: 3`). Transcrito de lo que el front escribía a
+  mano (`EditorDiseno.tsx`, `estudio/nombres.ts`, `PaginaEstudio.tsx`). Un tipo de dato obliga a nombrar cada versión
+  nueva. Lo lista `indice.json`.
+- **El contrato del encabezado suma `formulario` y `grupos`:** cada campo de la receta con su grupo, su nombre, su tipo
+  y su lista o tope. El Estudio puede ofrecer las 15 listas y todos los campos.
+- **Detalles de las revisiones:**
+  - artículo: sin pie doble, flecha escondida para el lector, párrafos con `\r\n`, datos raros sin romper;
+  - directorio y registro sin datos o con tarjetas raras sin romper;
+  - en vivo: solo urls http(s) en los botones, la cuenta deja de contar en cero y no se anuncia dos veces;
+  - el check del plan con el color sobre el acento;
+  - el taller valida tema y paleta.
+
 ## 0.26.0 (29-11-2026)
 
 Bloques sueltos, para cualquier página: local, influencer, podcast o streamer (plan:

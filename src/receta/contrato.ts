@@ -1,6 +1,7 @@
 import {
   CAMPOS_RECETA, DEFECTOS_RECETA, LISTAS_RECETA, OBLIGATORIOS_RECETA, PROTAGONISTA_RECETA, TOPES_RECETA, VERSION_RECETA, VERSIONES_RECETA,
 } from "./receta";
+import { FORMULARIO_RECETA, GRUPOS_RECETA } from "./formulario";
 
 /**
  * El contrato del encabezado (`contrato/encabezado-motionkit.json`): listas cerradas, topes y reglas de la receta, sacados
@@ -21,6 +22,9 @@ export function contratoEncabezado() {
     versiones: [...VERSIONES_RECETA],
     campos: [...CAMPOS_RECETA],
     obligatorios: [...OBLIGATORIOS_RECETA],
+    // El formulario: cada campo con su grupo, su nombre y su tipo (y su lista o tope), para que el Estudio arme el editor.
+    grupos: { ...GRUPOS_RECETA },
+    formulario: FORMULARIO_RECETA.map((x) => ({ ...x })),
     listas: Object.fromEntries(Object.entries(LISTAS_RECETA).map(([k, v]) => [k, [...v]])),
     topes: { ...TOPES_RECETA },
     defectos: { ...DEFECTOS_RECETA, efectoTexto: "el primero del estilo", pack: "el del estilo" },
