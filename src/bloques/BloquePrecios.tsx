@@ -1,6 +1,7 @@
 // Precios: el acceso a las listas de precios del negocio, en nueve formas (botón, tarjetas, lista, mosaico, pestañas,
-// carta, destacada, íconos y «viva», con CartaQueSeAbre de motion-kit/momentos). Sin listas no se dibuja. La carta
-// completa de cada lista (la página /precios/<lista>) no es parte del bloque. Del front: bloques/BloquePrecios.tsx.
+// carta, destacada, íconos y «viva», con CartaQueSeAbre de motion-kit/momentos), más «cartel» (de cba: cada lista
+// completa como un cartel de imprenta, ver PreciosCartel.tsx). Sin listas no se dibuja. Del front:
+// bloques/BloquePrecios.tsx.
 import type { ReactNode } from "react";
 import { MarcoBloque } from "../pagina/MarcoBloque";
 import { useStyles } from "../utils/styles";
@@ -8,13 +9,18 @@ import { BotonBloque, EncabezadoSeccion, MarcaEjemplo, claseBloque, enlaceDe, us
 import { ConVida } from "./ConVida";
 import { Icono, icoDerecha, icoEtiqueta, icoGrilla, icoLista } from "./iconos";
 import { estilosPrecios } from "./precios-css";
+import { Cartel, estilosCartel } from "./PreciosCartel";
+import type { ListaPrecios } from "./carta/tipos";
+
+export { estilosCartel };
 import type { Enlace, PropsBloque } from "./tipos";
 
-export type ResumenLista = { listaId: string; titulo: string; formato: "tabla" | "lista" };
+/** `completa`: la lista entera (lo público de precios); solo la usa «cartel». */
+export type ResumenLista = { listaId: string; titulo: string; formato: "tabla" | "lista"; completa?: ListaPrecios };
 export type DatosPrecios = { listas: ResumenLista[] };
 /** `precios`: el índice de las listas; `lista(id)`: una lista. */
 export type EnlacesPrecios = { precios: Enlace; lista: (listaId: string) => Enlace };
-export const TEXTOS_PRECIOS = { etiqueta: "PRECIOS", etiquetaCarta: "LA CARTA", titulo: "Nuestros precios", boton: "Ver precios", ver: "Ver", listas: "Listas de precios", ejemplo: "Ejemplo" };
+export const TEXTOS_PRECIOS = { etiqueta: "PRECIOS", etiquetaCarta: "LA CARTA", titulo: "Nuestros precios", boton: "Ver precios", ver: "Ver", listas: "Listas de precios", ejemplo: "Ejemplo", agotado: "Agotado" };
 export type PropsPrecios = PropsBloque<DatosPrecios, EnlacesPrecios, typeof TEXTOS_PRECIOS>;
 
 /** Un enlace a una lista (o un div, de ejemplo), con su clase y lo que lleva adentro. */
@@ -32,9 +38,11 @@ const IconoLista = ({ l, tam = 18 }: { l: ResumenLista; tam?: number }) => <Icon
 export function BloquePrecios({ version, datos, enlaces, ejemplo, textos, ...marco }: PropsPrecios) {
   useEstilosBloques();
   useStyles("bloque-precios", estilosPrecios());
+  const v = versionDe("precios", version);
+  // Siempre (las reglas de los hooks y la forma que lee generar-css: así el cartel también va en estilos.css).
+  useStyles("bloque-precios-cartel", estilosCartel());
   const listas = datos.listas ?? [];
   if (listas.length === 0) return null;
-  const v = versionDe("precios", version);
   const t = { ...TEXTOS_PRECIOS, ...textos };
   const marcoDe = (amplio: boolean, contenido: ReactNode, extra: Record<string, string> = {}) => (
     <MarcoBloque {...marco} className={claseBloque(marco.className)} tipo="precios" version={v} amplio={amplio}>
@@ -46,6 +54,30 @@ export function BloquePrecios({ version, datos, enlaces, ejemplo, textos, ...mar
     </MarcoBloque>
   );
 
+  if (v === "cartel") {
+    const sueltas = listas.filter((l) => !l.completa);
+    return marcoDe(
+      true,
+      <>
+        <div className="mk-bq-cartel">
+          {listas.map((l) => (l.completa ? <Cartel key={l.listaId} lista={l.completa} ver={enlaces?.lista?.(l.listaId)} ejemplo={ejemplo} textos={{ ver: t.ver, agotado: t.agotado }} /> : null))}
+        </div>
+        {sueltas.length > 0 && (
+          <div className="mk-bq-pr-tarjetas" data-columnas="precios">
+            {sueltas.map((l) => (
+              <A key={l.listaId} e={enlaces?.lista?.(l.listaId)} ejemplo={ejemplo} clase="mk-bq-tarjeta mk-bq-pr-tarjeta" data-tarjeta="" data-mk-parte="tarjeta">
+                <span className="mk-bq-pr-con-icono" data-gap="chico">
+                  <IconoLista l={l} />
+                  {l.titulo}
+                </span>
+                <Icono trazo={icoDerecha} />
+              </A>
+            ))}
+          </div>
+        )}
+      </>,
+    );
+  }
   if (v === "viva") {
     const indice = (
       <ul className="mk-bq-pr-indice">

@@ -14,6 +14,7 @@ import { BarraPagina } from "./BarraPagina";
 import { SelloPagina } from "./SelloPagina";
 import { BotonFijo } from "./BotonFijo";
 import { perezoso } from "./perezoso";
+import { hrefDe } from "./enlace";
 import { ConRelatos, RelatoDeBloque, cargarRelatos as cargarRelatosMk, tieneRelatos } from "./Relatos";
 import { EncabezadoDelEquipo, cargarDirector, cargarEncabezado as cargarEncabezadoMk, type ColoresBase } from "./EncabezadoDelEquipo";
 import type { BloquesPagina, DisenoPagina, EnlacesPagina, NegocioPagina } from "./tipos";
@@ -81,6 +82,16 @@ const recetaDelEquipo = (diseno: Pick<DisenoPagina, "motionkit">) => {
   return r && typeof r === "object" ? (r as Record<string, unknown>) : undefined;
 };
 
+/** Los calendarios de la agenda con su enlace, para el encabezado «reserva». */
+function calendariosDeAgenda(agenda: BloquesPagina["agenda"]) {
+  const cals = (agenda?.datos as { calendarios?: { calendarioId: string; nombre: string }[] } | undefined)?.calendarios ?? [];
+  const enlace = (agenda?.enlaces as { calendario?: (id: string) => Enlace } | undefined)?.calendario;
+  return cals.flatMap((c) => {
+    const r = hrefDe(enlace?.(c.calendarioId));
+    return r ? [{ nombre: c.nombre, href: r.href, ...(r.externo ? { externo: true } : {}) }] : [];
+  });
+}
+
 /** Marca con data-quieto lo que sale de la pantalla: ahí nada se mueve. */
 function usePausa(raiz: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
@@ -111,8 +122,11 @@ export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, de
     const base = { tipo, version, franja, ajustes: { ...ajustes, ...(dibujo ? { dibujo } : {}) }, aire, portadaUrl: negocio.portadaUrl };
     const dado = bloques[tipo];
     switch (tipo) {
-      case "encabezado":
-        return { ...base, ...atributosEncabezado, tema: estilo.tema.id, alEditarDescripcion, datos: { nombre: negocio.nombre, logoUrl: negocio.logoUrl, descripcion: negocio.descripcion, acciones, banda } } as BloqueProps;
+      case "encabezado": {
+        // «reserva»: un botón por calendario de la agenda, con su enlace (sale de lo que ya trae la agenda).
+        const calendarios = b.version === "reserva" ? calendariosDeAgenda(bloques.agenda) : undefined;
+        return { ...base, ...atributosEncabezado, tema: estilo.tema.id, alEditarDescripcion, datos: { nombre: negocio.nombre, logoUrl: negocio.logoUrl, descripcion: negocio.descripcion, acciones, banda, ...(calendarios?.length ? { calendarios } : {}) } } as BloqueProps;
+      }
       case "contacto":
         return { ...base, ...dado, datos: dado?.datos ?? negocio.contacto ?? {} } as BloqueProps;
       case "ubicacion":

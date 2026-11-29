@@ -15,7 +15,8 @@ export const BLOQUES = {
     "foto",
     "logo",
     "minimo",
-    "neon"
+    "neon",
+    "reserva"
   ],
   "precios": [
     "boton",
@@ -26,7 +27,8 @@ export const BLOQUES = {
     "carta",
     "destacada",
     "iconos",
-    "viva"
+    "viva",
+    "cartel"
   ],
   "contacto": [
     "botones",

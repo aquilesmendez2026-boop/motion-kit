@@ -1,4 +1,4 @@
-// El CSS del encabezado (la portada) en sus diez composiciones. Perezoso. Los cortes de pantalla (`md`, 48rem) son los
+// El CSS del encabezado (la portada) en sus once composiciones. Perezoso. Los cortes de pantalla (`md`, 48rem) son los
 // del front; las dos columnas dependen del ancho de la página (container query, 40rem), como allá.
 import { ACENTO, BORDE, FONDO, FUENTE_TITULO, MD, RADIO_BOTON, REDONDA, SOBRE_ACENTO, SUAVE, SUPERFICIE, TEXTO, esquina, ACENTO_TEXTO } from "./comun";
 
@@ -85,6 +85,18 @@ div.mk-bq-enc-letrero{filter:drop-shadow(0 0 1.75rem color-mix(in srgb,${ACENTO}
 h1.mk-bq-enc-letrero{font-size:clamp(2.5rem,12cqi,6.5rem);text-shadow:0 0 .35em color-mix(in srgb,${ACENTO} 70%,transparent),0 0 1.2em color-mix(in srgb,${ACENTO} 40%,transparent)}
 .mk-bq-enc-oculto{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.mk-bq-enc-halo,[data-neon]{animation:none}}
+.mk-bq-enc-v-reserva{box-sizing:border-box;width:100%;padding-block:1.5rem}
+${MD}{.mk-bq-enc-v-reserva{padding-block:3rem;gap:1.5rem}}
+.mk-bq-enc-calendarios{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;width:100%;margin-top:.5rem}
+.mk-bq-enc-cal{display:flex;align-items:center;gap:.75rem;box-sizing:border-box;max-width:100%;min-height:44px;padding:.875rem 1.25rem;border:1.5px solid ${BORDE};border-radius:${esquina("2xl", "1rem")};background:${SUPERFICIE};color:${TEXTO};text-align:left;text-decoration:none;transition:transform .2s ease-out}
+.mk-marco[data-franja=superficie] .mk-bq-enc-cal{background:${FONDO}}
+.mk-bq-enc-cal:hover{border-color:${ACENTO};text-decoration:none}
+.mk-bq-enc-cal-ico{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:2.25rem;height:2.25rem;border-radius:9999px;background:color-mix(in srgb,${ACENTO} 12%,transparent);color:${ACENTO_TEXTO}}
+.mk-bq-enc-cal-texto{display:flex;flex-direction:column;min-width:0}
+.mk-bq-enc-cal-texto>span:first-child{font-size:.875rem;font-weight:800;overflow-wrap:anywhere}
+.mk-bq-enc-cal-texto>span:last-child{font-size:.75rem;color:${SUAVE}}
+.mk-bq-enc-cal-flecha{display:inline-flex;flex-shrink:0;color:${ACENTO_TEXTO}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.mk-bq-enc-cal:hover{transform:translateY(-2px)}}
 .mk-bq-enc-escena{width:14rem}
 ${MD}{.mk-bq-enc-escena{width:var(--escena-md,18rem)}}
 `);

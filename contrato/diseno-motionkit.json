@@ -26,7 +26,8 @@
       "foto",
       "logo",
       "minimo",
-      "neon"
+      "neon",
+      "reserva"
     ],
     "precios": [
       "boton",
@@ -37,7 +38,8 @@
       "carta",
       "destacada",
       "iconos",
-      "viva"
+      "viva",
+      "cartel"
     ],
     "contacto": [
       "botones",
