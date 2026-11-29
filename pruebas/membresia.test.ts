@@ -71,3 +71,26 @@ test("membresía: sin completa o con una tabla, la lista va como enlace", () => 
   assert.match(a, /href="\/p\/x"[^]*Otras/);
   assert.match(a, /href="\/p\/t"[^]*Tabla/);
 });
+
+// ── Arreglos de la revisión (Sonnet, 29-11) ──────────────────────────────────────────────────────────────────────────
+import { estilosPlan } from "../src/bloques/PreciosPlan";
+import { EJEMPLOS } from "../src/bloques/ejemplos";
+
+test("revisión: cada «Elegir» dice de qué plan es (el lector no oye «Elegir, Elegir, Elegir»)", () => {
+  const a = precios([{ listaId: "m", titulo: "Membresías", formato: "lista", completa: PLANES }]);
+  const textos = [...a.matchAll(/<a [^>]*href="\/p\/m"[^>]*>([^]*?)<\/a>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+  assert.deepEqual(textos, ["Elegir Mensual", "Elegir Anual"]);
+});
+
+test("revisión: el ejemplo de precios trae planes con período, beneficios y un recomendado", () => {
+  const listas = (EJEMPLOS.precios.datos as { listas: { completa?: { grupos?: { items: { precio?: string; descripcion?: string; ficha?: { etiquetas?: string[] } }[] }[] } }[] }).listas;
+  const items = listas.flatMap((l) => l.completa?.grupos ?? []).flatMap((g) => g.items);
+  assert.ok(items.some((i) => i.precio?.includes("/") && i.descripcion && i.ficha?.etiquetas?.includes("recomendado")));
+});
+
+test("revisión: en la franja de acento el recomendado y el botón se ven", () => {
+  const c = estilosPlan();
+  assert.match(c, /\.mk-marco\[data-franja=acento\] \.mk-bq-plan\[data-recomendado\]\{[^}]*border-color:var\(--mk-sobre-acento/);
+  assert.match(c, /\.mk-marco\[data-franja=acento\] \.mk-bq-plan-marca\{[^}]*color:var\(--mk-sobre-acento/);
+  assert.match(precios([{ listaId: "m", titulo: "M", formato: "lista", completa: PLANES }]), /<a[^>]*class="mk-bq-boton"[^>]*data-invertir=""/);
+});

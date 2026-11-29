@@ -65,7 +65,7 @@ test("tanda2: cartel — «flotar» se para fuera de pantalla y no hay animació
 
 test("tanda2: el ejemplo de precios trae una lista completa de cada formato (la vitrina y el panel)", () => {
   const listas = (EJEMPLOS.precios.datos as { listas: { completa?: { formato: string } }[] }).listas;
-  assert.deepEqual(listas.map((l) => l.completa?.formato).sort(), ["lista", "tabla"]);
+  assert.deepEqual([...new Set(listas.map((l) => l.completa?.formato))].sort(), ["lista", "tabla"]);
 });
 
 // ── Tarea 2: encabezado «reserva» y el armazón ───────────────────────────────────────────────────────────────────────

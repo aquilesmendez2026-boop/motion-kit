@@ -2,7 +2,7 @@
 // (pages/PremiumPage.tsx): el nombre, el precio grande con su período («$4.990 / mes»), los beneficios con un check (la
 // descripción, uno por línea) y «Elegir», que va a la página de la lista. El recomendado (la estrella de la ficha) se
 // marca; el agotado dice «Sin cupos». Sin datos nuevos del backend. Plan: docs/superpowers/plans/2026-11-29-membresia.md.
-import { ACENTO, ACENTO_TEXTO, BORDE, FONDO, FUENTE_TITULO, SUAVE, SUPERFICIE, BotonBloque, esquina } from "./comun";
+import { ACENTO, ACENTO_TEXTO, BORDE, FONDO, FUENTE_TITULO, SOBRE_ACENTO, SUAVE, SUPERFICIE, BotonBloque, esquina } from "./comun";
 import { Icono, icoCheck } from "./iconos";
 import type { ItemPrecio, ListaPrecios } from "./carta/tipos";
 import type { Enlace } from "./tipos";
@@ -40,6 +40,9 @@ export const estilosPlan = () =>
 .mk-bq-plan-check{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:1.375rem;height:1.375rem;border-radius:9999px;background:${ACENTO};color:var(--mk-sobre-acento,#fff)}
 .mk-bq-plan-pie{margin-top:auto}
 .mk-bq-plan-agotado{margin:0;padding:.75rem 0;color:${SUAVE};font-weight:700;text-align:center}
+.mk-bq-plan-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mk-marco[data-franja=acento] .mk-bq-plan[data-recomendado]{border-color:${SOBRE_ACENTO}}
+.mk-marco[data-franja=acento] .mk-bq-plan-marca{background:color-mix(in srgb,${SOBRE_ACENTO} 18%,transparent);color:${SOBRE_ACENTO}}
 `);
 
 function Plan({ item, ver, ejemplo, textos }: { item: ItemPrecio; ver?: Enlace; ejemplo?: boolean; textos: { elegir: string; recomendado: string; sinCupos: string } }) {
@@ -72,8 +75,10 @@ function Plan({ item, ver, ejemplo, textos }: { item: ItemPrecio; ver?: Enlace; 
         {item.agotado ? (
           <p className="mk-bq-plan-agotado">{textos.sinCupos}</p>
         ) : (
-          <BotonBloque enlace={ver} ejemplo={ejemplo}>
+          // Con el nombre del plan, escondido a la vista: el lector de pantalla no oye «Elegir, Elegir, Elegir».
+          <BotonBloque enlace={ver} ejemplo={ejemplo} invertirEnAcento>
             {textos.elegir}
+            <span className="mk-bq-plan-oculto"> {item.nombre}</span>
           </BotonBloque>
         )}
       </div>

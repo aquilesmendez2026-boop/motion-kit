@@ -92,6 +92,7 @@ export const EJEMPLOS: Record<string, { datos: Record<string, unknown>; enlaces?
     datos: {
       listas: [
         { listaId: "cafes", titulo: "Cafés", formato: "lista", completa: { formato: "lista", titulo: "Cafés", orden: 0, activa: true, animacion: "aparecer", icono: "cafe", iconoTitulo: "cafe", grupos: [{ nombre: "Calientes", items: [{ nombre: "Espresso", precio: "$2.200" }, { nombre: "Capuchino", precio: "$3.200" }, { nombre: "Latte de avena", precio: "$3.500", agotado: true }] }, { nombre: "Fríos", items: [{ nombre: "Cold brew", precio: "$3.400" }, { nombre: "Té helado", precio: "$2.900" }] }] } },
+        { listaId: "club", titulo: "Club del café", formato: "lista", completa: { formato: "lista", titulo: "Club del café", orden: 2, activa: true, animacion: "ninguna", icono: "estrella", iconoTitulo: "estrella", grupos: [{ nombre: "Planes", items: [{ nombre: "Mensual", precio: "$9.990 / mes", descripcion: "Un café de especialidad al mes\nDescuento en la tienda" }, { nombre: "Anual", precio: "$99.000 / año", descripcion: "Todo lo del mensual\nDos meses gratis · Cata privada", ficha: { etiquetas: ["recomendado"] } }] }] } },
         { listaId: "tortas", titulo: "Tortas", formato: "tabla", completa: { formato: "tabla", titulo: "Tortas", orden: 1, activa: true, animacion: "ninguna", icono: "torta", iconoTitulo: "torta", columnas: ["Trozo", "Entera"], filas: [{ nombre: "Zanahoria", celdas: ["$3.800", "$28.000"] }, { nombre: "Mil hojas", celdas: ["$4.200", "$32.000"] }] } },
       ],
     },
