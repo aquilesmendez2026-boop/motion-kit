@@ -1584,7 +1584,9 @@ datos. Reemplazan los Input, Textarea, Button y elecciones de Chakra; al final, 
 - `ElegirPagina`: radio o casillas nativas en chips o filas, con detalle, extra (un precio) y opciones deshabilitadas.
 - `BotonPagina`: principal, secundario o texto; `cargando` (ocupado, no se toca dos veces), `deshabilitado` (sigue
   enfocable), `completo`; con `href`, un enlace.
-- `CantidadPagina` («Quitar uno de…», «Agregar uno de…», el número anunciado, sus topes).
+- `CantidadPagina` («Quitar uno de…», «Agregar uno de…» o los que pase `textoQuitar` y `textoAgregar`; el número
+  anunciado; sus topes). `SelectorPagina` (v0.31.1): la lista desplegable con el aspecto de los campos.
+- `ElegirPagina` con `leyendaOculta` (una casilla suelta); `MensajePagina` pasa `id`, `tabIndex` y los demás atributos.
 - `TituloPaso` (h2 enfocable), `PasosPagina` («Paso n de m»), `MensajePagina` (error, bien, info) y `TarjetaPagina`.
 
 Vitrina `#formulario` (un buzón, un pedido y una reserva en cuatro temas; `?tema=<id>` muestra uno). Prueba visual

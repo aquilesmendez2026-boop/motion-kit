@@ -111,3 +111,35 @@ test("revisión: en el formulario solo se anima transform y opacity", async () =
   for (const m of estilosFormulario().matchAll(/transition:([^;}]+)/g))
     for (const parte of m[1].split(",")) assert.match(parte.trim(), /^(none|transform|opacity)\b/, m[1]);
 });
+
+// ── Pedidos del front tras pasar sus páginas (v0.31.1) ───────────────────────────────────────────────────────────────
+test("pedidos: MensajePagina pasa id, tabIndex y los demás atributos", async () => {
+  const { MensajePagina } = await F();
+  const a = html(h(MensajePagina, { tono: "error", id: "error-envio", tabIndex: -1, "data-prueba": "x" } as never, "No se pudo"));
+  assert.match(a, /id="error-envio"/);
+  assert.match(a, /tabindex="-1"/);
+  assert.match(a, /data-prueba="x"/);
+  assert.match(a, /role="alert"/);
+});
+
+test("pedidos: SelectorPagina es un select con el aspecto de los campos, para usar dentro de CampoPagina", async () => {
+  const { SelectorPagina, CampoPagina, estilosFormulario } = (await F()) as Record<string, never>;
+  const a = html(h(CampoPagina, { etiqueta: "Comuna", id: "comuna", children: (x: object) => h(SelectorPagina, x, h("option", null, "Ñuñoa")) } as never));
+  assert.match(a, /<select[^>]*id="comuna"[^>]*class="mk-fp-control mk-fp-selector"|<select[^>]*class="mk-fp-control mk-fp-selector"[^>]*id="comuna"/);
+  assert.match((estilosFormulario as () => string)(), /\.mk-fp-selector\{/);
+});
+
+test("pedidos: CantidadPagina acepta los nombres de sus botones", async () => {
+  const { CantidadPagina } = await F();
+  const a = html(h(CantidadPagina, { valor: 1, nombre: "Café", textoQuitar: "Uno menos de Café", textoAgregar: "Uno más de Café", alCambiar: () => {} } as never));
+  assert.match(a, /aria-label="Uno menos de Café"/);
+  assert.match(a, /aria-label="Uno más de Café"/);
+});
+
+test("pedidos: ElegirPagina con la leyenda oculta (una casilla suelta): la leyenda sigue para el lector", async () => {
+  const { ElegirPagina } = await F();
+  const a = html(h(ElegirPagina, { leyenda: "Acepto los términos", leyendaOculta: true, nombre: "terminos", multiple: true, opciones: [{ valor: "si", etiqueta: "Acepto los términos y condiciones" }], valor: [], alCambiar: () => {} } as never));
+  assert.match(a, /<legend[^>]*data-oculta=""[^>]*>Acepto los términos<\/legend>/);
+  const { estilosFormulario } = await F();
+  assert.match(estilosFormulario(), /\.mk-fp-leyenda\[data-oculta\]\{[^}]*clip/);
+});

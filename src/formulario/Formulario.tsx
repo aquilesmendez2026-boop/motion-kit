@@ -12,6 +12,7 @@ import {
   type MouseEvent,
   type ReactNode,
   type Ref,
+  type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
 } from "react";
 import { useStyles } from "../utils/styles";
@@ -81,10 +82,18 @@ export const TextoLargoPagina = /* @__PURE__ */ forwardRef<HTMLTextAreaElement, 
   return <textarea ref={ref} {...resto} className={unir("mk-fp-control", className)} />;
 });
 
+/** Una lista desplegable con el aspecto de los campos (dentro de `CampoPagina`, como `EntradaPagina`). */
+export const SelectorPagina = /* @__PURE__ */ forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(function SelectorPagina({ className, ...resto }, ref) {
+  useEstilos();
+  return <select ref={ref} {...resto} className={unir("mk-fp-control mk-fp-selector", className)} />;
+});
+
 export type OpcionPagina = { valor: string; etiqueta: ReactNode; detalle?: ReactNode; extra?: ReactNode; deshabilitada?: boolean };
 
 export interface ElegirPaginaProps {
   leyenda: ReactNode;
+  /** La leyenda solo para el lector (una casilla suelta, como «Acepto los términos»). */
+  leyendaOculta?: boolean;
   /** El `name` de los controles. */
   nombre: string;
   opciones: OpcionPagina[];
@@ -102,7 +111,7 @@ export interface ElegirPaginaProps {
 }
 
 /** Elegir entre opciones: un grupo con su leyenda, en chips o en filas, con radio o casillas nativas. */
-export function ElegirPagina({ leyenda, nombre, opciones, valor, alCambiar, multiple = false, como = "chips", ayuda, error, id: idPropio, className }: ElegirPaginaProps) {
+export function ElegirPagina({ leyenda, leyendaOculta = false, nombre, opciones, valor, alCambiar, multiple = false, como = "chips", ayuda, error, id: idPropio, className }: ElegirPaginaProps) {
   useEstilos();
   const unico = useId();
   const id = idPropio || `mk-fp-${unico.replace(/:/g, "")}`;
@@ -110,7 +119,9 @@ export function ElegirPagina({ leyenda, nombre, opciones, valor, alCambiar, mult
   const describe = [ayuda ? `${id}-ayuda` : "", error ? `${id}-error` : ""].filter(Boolean).join(" ");
   return (
     <fieldset id={id} tabIndex={-1} className={unir("mk-fp-elegir", className)} data-como={como} data-multiple={multiple ? "" : undefined} aria-describedby={describe || undefined} aria-invalid={error ? true : undefined}>
-      <legend className="mk-fp-leyenda">{leyenda}</legend>
+      <legend className="mk-fp-leyenda" data-oculta={leyendaOculta ? "" : undefined}>
+        {leyenda}
+      </legend>
       {ayuda && (
         <p id={`${id}-ayuda`} className="mk-fp-ayuda">
           {ayuda}
@@ -206,21 +217,24 @@ export interface CantidadPaginaProps {
   nombre: string;
   min?: number;
   max?: number;
+  /** Los nombres de los botones, si no «Quitar uno de <nombre>» y «Agregar uno de <nombre>». */
+  textoQuitar?: string;
+  textoAgregar?: string;
   className?: string;
 }
 
 /** «−», el número y «+», con nombres para el lector y el número anunciado al cambiar. */
-export function CantidadPagina({ valor, alCambiar, nombre, min = 0, max = Infinity, className }: CantidadPaginaProps) {
+export function CantidadPagina({ valor, alCambiar, nombre, min = 0, max = Infinity, textoQuitar, textoAgregar, className }: CantidadPaginaProps) {
   useEstilos();
   const sinQuitar = valor <= min;
   const sinAgregar = valor >= max;
   return (
     <span className={unir("mk-fp-cantidad", className)} role="group" aria-label={`Cantidad de ${nombre}`}>
-      <button type="button" aria-label={`Quitar uno de ${nombre}`} aria-disabled={sinQuitar ? true : undefined} onClick={() => !sinQuitar && alCambiar(valor - 1)}>
+      <button type="button" aria-label={textoQuitar ?? `Quitar uno de ${nombre}`} aria-disabled={sinQuitar ? true : undefined} onClick={() => !sinQuitar && alCambiar(valor - 1)}>
         <span aria-hidden="true">−</span>
       </button>
       <span className="mk-fp-numero" aria-live="polite">{valor}</span>
-      <button type="button" aria-label={`Agregar uno de ${nombre}`} aria-disabled={sinAgregar ? true : undefined} onClick={() => !sinAgregar && alCambiar(valor + 1)}>
+      <button type="button" aria-label={textoAgregar ?? `Agregar uno de ${nombre}`} aria-disabled={sinAgregar ? true : undefined} onClick={() => !sinAgregar && alCambiar(valor + 1)}>
         <span aria-hidden="true">+</span>
       </button>
     </span>
@@ -259,10 +273,12 @@ export function PasosPagina({ actual, nombres, className }: { actual: number; no
 const ICONO = { error: "!", bien: "✓", info: "i" } as const;
 
 /** Un aviso del formulario: «error» se anuncia de inmediato (alert); «bien» e «info», con calma (status). */
-export function MensajePagina({ tono, titulo, className, children }: { tono: "error" | "bien" | "info"; titulo?: ReactNode; className?: string; children?: ReactNode }) {
+export type MensajePaginaProps = Omit<HTMLAttributes<HTMLDivElement>, "title"> & { tono: "error" | "bien" | "info"; titulo?: ReactNode };
+
+export function MensajePagina({ tono, titulo, className, children, ...resto }: MensajePaginaProps) {
   useEstilos();
   return (
-    <div className={unir("mk-fp-mensaje", className)} data-tono={tono} role={tono === "error" ? "alert" : "status"}>
+    <div role={tono === "error" ? "alert" : "status"} {...resto} className={unir("mk-fp-mensaje", className)} data-tono={tono}>
       <span className="mk-fp-mensaje-icono" aria-hidden="true">
         {ICONO[tono]}
       </span>

@@ -12,6 +12,7 @@ import {
   FormularioPagina,
   MensajePagina,
   PasosPagina,
+  SelectorPagina,
   TarjetaPagina,
   TextoLargoPagina,
   TituloPaso,
@@ -142,7 +143,16 @@ function Reserva() {
           <CampoPagina etiqueta="Teléfono" error="Revisa el número: le faltan dígitos.">
             {(a11y) => <EntradaPagina {...a11y} type="tel" inputMode="tel" autoComplete="tel" defaultValue="+56 9 12" />}
           </CampoPagina>
-          <MensajePagina tono="info">Te mandamos la confirmación por WhatsApp.</MensajePagina>
+          <CampoPagina etiqueta="Comuna">
+            {(a11y) => (
+              <SelectorPagina {...a11y} defaultValue="nunoa">
+                <option value="nunoa">Ñuñoa</option>
+                <option value="providencia">Providencia</option>
+              </SelectorPagina>
+            )}
+          </CampoPagina>
+          <ElegirPagina leyenda="Términos" leyendaOculta nombre="terminos" multiple opciones={[{ valor: "si", etiqueta: "Acepto los términos de la reserva" }]} valor={[]} alCambiar={() => {}} />
+          <MensajePagina tono="info" id="aviso-confirmacion">Te mandamos la confirmación por WhatsApp.</MensajePagina>
         </FormularioPagina>
       )}
       {paso === 1 && <MensajePagina tono="error" titulo="No pudimos cargar los servicios">Revisa tu conexión y vuelve a intentar.</MensajePagina>}

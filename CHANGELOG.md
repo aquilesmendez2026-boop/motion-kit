@@ -1,5 +1,14 @@
 # Cambios
 
+## 0.31.1 (29-11-2026)
+
+Pedidos del front después de pasar sus páginas internas a `motion-kit/formulario`:
+
+- `MensajePagina` pasa `id`, `tabIndex` y los demás atributos.
+- `SelectorPagina`: un `select` con el aspecto de los campos (antes usaban la clase interna `mk-fp-control`).
+- `CantidadPagina` acepta `textoQuitar` y `textoAgregar`.
+- `ElegirPagina` acepta `leyendaOculta` (una casilla suelta).
+
 ## 0.31.0 (29-11-2026)
 
 Alineación con el front, tanda 4: lo último que el Estudio tomaba de Chakra o de su propia capa.

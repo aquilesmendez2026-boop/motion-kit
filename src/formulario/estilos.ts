@@ -26,8 +26,10 @@ export const estilosFormulario = () =>
 .mk-fp-control[aria-invalid=true]{border-color:${MAL}}
 .mk-fp-control:disabled{border-style:dashed;color:${SUAVE};cursor:not-allowed}
 textarea.mk-fp-control{min-height:7.5rem;resize:vertical}
+.mk-fp-selector{padding-inline-end:2.25rem;cursor:pointer}
 .mk-fp-elegir{margin:0;padding:0;border:0;min-width:0;display:grid;gap:8px}
 .mk-fp-leyenda{padding:0;margin-bottom:2px}
+.mk-fp-leyenda[data-oculta]{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mk-fp-opciones{display:flex;flex-wrap:wrap;gap:8px}
 .mk-fp-elegir[data-como=filas] .mk-fp-opciones{flex-direction:column;flex-wrap:nowrap}
 .mk-fp-opcion{position:relative;box-sizing:border-box;display:flex;align-items:center;gap:.625rem;min-height:48px;padding:.5rem 1rem;cursor:pointer;color:${TEXTO};background:${FONDO};border:2px solid ${BORDE_CONTROL};border-radius:${RADIO_BOTON};transition:transform 120ms ease-out}
