@@ -25,7 +25,8 @@
       "banda",
       "foto",
       "logo",
-      "minimo"
+      "minimo",
+      "neon"
     ],
     "precios": [
       "boton",
@@ -80,7 +81,9 @@
       "viva"
     ],
     "eventos": [
-      "lista"
+      "lista",
+      "riel",
+      "destacado"
     ],
     "novedades": [
       "tarjetas",
@@ -88,7 +91,9 @@
     ],
     "enlaces": [
       "botones",
-      "viva"
+      "viva",
+      "marquesina",
+      "redes"
     ],
     "episodios": [
       "lista",

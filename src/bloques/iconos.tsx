@@ -41,8 +41,15 @@ export const icoEstrella = "<path d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679
 export const icoEtiqueta = "<path d='M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z'/><circle cx='7.5' cy='7.5' r='.5' fill='currentColor'/>";
 export const icoVotar = "<path d='m9 12 2 2 4-4'/><path d='M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z'/><path d='M22 19H2'/>";
 export const icoCerrar = "<path d='M18 6 6 18'/><path d='m6 6 12 12'/>";
+// Genéricos para las redes (sin logos de marcas): video, audio, foto, una red social y un enlace.
+export const icoPlay = "<polygon points='6 3 20 12 6 21 6 3'/>";
+export const icoAudifonos = "<path d='M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3'/>";
+export const icoCamara = "<path d='M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z'/><circle cx='12' cy='13' r='3'/>";
+export const icoArroba = "<circle cx='12' cy='12' r='4'/><path d='M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94'/>";
+export const icoEnlace = "<path d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71'/><path d='M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/>";
 
 /** Todos, por nombre (para la vitrina y las pruebas; los bloques importan cada constante). */
-export const ICONOS = { calendario: icoCalendario, check: icoCheck, abajo: icoAbajo, derecha: icoDerecha, reloj: icoReloj, documento: icoDocumento, regalo: icoRegalo, instagram: icoInstagram, grilla: icoGrilla, lista: icoLista, correo: icoCorreo, pin: icoPin, chat: icoChat, mensaje: icoMensaje, navegar: icoNavegar, telefono: icoTelefono, bolsa: icoBolsa, sello: icoSello, estrella: icoEstrella, etiqueta: icoEtiqueta, votar: icoVotar, cerrar: icoCerrar } as const;
+export const ICONOS = { play: icoPlay, audifonos: icoAudifonos, camara: icoCamara, arroba: icoArroba, enlace: icoEnlace, calendario: icoCalendario, check: icoCheck, abajo: icoAbajo, derecha: icoDerecha, reloj: icoReloj, documento: icoDocumento, regalo: icoRegalo, instagram: icoInstagram, grilla: icoGrilla, lista: icoLista, correo: icoCorreo, pin: icoPin, chat: icoChat, mensaje: icoMensaje, navegar: icoNavegar, telefono: icoTelefono, bolsa: icoBolsa, sello: icoSello, estrella: icoEstrella, etiqueta: icoEtiqueta, votar: icoVotar, cerrar: icoCerrar } as const;
 export type NombreIcono = keyof typeof ICONOS;
-export const NOMBRES_ICONOS = Object.keys(ICONOS) as NombreIcono[];
+// Puro: sin la marca, el empaquetador deja ICONOS (y los 27 íconos) en cada bloque aunque nadie los use.
+export const NOMBRES_ICONOS = /* @__PURE__ */ Object.keys(ICONOS) as NombreIcono[];

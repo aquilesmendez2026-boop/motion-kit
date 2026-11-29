@@ -105,6 +105,7 @@ export function App() {
           <a href="#marco">Marco de bloque</a>
           <a href="#bloques">Bloques de la página</a>
           <a href="#armazon">Armazón de la página</a>
+          <a href="#taller">Taller de bloques</a>
           <a href="#carta-precios">Carta de precios</a>
           <a href="#propuesta">Propuesta</a>
           <a href="#guia">Guía del front</a>

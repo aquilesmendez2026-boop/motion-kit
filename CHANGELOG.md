@@ -1,5 +1,23 @@
 # Cambios
 
+## 0.20.0 (29-11-2026)
+
+Las primeras versiones nuevas de bloques y el taller (plan: `docs/superpowers/plans/2026-11-29-versiones-tanda-1.md`).
+
+- **Versiones nuevas** (al final de cada lista del contrato; la versión del contrato no cambia):
+  - `enlaces` **«marquesina»**: una banda de píldoras con el color de cada red que corre sola. Se para con el cursor,
+    con el foco o con «Pausar», y con movimiento reducido no corre.
+  - `enlaces` **«redes»**: una grilla de tarjetas con el ícono de la red sobre su color.
+  - `eventos` **«riel»**: una agenda con las fechas en columna y un riel, hasta 6.
+  - `eventos` **«destacado»**: la próxima en grande y hasta 3 más en filas.
+  - `encabezado` **«neon»**: el logo (o el nombre) es un letrero que enciende titilando.
+- **`EventoProximo` suma `descripcion` y `lugar`** (opcionales; «riel» y «destacado» los muestran).
+- **Sin logos de marcas:** `src/bloques/redes.ts` trae el nombre, el color y el tipo de cada red; cinco íconos genéricos
+  nuevos.
+- **Cada bloque pesa ~1,3 KB menos:** dejó de llevar los íconos que no usa (`NOMBRES_ICONOS` marcado como puro).
+- **El taller de bloques** (`#taller`, solo la demo): la página entera con una barra para cambiar cómo se ve cada bloque.
+- Topes: `bloques` 4,0; `bloques-todos` 55,1; enlaces 9,9; encabezado 13,7; el buzón vuelve a 9,2.
+
 ## 0.19.0 (28-11-2026)
 
 Los tres pedidos del front sobre el armazón (plan: `docs/superpowers/plans/2026-11-28-armazon-pedidos-front.md`).

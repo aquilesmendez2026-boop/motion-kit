@@ -1,5 +1,5 @@
 // La prueba visual de los bloques de la página (#bloques, motion-kit/bloques). Uso: npm run dev (en otra terminal) y
-// después `node scripts/verificar-bloques.mjs [http://localhost:5173] [vitrina|disenos]`. Revisa, en cada caso de la
+// después `node scripts/verificar-bloques.mjs [http://localhost:5173] [vitrina|disenos|versiones]`. Revisa, en cada caso de la
 // vitrina: sin errores, sin correrse de lado en 390 px, enlaces y botones de 44 px o más, el texto de los botones en AA
 // contra su fondo y, con movimiento reducido, nada que se mueva sin parar. Las capturas quedan en <tmp>/mk-bloques/.
 // La parte `carta` (`node scripts/verificar-bloques.mjs [url] carta`) prueba la carta de precios (#carta-precios,
@@ -276,6 +276,51 @@ if (!solo || solo === "carta") {
     revisar(sinFin === 0, `carta · movimiento reducido: ninguna animación de la carta${sinFin ? ` (${sinFin})` : ""}`);
     const todo = await pagina.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations === Infinity).map((a) => a.effect?.target?.closest?.("[data-caso]")?.dataset.caso ?? a.animationName ?? "?"));
     revisar(todo.length === 0, `carta · movimiento reducido: nada se mueve sin parar${todo.length ? ": " + [...new Set(todo)].join(", ") : ""}`);
+    await ctx.close();
+  }
+}
+
+// Las versiones nuevas (tanda 1, v0.20.0): lo que el HTML solo no muestra de la marquesina.
+if (!solo || solo === "versiones") {
+  const tira = 'section[data-version=marquesina] [data-marq-corre]';
+  const pos = (p) => p.evaluate((sel) => new DOMMatrix(getComputedStyle(document.querySelector(sel)).transform).m41, tira);
+  {
+    const { ctx, pagina, errores } = await abrir("?tipo=enlaces");
+    await pagina.locator("section[data-version=marquesina]").first().scrollIntoViewIfNeeded();
+    const a = await pos(pagina);
+    await pagina.waitForTimeout(700);
+    const b = await pos(pagina);
+    revisar(Math.abs(b - a) > 2, `marquesina: la banda corre (${a.toFixed(0)} → ${b.toFixed(0)} px)`);
+    const boton = pagina.locator("section[data-version=marquesina] .mk-bq-marq-pausa").first();
+    await boton.click();
+    await pagina.waitForTimeout(150);
+    const c = await pos(pagina);
+    await pagina.waitForTimeout(700);
+    const d = await pos(pagina);
+    revisar((await boton.getAttribute("aria-pressed")) === "true" && Math.abs(d - c) < 0.5, `marquesina: «Pausar» la para (${c.toFixed(1)} → ${d.toFixed(1)} px)`);
+    await boton.click();
+    await pagina.waitForTimeout(1500);
+    // Con el teclado: el primer enlace (no copia) enfocado tiene que verse dentro de la ventana.
+    await pagina.locator("section[data-version=marquesina] .mk-bq-marq-pildora:not([aria-hidden])").first().focus();
+    await pagina.waitForTimeout(300);
+    const r = await pagina.evaluate(() => {
+      const el = document.activeElement;
+      const v = el.closest(".mk-bq-marq-ventana").getBoundingClientRect();
+      const e = el.getBoundingClientRect();
+      return { dentro: e.left >= v.left - 1 && e.right <= v.right + 1, izq: Math.round(e.left - v.left) };
+    });
+    revisar(r.dentro, `marquesina: el enlace enfocado con el teclado se ve dentro de la banda (a ${r.izq} px del borde)`);
+    revisar(errores.length === 0, `versiones: sin errores${errores.length ? ": " + errores[0] : ""}`);
+    await ctx.close();
+  }
+  {
+    const { ctx, pagina } = await abrir("?tipo=enlaces", { reducido: true });
+    const r = await pagina.evaluate(() => {
+      const m = document.querySelector("section[data-version=marquesina]");
+      const iconos = [...m.querySelectorAll(".mk-bq-marq-pildora:not([aria-hidden]) svg")].map((s) => s.getBoundingClientRect().width);
+      return { iconos, copias: [...m.querySelectorAll(".mk-bq-marq-pildora[aria-hidden]")].filter((x) => x.getBoundingClientRect().width).length, pausa: m.querySelector(".mk-bq-marq-pausa").getBoundingClientRect().width };
+    });
+    revisar(r.iconos.length > 0 && r.iconos.every((w) => w > 0) && r.copias === 0 && r.pausa === 0, `marquesina con movimiento reducido: quieta, sin copias ni «Pausar», con sus íconos (${r.iconos.join(", ")}; copias ${r.copias})`);
     await ctx.close();
   }
 }

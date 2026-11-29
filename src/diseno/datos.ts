@@ -14,7 +14,8 @@ export const BLOQUES = {
     "banda",
     "foto",
     "logo",
-    "minimo"
+    "minimo",
+    "neon"
   ],
   "precios": [
     "boton",
@@ -69,7 +70,9 @@ export const BLOQUES = {
     "viva"
   ],
   "eventos": [
-    "lista"
+    "lista",
+    "riel",
+    "destacado"
   ],
   "novedades": [
     "tarjetas",
@@ -77,7 +80,9 @@ export const BLOQUES = {
   ],
   "enlaces": [
     "botones",
-    "viva"
+    "viva",
+    "marquesina",
+    "redes"
   ],
   "episodios": [
     "lista",

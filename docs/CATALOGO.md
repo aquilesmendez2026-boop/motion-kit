@@ -1483,7 +1483,19 @@ Los 22 bloques de la página pública de La Mente salen de `motion-kit/bloques` 
     `LoMasPedido`), con su vitrina `#carta-precios`, y `variablesDe` (`motion-kit/variables`).
   - **Cuidado al comparar:** en zsh, `node comparar.mjs $a` no separa `$a`. Hay que pasar el tema, la paleta y el ancho
     sueltos.
-- **Lo que sigue:** las versiones nuevas y los bloques de cba y Ni Tan Mal (`docs/superpowers/specs/2026-11-28-inventario-cba-nitanmal.md`).
+  - **v0.20.0, versiones nuevas (tanda 1):** `enlaces` «marquesina» y «redes», `eventos` «riel» y «destacado», y
+    `encabezado` «neon» (plan: `docs/superpowers/plans/2026-11-29-versiones-tanda-1.md`). No tienen par en el front: no
+    se comparan con él; se prueban en la vitrina, el taller y `pruebas/versiones-tanda1.test.ts`.
+    - **Redes sin logos de marcas:** el color de cada red (`src/bloques/redes.ts`) y un ícono genérico por tipo (video,
+      audio, foto, chat, red social, enlace). Las de marca negra usan el color del texto del tema.
+    - **La marquesina se puede parar** (cursor, foco y «Pausar», 44 px) y con movimiento reducido no corre.
+    - **Eventos** acepta `descripcion` y `lugar` (opcionales). «Riel» muestra hasta 6; «destacado», la próxima y 3 más.
+    - **El neón** titila solo con opacidad; brilla con el acento (con un acento negro, como el clásico, queda como
+      sombra: luce con acentos de color).
+  - **Ojo con `ICONOS`:** un `Object.keys(ICONOS)` sin `/* @__PURE__ */` dejaba los íconos de todos en cada bloque
+    (1,3 KB de más). Un mapa «para la vitrina» no puede llamar a nada sin esa marca.
+- **Lo que sigue:** tanda 2 (precios «cartel», encabezado «reserva»), lo que pide backend y los bloques nuevos de cba y
+  Ni Tan Mal (`docs/superpowers/specs/2026-11-28-inventario-cba-nitanmal.md`).
 
 ## El armazón de la página (desde el 28-11-2026)
 
@@ -1517,6 +1529,23 @@ Los 22 bloques de la página pública de La Mente salen de `motion-kit/bloques` 
   - `verificar-armazon` (barra, fijo, relatos, front, interna y vitrina);
   - la comparación con el front: `.superpowers/comparar-bloques/comparar-armazon.mjs [ancho]`, por partes, con la
     página de la copia fija del front.
+
+## El taller de bloques (desde el 28-11-2026)
+
+`#taller`, en la demo (no va en el paquete): la página entera con `Pagina` y una barra lateral para cambiar cómo se ve
+cada bloque. Es donde se miran las versiones nuevas (diseño: `docs/superpowers/specs/2026-11-28-taller-bloques-design.md`).
+
+- **La barra:** desde qué diseño se parte (la página de siempre o uno de los 29 de dev), tema, paleta y ancho
+  (teléfono de 390 px o escritorio); la lista de bloques; bajo el elegido, su versión, sus ajustes del contrato, si se
+  ve y si va junto al siguiente; la marca (botones, aire, botón fijo); copiar el enlace y volver a empezar.
+- **Todo sale del contrato** (`BLOQUES`, `AJUSTES`, `FIJOS`): una versión nueva aparece sola.
+- **Tocar un bloque en la página lo elige.** En una pantalla angosta, la barra va en una hoja («Ajustar»).
+- **Lo elegido queda en la dirección** (`#taller?tema=rock&precios.version=mosaico&b=precios`), para compartirlo o
+  abrirlo por QR con `npm run dev:red`.
+- **Cómo está hecho:** la página va en un iframe (`#taller?vista&…`), así el ancho «teléfono» es una ventana de verdad.
+  El estado puro vive en `demo/taller/estado.ts` (prueba `pruebas/taller.test.ts`) y los datos de muestra en
+  `demo/datos-muestra.ts`, compartidos con `#armazon`.
+- **Su prueba visual:** `verificar-taller` (partes `escritorio` y `telefono`).
 
 ## Regla de los contratos (28-11-2026)
 
