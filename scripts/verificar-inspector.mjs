@@ -52,7 +52,7 @@ const CONTRASTES = (raiz) => {
   ok(malos.length === 0, "contraste AA en el oscuro compacto" + (malos.length ? " → " + malos.slice(0, 3).map((m) => `${m.que} ${m.razon.toFixed(2)}`).join(", ") : ""));
 
   // El menú.
-  const boton = p.getByRole("button", { name: "Acciones" });
+  const boton = p.getByRole("button", { name: "Acciones", exact: true });
   await boton.focus();
   await p.keyboard.press("ArrowDown");
   ok((await p.evaluate(() => document.activeElement?.textContent)) === "Duplicar", "flecha abajo abre el menú y enfoca la primera acción");
@@ -92,10 +92,37 @@ const CONTRASTES = (raiz) => {
   for (let i = 0; i < 6; i++) await p.keyboard.press("Tab");
   ok(await p.evaluate(() => Boolean(document.activeElement?.closest('[role="dialog"]'))), "con Tab, el foco no sale del diálogo");
   ok((await p.evaluate(() => document.body.style.overflow)) === "hidden", "la página de atrás no se desplaza");
+  // Un menú dentro del diálogo: Escape cierra el menú y el diálogo sigue; Tab no saca el foco del diálogo.
+  const mas = p.getByRole("button", { name: "Más" });
+  await mas.focus();
+  await p.keyboard.press("ArrowDown");
+  await p.keyboard.press("Escape");
+  ok((await p.locator('[role="menu"]').count()) === 0 && (await p.locator('[role="dialog"]').count()) === 1, "Escape en un menú dentro del diálogo cierra el menú, no el diálogo");
+  await p.keyboard.press("ArrowDown");
+  await p.keyboard.press("Tab");
+  ok(await p.evaluate(() => Boolean(document.activeElement?.closest('[role="dialog"]'))), "Tab en un menú dentro del diálogo deja el foco en el diálogo");
+  await p.locator('[data-prueba="nombre-dialogo"]').focus();
   await p.keyboard.press("Escape");
   ok((await p.locator('[role="dialog"]').count()) === 0, "Escape cierra el diálogo");
   ok((await p.evaluate(() => document.activeElement?.getAttribute("data-prueba"))) === "abrir-dialogo", "el foco vuelve al botón que lo abrió");
   ok((await p.evaluate(() => document.body.style.overflow)) === "", "la página vuelve a desplazarse");
+  // Un diálogo que abre otro y se cierra (en otro orden): al final la página vuelve a desplazarse.
+  await abrir.click();
+  await p.locator('[data-prueba="cambiar-dialogo"]').click();
+  await p.waitForSelector('[role="dialog"] >> text=Historial');
+  ok((await p.evaluate(() => document.body.style.overflow)) === "hidden", "con el segundo diálogo abierto, la página de atrás sigue quieta");
+  await p.keyboard.press("Escape");
+  ok((await p.locator('[role="dialog"]').count()) === 0 && (await p.evaluate(() => document.body.style.overflow)) === "", "cerrados los dos, la página vuelve a desplazarse");
+  // Un menú en la última fila de la tabla: se ve entero, no se recorta.
+  await p.getByRole("button", { name: "Acciones de la versión" }).click();
+  const entero = await p.evaluate(() => {
+    const l = document.querySelector('[role="menu"]');
+    const r = l.getBoundingClientRect();
+    const e = document.elementFromPoint(r.left + r.width / 2, r.bottom - 8);
+    return Boolean(e?.closest('[role="menu"]')) && r.right <= innerWidth && r.left >= 0;
+  });
+  ok(entero, "el menú de una fila de la tabla se ve entero, sin recortarse");
+  await p.keyboard.press("Escape");
   ok(errores.length === 0, "sin errores en la página" + (errores.length ? ": " + errores[0] : ""));
   await ctx.close();
 }
@@ -112,7 +139,7 @@ const CONTRASTES = (raiz) => {
   ok(cortadas === 0, `en la tabla, las pastillas no se cortan a mitad de palabra (${cortadas} cortadas)`);
   const tabla = await p.$eval(".mk-tabla-caja", (e) => ({ desborda: e.scrollWidth > e.clientWidth, region: e.getAttribute("role"), foco: e.tabIndex }));
   ok(tabla.region === "region" && tabla.foco === 0, `la tabla tiene su desplazamiento con nombre y enfocable (desborda: ${tabla.desborda})`);
-  await p.getByRole("button", { name: "Acciones" }).tap();
+  await p.getByRole("button", { name: "Acciones", exact: true }).tap();
   const chicos = await p.evaluate(() =>
     [...document.querySelectorAll(".mk-menu-item, .mk-pestana, .mk-bp, .mk-campo select, .mk-campo input")]
       .map((e) => e.getBoundingClientRect())

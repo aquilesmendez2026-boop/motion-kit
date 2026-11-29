@@ -117,3 +117,28 @@ test("interfaz: Tabla con título, encabezados de columna y de fila; con scroll 
   const vacia = html(h(Tabla, { titulo: "Reservas", columnas: [{ id: "hora", titulo: "Hora" }], filas: [], vacio: "Todavía no hay reservas." } as never));
   assert.match(vacia, /Todavía no hay reservas\./);
 });
+
+// ── Arreglos de la revisión (Sonnet, 29-11) ──────────────────────────────────────────────────────────────────────────
+test("revisión: Pestanas con una activa que no existe o está deshabilitada cae en la primera habilitada (con panel y foco)", async () => {
+  const { Pestanas } = await I();
+  const pestanas = [{ id: "a", titulo: "A", contenido: "PA" }, { id: "b", titulo: "B", contenido: "PB", deshabilitada: true }, { id: "c", titulo: "C", contenido: "PC" }];
+  for (const activa of ["x", "b"]) {
+    const a = html(h(Pestanas, { etiqueta: "P", pestanas, activa } as never));
+    assert.match(a, /tabindex="0"[^>]*>A<|>A</, activa);
+    assert.equal([...a.matchAll(/tabindex="0"/g)].length, 2, `${activa}: una pestaña y el panel se enfocan`);
+    assert.match(a, />PA<\/div>/, activa);
+  }
+});
+
+test("revisión: el diálogo corta lo que el tema de donde se abre dejó vacío (initial), en vez de heredarlo del body", async () => {
+  const { variablesDeAlrededor } = await import("../src/interfaz/Dialogo");
+  const antes = globalThis.getComputedStyle;
+  (globalThis as { getComputedStyle: unknown }).getComputedStyle = () => ({ getPropertyValue: (v: string) => (v === "--mk-fondo" ? " #111 " : "") });
+  try {
+    const v = variablesDeAlrededor({} as Element) as Record<string, string>;
+    assert.equal(v["--mk-fondo"], "#111");
+    assert.equal(v["--mk-campo-borde"], "initial");
+  } finally {
+    (globalThis as { getComputedStyle: unknown }).getComputedStyle = antes;
+  }
+});

@@ -35,7 +35,9 @@ export function Pestanas({ etiqueta, pestanas, activa: activaDada, alCambiar, cl
   useStyles("pestanas", estilosPestanas());
   const primera = pestanas.find((p) => !p.deshabilitada)?.id;
   const [propia, setPropia] = useState(primera);
-  const activa = activaDada ?? propia ?? primera;
+  // Solo una que existe y está habilitada; si no, la primera habilitada (si no, ninguna pestaña quedaría en el Tab).
+  const vale = (id: string | undefined) => pestanas.some((p) => p.id === id && !p.deshabilitada);
+  const activa = [activaDada, propia].find(vale) ?? primera;
   const base = `mk-pestanas-${useId().replace(/:/g, "")}`;
   const lista = useRef<HTMLDivElement>(null);
   const elegir = (id: string) => {

@@ -96,3 +96,39 @@ Sin críticos. Pruebas de las tres tandas: `verificar --desde=v0.27.2` (10 prueb
   - `BotonPagina` ocupado se anuncia como «no disponible», no como «enviando». Con `href`, el clic del medio navega.
   - `CantidadPagina`: el número no queda unido a los botones (usar `<output>` o `aria-describedby`).
   - `PasosPagina` con `nombres` vacío o `actual` NaN; el paso actual y los hechos se ven iguales.
+
+## Tanda 4 (v0.31.0) y su revisión (Sonnet, 29-11)
+
+Pedido del front después de la v0.30.0, con la misma orden de Aquiles:
+- la densidad compacta del Estudio;
+- `MenuPanel`, `Dialogo`, `Pestanas`, `Tabla` y `BotonPanel` de texto;
+- sus textos y fechas en `piezas-pagina`.
+
+Vitrina `#inspector`, con su prueba visual `verificar-inspector`. Las capturas mostraron dos fallas que las pruebas no
+veían: el diálogo salía en claro en el Estudio oscuro, y las pastillas de la tabla se cortaban a mitad de palabra.
+Arreglé las dos, cada una con su prueba.
+
+- **Arreglado tras la revisión, cada uno con su prueba que falló primero:**
+  - Escape o Tab en un menú (o en un Confirmar) dentro de un diálogo también actuaban sobre el diálogo: lo cerraban o
+    le movían el foco. Ahora el diálogo solo atiende lo suyo, `enfocables` salta lo que tiene `tabindex=-1`, y Tab en
+    el menú vuelve al botón y sigue desde ahí.
+  - Dos diálogos que se cierran en otro orden dejaban la página bloqueada. Ahora hay un contador.
+  - El diálogo no cortaba lo que el tema de donde se abre deja vacío; ahora lo pasa como `initial`.
+  - Las pestañas quedaban sin panel ni foco si la activa no existía o estaba deshabilitada; ahora cae en la primera
+    habilitada.
+  - El menú se recortaba dentro de una tabla o un diálogo. Ahora va fijo, junto al botón y dentro de la pantalla, y
+    se cierra al desplazar.
+  - Documentación: `DENSIDAD_COMPACTA` sale por `motion-kit/variables` y su comentario quedó en su lugar.
+- **Menores, para después:**
+  - El vacío de la tabla no queda centrado (especificidad).
+  - La tabla es siempre `region` y se enfoca aunque no desborde.
+  - Pestanas: ids con espacios.
+  - MenuPanel controlado sin `alCambiarAbierto`; la lista sin nombre; el foco con `box-shadow` (no se ve en colores
+    forzados); el rojo de respaldo da 4,38:1.
+  - Dialogo:
+    - con `cerrarAfuera={false}`, tocar el fondo saca el foco de la trampa;
+    - no pone la letra del tema;
+    - su z-index queda bajo el de Chakra mientras convivan;
+    - en iOS, `overflow:hidden` no frena del todo el desplazamiento de atrás.
+  - La densidad con un tema sin `--mk-borde` deja el borde sin valor.
+  - Faltan topes por pieza para las cuatro piezas nuevas.

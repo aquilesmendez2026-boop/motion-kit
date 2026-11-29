@@ -8,6 +8,7 @@ import { BotonPanel, Campo, Dialogo, MenuPanel, Pastilla, Pestanas, Seccion, Sel
 export function InspectorVitrina() {
   const [elegido, setElegido] = useState("");
   const [abierto, setAbierto] = useState(false);
+  const [otro, setOtro] = useState(false);
   const [negrita, setNegrita] = useState(false);
   const vars = variablesDeTema("lamente", { para: "panel", oscuro: true, densidad: "compacta" }) as React.CSSProperties;
   return (
@@ -58,6 +59,8 @@ export function InspectorVitrina() {
           filas={[
             { id: "1", celdas: { fecha: "29-11 10:12", quien: "Aquiles", cambios: "12", estado: <Pastilla tono="verde">Publicada</Pastilla> } },
             { id: "2", celdas: { fecha: "28-11 18:40", quien: "Equipo de La Mente", cambios: "3", estado: <Pastilla tono="gris">Borrador</Pastilla> } },
+            // Un menú en la última fila: no se recorta dentro de la tabla (revisión del 29-11).
+            { id: "3", celdas: { fecha: "27-11 09:05", quien: "Aquiles", cambios: "1", estado: <MenuPanel etiqueta="⋯" aria-label="Acciones de la versión" tamano="icono" alinear="fin" alElegir={setElegido} items={[{ id: "restaurar", texto: "Restaurar" }, { id: "comparar", texto: "Comparar" }]} /> } },
           ]}
         />
       </div>
@@ -81,6 +84,16 @@ export function InspectorVitrina() {
         <Campo etiqueta="Nombre" tamano="chico">
           {(a11y) => <input {...a11y} defaultValue="Encabezado" data-prueba="nombre-dialogo" />}
         </Campo>
+        {/* Un menú dentro del diálogo: su Escape cierra el menú, no el diálogo (revisión del 29-11). */}
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <MenuPanel etiqueta="Más" alElegir={setElegido} items={[{ id: "copiar", texto: "Copiar el nombre" }, { id: "limpiar", texto: "Limpiar" }]} />
+          <BotonPanel tamano="chico" tono="texto" data-prueba="cambiar-dialogo" onClick={() => (setOtro(true), setAbierto(false))}>
+            Ver el historial
+          </BotonPanel>
+        </div>
+      </Dialogo>
+      <Dialogo abierto={otro} alCerrar={() => setOtro(false)} titulo="Historial" ancho="chico">
+        <p style={{ margin: 0 }}>Tres cambios hoy.</p>
       </Dialogo>
     </div>
   );

@@ -10,16 +10,21 @@ import { enfocables, siguienteFoco } from "./foco";
 import { c, f, letra } from "./tema";
 import { VARIABLES_TODAS } from "../temas/variables";
 
-/** Las del tema que vale donde está `el` (el diálogo va al final del body y si no, las perdería). */
-function variablesDeAlrededor(el: Element): CSSProperties {
+/** Las del tema que vale donde está `el` (el diálogo va al final del body y si no, las perdería). Lo que ahí está vacío
+ * (el tema lo cortó con `initial`, o nadie lo puso) va como `initial`: así no se hereda lo del body. */
+export function variablesDeAlrededor(el: Element): CSSProperties {
   const estilo = getComputedStyle(el);
   const out: Record<string, string> = {};
   for (const v of [...VARIABLES_TODAS, "--lm-acento", "--lm-fondo", "--lm-superficie"]) {
     const x = estilo.getPropertyValue(v).trim();
-    if (x) out[v] = x;
+    out[v] = x || "initial";
   }
   return out as CSSProperties;
 }
+
+/** Cuántos diálogos hay abiertos: la página de atrás se queda quieta con el primero y vuelve con el último. */
+let abiertos = 0;
+let desplazarAntes = "";
 
 export interface DialogoProps {
   abierto: boolean;
@@ -68,13 +73,15 @@ export function Dialogo({ abierto, alCerrar, titulo, descripcion, acciones, anch
   useEffect(() => {
     if (!abierto) return;
     const antes = document.activeElement as HTMLElement | null;
-    const desplazar = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    if (abiertos++ === 0) {
+      desplazarAntes = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+    }
     const lista = caja.current ? enfocables(caja.current) : [];
     // Lo primero enfocable que no sea la X de cerrar; si no hay, el diálogo mismo.
     (lista.find((el) => !el.hasAttribute("data-dialogo-cerrar")) ?? caja.current)?.focus();
     return () => {
-      document.body.style.overflow = desplazar;
+      if (--abiertos === 0) document.body.style.overflow = desplazarAntes;
       antes?.focus?.();
     };
   }, [abierto]);
@@ -82,6 +89,8 @@ export function Dialogo({ abierto, alCerrar, titulo, descripcion, acciones, anch
   if (!abierto) return null;
 
   const tecla = (e: KeyboardEvent) => {
+    // Lo que viene de un menú o un Confirmar abierto adentro (o ya atendido) no es del diálogo.
+    if (e.defaultPrevented || !caja.current?.contains(e.target as Node)) return;
     if (e.key === "Escape") (e.stopPropagation(), cerrar.current());
     else if (e.key === "Tab" && caja.current) {
       const siguiente = siguienteFoco(enfocables(caja.current), document.activeElement, e.shiftKey);

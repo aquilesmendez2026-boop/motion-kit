@@ -5,7 +5,7 @@ const SELECTOR = 'button,[href],input,select,textarea,[tabindex]:not([tabindex="
 /** Lo enfocable dentro de `raiz`: visible y habilitado. */
 export function enfocables(raiz: HTMLElement): HTMLElement[] {
   return Array.from(raiz.querySelectorAll<HTMLElement>(SELECTOR)).filter(
-    (el) => !el.hasAttribute("disabled") && el.getAttribute("aria-hidden") !== "true" && el.getClientRects().length > 0,
+    (el) => !el.hasAttribute("disabled") && el.getAttribute("aria-hidden") !== "true" && el.tabIndex >= 0 && el.getClientRects().length > 0,
   );
 }
 
