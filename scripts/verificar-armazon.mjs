@@ -1,5 +1,5 @@
 // La prueba visual del armazón de la página (#armazon, motion-kit/armazon). Uso: npm run dev (en otra terminal) y
-// después `node scripts/verificar-armazon.mjs [http://localhost:5173] [barra|fijo|relatos|vitrina]`.
+// después `node scripts/verificar-armazon.mjs [http://localhost:5173] [barra|fijo|relatos|front|interna|vitrina]`.
 import { chromium } from "playwright";
 
 const base = process.argv.find((a) => /^https?:/.test(a)) ?? "http://localhost:5173";
@@ -87,6 +87,48 @@ if (!solo || solo === "relatos") {
   revisar(r.bloques > 3 && r.relatos > 0, `con un relato en la receta, la página carga los relatos (${r.relatos}) y dibuja sus bloques (${r.bloques})`);
   revisar(errores.length === 0, `relatos: sin errores${errores.length ? ": " + errores[0] : ""}`);
   await ctx.close();
+}
+
+// Los pedidos del front (28-11): los atributos de soporte llegan a la barra, al encabezado (también al del equipo) y al
+// pie, y el encabezado del equipo se carga con el cargador del contexto (CargarEncabezadoArmazon).
+if (!solo || solo === "front") {
+  const { readdirSync } = await import("node:fs");
+  const d = readdirSync("pruebas/casos-diseno").filter((f) => f.endsWith(".json"))[0].replace(".json", "");
+  {
+    const { ctx, pagina, errores } = await abrir(`?d=${d}&soporte`);
+    const r = await pagina.evaluate(() => ["header[data-barra]", "[data-bloque=encabezado]", "footer"].map((s) => document.querySelector(s)?.getAttribute("data-soporte")));
+    revisar(r.join() === "pagina.barra,pagina.encabezado,pagina.sello", `soporte: la barra, el encabezado y el pie llevan su data-soporte (${r.join(", ")})`);
+    revisar(errores.length === 0, `soporte: sin errores${errores.length ? ": " + errores[0] : ""}`);
+    await ctx.close();
+  }
+  {
+    const { ctx, pagina, errores } = await abrir(`?d=${d}&soporte&equipo`);
+    const listo = await pagina.waitForSelector("[data-bloque=encabezado][data-del-equipo]", { timeout: 8000 }).then(() => true, () => false);
+    const r = await pagina.evaluate(() => ({ soporte: document.querySelector("[data-del-equipo]")?.getAttribute("data-soporte"), contexto: Boolean(window.__mkEncabezadoPorContexto), uno: document.querySelectorAll("[data-bloque=encabezado]").length }));
+    revisar(listo && r.soporte === "pagina.encabezado" && r.uno === 1, `equipo: el encabezado del equipo lleva su data-soporte (${listo}, ${r.soporte}, ${r.uno} encabezado)`);
+    revisar(r.contexto, "equipo: se cargó con el cargador del contexto (CargarEncabezadoArmazon)");
+    revisar(errores.length === 0, `equipo: sin errores${errores.length ? ": " + errores[0] : ""}`);
+    await ctx.close();
+  }
+}
+
+// Una página interna (motion-kit/armazon-interna): la barra, lo propio y el pie, con el tema; 44 px, sin correrse de lado.
+if (!solo || solo === "interna") {
+  for (const ancho of [390, 1280]) {
+    const { ctx, pagina, errores } = await abrir("?interna", { ancho });
+    const r = await pagina.evaluate(() => {
+      const raiz = document.querySelector("[data-pagina-interna]");
+      const orden = [...raiz.children].map((e) => e.tagName.toLowerCase()).join(",");
+      const toques = [...raiz.querySelectorAll("a[href], button")].filter((a) => a.getBoundingClientRect().width && !a.closest("[hidden]")).map((a) => a.getBoundingClientRect().height);
+      return { orden, chicos: toques.filter((x) => x < 43.5).length, toques: toques.length, lado: document.documentElement.scrollWidth - document.documentElement.clientWidth, fija: getComputedStyle(raiz.querySelector("[data-barra]")).position, tema: raiz.getAttribute("data-mk-tema") };
+    });
+    revisar(r.orden === "header,main,footer" && r.tema === "clasico", `${ancho} px: barra, lo propio y pie, con el tema (${r.orden}, ${r.tema})`);
+    revisar(r.fija === "sticky", `${ancho} px: la barra queda fija arriba (${r.fija})`);
+    revisar(r.toques > 3 && r.chicos === 0, `${ancho} px: los ${r.toques} enlaces y botones miden 44 px (${r.chicos} chicos)`);
+    revisar(r.lado <= 1, `${ancho} px: sin correrse de lado (${r.lado})`);
+    revisar(errores.length === 0, `${ancho} px: sin errores${errores.length ? ": " + errores[0] : ""}`);
+    await ctx.close();
+  }
 }
 
 if (!solo || solo === "vitrina") {

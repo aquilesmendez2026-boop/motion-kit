@@ -10,7 +10,7 @@ import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 
 const DIST = "dist";
-const ENTRADAS = ["motion-kit", "encabezado", "pagina", "momentos", "escena", "receta", "director", "partitura", "luz", "interfaz", "comic", "temas", "marco", "bloques", "bloques-todos", "variables", "armazon", "carta"];
+const ENTRADAS = ["motion-kit", "encabezado", "pagina", "momentos", "escena", "receta", "director", "partitura", "luz", "interfaz", "comic", "temas", "marco", "bloques", "bloques-todos", "variables", "armazon", "armazon-interna", "carta"];
 const CSS = ["estilos.css", "estilos-encabezado.css", "estilos-pagina.css", "estilos-momentos.css", "estilos-luz.css"];
 
 /**
@@ -40,7 +40,7 @@ const CSS = ["estilos.css", "estilos-encabezado.css", "estilos-pagina.css", "est
 // SubirImagen, avisos, Cargando y lo que llega).
 // 27-11-2026 (decisiones de Aquiles: «1 sí, 2 sí»): motion-kit 105 (nadie en La Mente importa el paquete entero), interfaz
 // 28 (el grupo 1: botón que guarda, copiar, confirmar, campo) y comic 14 (la entrada nueva con el cómic del panel).
-export const TOPES_KB = { "motion-kit": 109, encabezado: 35, pagina: 22.7, momentos: 17, escena: 16, receta: 10, director: 10, partitura: 9, luz: 8, interfaz: 28, comic: 14, temas: 8.4, marco: 6.3, bloques: 3.7, "bloques-todos": 51, variables: 1.2, armazon: 18.3, carta: 14.4 }; // bloques: el cargador liviano (sube con cada tanda, por la lista de import()); bloques-todos: todos por su nombre (sube con cada bloque) // temas: el catálogo, aprobado por Aquiles el 28-11. Fase 4: pagina 17 → 22,5 y motion-kit 105 → 108,5 por el marco de bloque (lo medido + 0,3, como dice el plan); marco, la entrada liviana del marco // carta: la carta de precios (entrada nueva, 28-11-2026): medido 14,1 + 0,3 // armazon: medido 18,0 tras la revisión final (nombres del menú, encabezado siempre, pantalla completa) + 0,3
+export const TOPES_KB = { "motion-kit": 109, encabezado: 35, pagina: 22.7, momentos: 17, escena: 16, receta: 10, director: 10, partitura: 9, luz: 8, interfaz: 28, comic: 14, temas: 8.4, marco: 6.3, bloques: 3.7, "bloques-todos": 51, variables: 1.2, armazon: 18.3, "armazon-interna": 6.1, carta: 14.4 }; // bloques: el cargador liviano (sube con cada tanda, por la lista de import()); bloques-todos: todos por su nombre (sube con cada bloque) // temas: el catálogo, aprobado por Aquiles el 28-11. Fase 4: pagina 17 → 22,5 y motion-kit 105 → 108,5 por el marco de bloque (lo medido + 0,3, como dice el plan); marco, la entrada liviana del marco // carta: la carta de precios (entrada nueva, 28-11-2026): medido 14,1 + 0,3 // armazon: medido 18,0 tras la revisión final (nombres del menú, encabezado siempre, pantalla completa) + 0,3 // armazon-interna: el tema, la barra y el pie de las páginas internas (pedido del front, 28-11): medido 5,8 + 0,3
 /** Lo que importa el panel desde `motion-kit/interfaz`, con su tope (KB gzip, al cargar y con lo que no usa descartado). */
 const USOS = [
   { nombre: "motion-kit/interfaz { Accordion, CountUp }", entrada: "interfaz", piezas: ["Accordion", "CountUp"], tope: 5 },
@@ -61,7 +61,7 @@ const USOS = [
   { nombre: "motion-kit/interfaz { BarraLateral }", entrada: "interfaz", piezas: ["BarraLateral"], tope: 3 }, // con IconoCaja (0,8 de eso); 3 por insignia, nombre corto, atributos y la receta del front (fase 3)
   // Los bloques de la página, cada uno solo (con el marco y lo común): lo medido + 0,3.
   { nombre: "motion-kit/bloques: BloqueCotizaciones (solo)", fuente: "src/bloques/BloqueCotizaciones.tsx", tope: 9.3 },
-  { nombre: "motion-kit/bloques: BloqueBuzon (solo)", fuente: "src/bloques/BloqueBuzon.tsx", tope: 9.2 },
+  { nombre: "motion-kit/bloques: BloqueBuzon (solo)", fuente: "src/bloques/BloqueBuzon.tsx", tope: 9.3 }, // 9,2 → 9,3 (28-11): los colores en su archivo (bloques/colores.ts) suman el envoltorio de un módulo, 16 bytes
   { nombre: "motion-kit/bloques: BloqueEncuestas (solo)", fuente: "src/bloques/BloqueEncuestas.tsx", tope: 9.4 },
   { nombre: "motion-kit/bloques: BloqueCinta (solo)", fuente: "src/bloques/BloqueCinta.tsx", tope: 7.6 },
   { nombre: "motion-kit/bloques: BloqueEnlaces (solo)", fuente: "src/bloques/BloqueEnlaces.tsx", tope: 7.8 },

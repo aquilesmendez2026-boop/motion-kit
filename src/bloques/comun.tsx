@@ -3,24 +3,16 @@
 // de Chakra van como valores (letras, espacios, el corte md = 48rem) y los colores leen --mk-* con respaldo --lm-*.
 import type { ReactNode } from "react";
 import { useStyles } from "../utils/styles";
-import { ACENTO, FONDO, SOBRE_ACENTO, SUPERFICIE, col } from "../pagina/marco-css";
+import { ACENTO, ACENTO_TEXTO, BORDE, FONDO, FUENTE_TITULO, REDONDA, SOBRE_ACENTO, SUAVE, SUPERFICIE } from "./colores";
 import { BLOQUES, type TipoBloque } from "../diseno";
 import type { Enlace } from "./tipos";
 
-export { ACENTO, FONDO, SUPERFICIE, TEXTO, SOBRE_ACENTO } from "../pagina/marco-css";
-export const SUAVE = col("suave", "textoSuave", "#52525b");
-/** El acento como color de texto: el armazón lo cambia por el texto si el acento no se lee (AA) sobre el fondo o la superficie. */
-export const ACENTO_TEXTO = `var(--mk-acento-texto,${ACENTO})`;
-export const BORDE = col("borde", "borde", "#e4e4e7");
-export const FUENTE_TITULO = "var(--mk-fuente-titulo,var(--lm-fuenteTitulo))";
+export { ACENTO, ACENTO_TEXTO, BORDE, FONDO, FUENTE_TITULO, RADIO_BOTON, REDONDA, SOBRE_ACENTO, SUAVE, SUPERFICIE, TEXTO } from "./colores";
 /**
  * Las esquinas de la página. En el front, el tema las pone en las variables de Chakra (--chakra-radii-*): mientras dure
  * la transición se leen de ahí. `--mk-esquina` y `--mk-esquina-redonda` son las de motion-kit (tabla de nombres).
  */
 export const esquina = (chakra: "xl" | "2xl" | "lg" | "md" | "3xl", valor: string) => `var(--mk-esquina,var(--chakra-radii-${chakra},${valor}))`;
-export const REDONDA = "var(--mk-esquina-redonda,var(--chakra-radii-full,9999px))";
-/** La forma de los botones de la marca. */
-export const RADIO_BOTON = "var(--mk-radio-boton,var(--lm-boton,9999px))";
 /** Desde este ancho, lo de pantalla grande (el `md` de Chakra). */
 export const MD = "@media (min-width:48rem)";
 

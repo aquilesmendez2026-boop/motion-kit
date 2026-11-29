@@ -3,10 +3,14 @@
 // - ?d=<diseño>: uno; sin él, el índice;
 // - &v=largo | &v=vacio: textos largos sin espacios, o solo el encabezado;
 // - &relato=<relatoPagina>: suma un relato a la receta;
-// - ?piezas: la barra, el pie y el botón fijo sueltos.
+// - &soporte: los atributos de soporte del panel en la barra, el encabezado y el pie;
+// - &equipo: un encabezado del equipo (receta), cargado por CargarEncabezadoArmazon (marca window.__mkEncabezadoPorContexto);
+// - ?piezas: la barra, el pie y el botón fijo sueltos;
+// - ?interna: una página interna (PaginaInterna, de motion-kit/armazon-interna).
 // Su prueba es scripts/verificar-armazon.mjs.
 import { useEffect, useState } from "react";
-import { Pagina, precargarPagina } from "../src/entradas/armazon";
+import { CargarEncabezadoArmazon, Pagina, precargarPagina } from "../src/entradas/armazon";
+import { PaginaInterna } from "../src/entradas/armazon-interna";
 import { BarraPagina } from "../src/armazon/BarraPagina";
 import { SelloPagina } from "../src/armazon/SelloPagina";
 import { BotonFijo } from "../src/armazon/BotonFijo";
@@ -40,10 +44,12 @@ function Disenada({ nombre }: { nombre: string }) {
   const base = DISENOS[nombre];
   const variante = p.get("v");
   const relato = p.get("relato");
+  const equipo = p.has("equipo");
+  const motionkit = { ...base.motionkit, ...(relato ? { relatoPagina: relato } : {}), ...(equipo ? { encabezado: RECETA_EQUIPO } : {}) };
   const diseno = {
     ...base,
     bloques: variante === "vacio" ? base.bloques.filter((b) => b.tipo === "encabezado") : base.bloques,
-    ...(relato ? { motionkit: { ...base.motionkit, relatoPagina: relato } } : {}),
+    ...(relato || equipo ? { motionkit } : {}),
   };
   const [listo, setListo] = useState(false);
   useEffect(() => void precargarPagina(diseno as never).then(() => setListo(true)), [nombre]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -52,7 +58,35 @@ function Disenada({ nombre }: { nombre: string }) {
   const paleta = PALETAS.find((x) => x.id === (base.paleta ?? tema.paleta)) ?? PALETAS.find((x) => x.id === "clasica");
   const negocio = variante === "largo" ? (largo(NEGOCIO) as typeof NEGOCIO) : NEGOCIO;
   const bloques = variante === "largo" ? (largo(BLOQUES) as typeof BLOQUES) : BLOQUES;
-  return <Pagina data-prueba="armazon" diseno={diseno as never} estilo={{ tema, paleta }} negocio={negocio} bloques={bloques as never} enlaces={ENLACES} sello={{ contacto: "dueno@cafe.cl" }} pantallaCompleta />;
+  const soporte = p.has("soporte") ? { atributosBarra: { "data-soporte": "pagina.barra" }, atributosEncabezado: { "data-soporte": "pagina.encabezado" }, atributosPie: { "data-soporte": "pagina.sello" } } : {};
+  return (
+    <CargarEncabezadoArmazon.Provider value={cargarPorContexto}>
+      <Pagina data-prueba="armazon" diseno={diseno as never} estilo={{ tema, paleta }} negocio={negocio} bloques={bloques as never} enlaces={ENLACES} sello={{ contacto: "dueno@cafe.cl" }} pantallaCompleta {...soporte} />
+    </CargarEncabezadoArmazon.Provider>
+  );
+}
+
+/** Un encabezado del equipo de muestra (sin fotos: no pide la base de los archivos). */
+const RECETA_EQUIPO = { version: 2, estilo: "neon", composicion: "centrado", titulo: "Café La Esquina" };
+/** El cargador del encabezado del equipo por contexto: el de siempre, marcando que pasó por aquí (lo revisa la prueba). La precarga usa el de siempre: así la marca solo puede venir del contexto. */
+const cargarPorContexto = () => {
+  (window as unknown as { __mkEncabezadoPorContexto?: boolean }).__mkEncabezadoPorContexto = true;
+  return import("../src/entradas/encabezado");
+};
+
+/** Una página interna de muestra (una reserva), para su prueba (verificar-armazon interna). */
+function Interna() {
+  const estilo = { tema: TEMAS.find((x) => x.id === "clasico")!, paleta: PALETAS.find((x) => x.id === "clasica") };
+  const enlaces = [{ texto: "Precios", href: "#precios" }, { texto: "Reservar", href: "#agenda" }, { texto: "Contacto", href: "#contacto" }];
+  return (
+    <PaginaInterna data-prueba="armazon" estilo={estilo} pantallaCompleta barra={{ nombre: NEGOCIO.nombre, logoUrl: NEGOCIO.logoUrl, enlaces, destacado: { texto: "Reservar hora", href: "#agenda" }, cuenta: "#cuenta" }} pie={{ registro: "#registro", privacidad: "#privacidad", seguridad: "#seguridad", terminos: "#terminos", contacto: "dueno@cafe.cl", negocio: NEGOCIO.nombre }}>
+      <main style={{ padding: "2rem clamp(1.5rem,5cqi,5rem)", minHeight: "60vh", color: "var(--mk-texto)" }}>
+        <a href="#armazon" style={{ display: "inline-flex", alignItems: "center", minHeight: 44, color: "var(--mk-suave)" }}>← Volver</a>
+        <h1 style={{ fontFamily: "var(--mk-fuente-titulo)" }}>Reserva tu hora</h1>
+        <p>Elige el día y la hora. Te llega la confirmación al correo.</p>
+      </main>
+    </PaginaInterna>
+  );
 }
 
 /** Las piezas sueltas, para sus pruebas (verificar-armazon barra y fijo). */
@@ -78,6 +112,9 @@ function Indice() {
       <a href="#">← Demo</a>
       <h1>El armazón de la página</h1>
       <p>motion-kit/armazon: la página entera de un negocio, con cada diseño de dev y los datos de muestra.</p>
+      <p>
+        <a href="#armazon?interna">Una página interna</a> (motion-kit/armazon-interna) · <a href="#armazon?piezas">Las piezas sueltas</a>
+      </p>
       <ul>
         {Object.keys(DISENOS).map((d) => (
           <li key={d}>
@@ -92,6 +129,7 @@ function Indice() {
 export function ArmazonVitrina() {
   const p = q();
   if (p.has("piezas")) return <Piezas />;
+  if (p.has("interna")) return <Interna />;
   const d = p.get("d");
   return d && DISENOS[d] ? <Disenada key={location.hash} nombre={d} /> : <Indice />;
 }

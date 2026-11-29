@@ -165,6 +165,16 @@ precargarPagina(diseno as never).then(() =>
   createRoot(document.getElementById("raiz")!).render(<Pagina diseno={diseno as never} estilo={{ tema: { id: "clasico", nombre: "C", para: ["pagina"] } }} negocio={{ nombre: "C", slug: "c" }} bloques={{ buzon: { datos: {} }, cotizaciones: { datos: {} } }} />),
 );
 `);
+writeFileSync(join(P, "pagina-interna.tsx"), `
+import { createRoot } from "react-dom/client";
+import { PaginaInterna } from "motion-kit/armazon-interna";
+
+createRoot(document.getElementById("raiz")!).render(
+  <PaginaInterna estilo={{ tema: { id: "clasico", nombre: "C", para: ["pagina"] } }} barra={{ nombre: "C", enlaces: [] }} pie={{}} pantallaCompleta>
+    <main>Reserva tu hora</main>
+  </PaginaInterna>,
+);
+`);
 writeFileSync(join(P, "panel-completo.tsx"), `
 import { createRoot } from "react-dom/client";
 import { Cargando, SubirImagen, ToastProvider, useToast } from "motion-kit/interfaz";
@@ -378,6 +388,28 @@ const delKitA = [...alCargarA].flatMap((f) => Object.keys(salA[f].inputs)).filte
 ok(delKitA.length > 0 && !delKitA.some((f) => /\/(bloques-todos|momentos|encabezado|pagina|carta|temas)\.js$|\/Bloque[A-Z][A-Za-z]*-[^/]*\.js$/.test(f)), "una página entera trae el armazón; los bloques, los momentos, el encabezado, los relatos y la carta van aparte" + delKitA.filter((f) => /\/(bloques-todos|momentos|encabezado|pagina|carta|temas)\.js$|\/Bloque[A-Z]/.test(f)).join(", "));
 const pesoA = gzipSync([...alCargarA].map((f) => readFileSync(join(P, f), "utf8")).join(""), { level: 9 }).length / 1000;
 console.log(`      (una página entera con el armazón pesa ${pesoA.toFixed(1)} KB comprimidos al cargar, sin los bloques)`);
+
+// 16. Una página interna (motion-kit/armazon-interna): el tema, la barra y el pie, sin la página ni los bloques; y el
+// mismo pedazo que usa motion-kit/armazon (la pública y las internas no lo bajan dos veces).
+const int = await build({
+  entryPoints: [join(P, "pagina-interna.tsx"), join(P, "pagina-armazon.tsx")], absWorkingDir: P, bundle: true, splitting: true, format: "esm", minify: true,
+  outdir: join(P, "salida-interna"), metafile: true, write: true, jsx: "automatic", external: ["react", "react-dom", "react-dom/client", "react/jsx-runtime"], logLevel: "error",
+});
+const salI = int.metafile.outputs;
+const fijoDe = (entrada) => {
+  const raiz = Object.keys(salI).find((f) => salI[f].entryPoint?.endsWith(entrada));
+  const vistos = new Set([raiz]);
+  for (const pend = [raiz]; pend.length; ) for (const i of salI[pend.pop()].imports) if (i.kind === "import-statement" && !i.external && !vistos.has(i.path)) vistos.add(i.path), pend.push(i.path);
+  return vistos;
+};
+const alCargarI = fijoDe("pagina-interna.tsx");
+const delKitI = [...alCargarI].flatMap((f) => Object.keys(salI[f].inputs)).filter((f) => f.includes("node_modules/motion-kit/"));
+ok(delKitI.length > 0 && !delKitI.some((f) => /\/(armazon|bloques|bloques-todos|carta)\.js$|\/Bloque-[^/]*\.js$/.test(f)), "una página interna trae el tema, la barra y el pie, sin la página ni los bloques" + delKitI.filter((f) => /\/(armazon|bloques|carta)\.js$|\/Bloque-/.test(f)).join(", "));
+const pesoI = gzipSync([...alCargarI].map((f) => readFileSync(join(P, f), "utf8")).join(""), { level: 9 }).length / 1000;
+ok(pesoI < 6.5, `una página interna pesa ${pesoI.toFixed(1)} KB comprimidos al cargar (menos de 6,5)`);
+const conBarra = (f) => Object.keys(salI[f].inputs).some((x) => /node_modules\/motion-kit\/dist\/PaginaInterna-[^/]*\.js$/.test(x));
+const deLaPublica = fijoDe("pagina-armazon.tsx");
+ok([...alCargarI].filter(conBarra).some((f) => deLaPublica.has(f)), "la pública y las internas comparten el pedazo de la barra, el pie y el tema");
 
 console.log(fallos ? `\n${fallos} fallas` : "\ntodo bien");
 process.exit(fallos ? 1 : 0);

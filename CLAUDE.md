@@ -39,6 +39,8 @@ Librería propia de efectos y animaciones para React, y estudio de encabezados p
 - `motion-kit/carta`: la carta de cada lista de precios (`PreciosLista`, `CartaConEstilo`, `FichaProducto`,
   `LoMasPedido`); vitrina `#carta-precios`, parte `carta` de `verificar-bloques`. `motion-kit/variables`: `variablesDe`,
   las `--mk-*` de un tema sin los datos de motion-kit.
+- `motion-kit/armazon-interna`: lo de alrededor de una página interna (`PaginaInterna`, `TemaArmazon`, `BarraPagina`,
+  `SelloPagina`), liviano; vitrina `#armazon?interna`, parte `interna` de `verificar-armazon`.
 - `motion-kit/armazon`: la página pública entera (`Pagina`, `precargarPagina`) a partir del diseño y los datos; su
   vitrina es `#armazon` y su prueba visual `verificar-armazon`. Ver «El armazón de la página» en `docs/CATALOGO.md`.
 - `motion-kit/luz`: una sola luz para la página (`Luz`) y las superficies que le responden (`Materia`). Ver «Luz y

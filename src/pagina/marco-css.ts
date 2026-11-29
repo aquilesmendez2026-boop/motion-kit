@@ -2,13 +2,8 @@
 // sin Chakra. Los colores leen --mk-* (motion-kit) con respaldo --lm-* (el front, mientras dure la transición; ver
 // docs/un-solo-motor/tabla-de-nombres.md). Solo se mueven transform, translate y opacity.
 
-/** Un color del tema: `--mk-<mk>`, si no `--lm-<lm>`, si no el respaldo. */
-export const col = (mk: string, lm: string, respaldo: string) => `var(--mk-${mk},var(--lm-${lm},${respaldo}))`;
-export const FONDO = col("fondo", "fondo", "#fff");
-export const SUPERFICIE = col("superficie", "superficie", "#f7f7f8");
-export const TEXTO = col("texto", "texto", "#1c1a22");
-export const ACENTO = col("acento", "acento", "#09090b");
-export const SOBRE_ACENTO = col("sobre-acento", "sobreAcento", "#fff");
+import { ACENTO, FONDO, SOBRE_ACENTO, SUPERFICIE, TEXTO, col } from "../bloques/colores";
+export { ACENTO, FONDO, SOBRE_ACENTO, SUPERFICIE, TEXTO, col };
 const mezcla = (c: string, pct: number) => `color-mix(in srgb,${c} ${pct}%,transparent)`;
 const GRANO =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";

@@ -1,5 +1,23 @@
 # Cambios
 
+## 0.19.0 (28-11-2026)
+
+Los tres pedidos del front sobre el armazón (plan: `docs/superpowers/plans/2026-11-28-armazon-pedidos-front.md`).
+
+- **Entrada nueva, `motion-kit/armazon-interna`:** lo de alrededor de una página interna, para que el front deje su
+  barra, su pie y su tema viejos.
+  - `PaginaInterna({ estilo, barra?, pie?, pantallaCompleta?, … })` junta el tema, la barra, lo propio y el pie.
+  - `TemaArmazon`, `BarraPagina` y `SelloPagina` también van sueltos.
+  - Pesa 5,7 KB al cargar. Comparte su pedazo con `motion-kit/armazon`: la pública y las internas no lo bajan dos veces.
+  - No trae la página, los bloques, el contrato ni el CSS del marco.
+- **`atributosEncabezado`** en `Pagina`, como `atributosBarra`: el `data-soporte` del panel llega a la portada, también
+  cuando es el encabezado del equipo.
+- **Para las pruebas del front:** `motion-kit/armazon` exporta `CargarRelatosArmazon`, `CargarEncabezadoArmazon`
+  (nuevo) y `ESPERA_RELATOS_MS`.
+- **`motion-kit/armazon` baja de 18,2 a 15,3 KB al cargar:** los colores comunes van en su archivo
+  (`src/bloques/colores.ts`) y el CSS del marco ya no viaja con la página: baja con el primer bloque.
+- Tope de `BloqueBuzon` solo: 9,2 → 9,3 (16 bytes del archivo de colores).
+
 ## 0.18.0 (28-11-2026)
 
 El armazón de la página: con esto, la página pública entera sale de motion-kit (diseño:
