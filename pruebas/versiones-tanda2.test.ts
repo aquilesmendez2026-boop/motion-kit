@@ -66,3 +66,50 @@ test("tanda2: el ejemplo de precios trae una lista completa de cada formato (la 
   const listas = (EJEMPLOS.precios.datos as { listas: { completa?: { formato: string } }[] }).listas;
   assert.deepEqual(listas.map((l) => l.completa?.formato).sort(), ["lista", "tabla"]);
 });
+
+// ── Tarea 2: encabezado «reserva» y el armazón ───────────────────────────────────────────────────────────────────────
+import { BloqueEncabezado } from "../src/bloques/BloqueEncabezado";
+import { Pagina, precargarPagina } from "../src/armazon/Pagina";
+import { PALETAS, TEMAS } from "../src/entradas/temas";
+
+const CAL = [1, 2, 3, 4, 5].map((n) => ({ nombre: `Calendario ${n}`, href: `/r/c${n}` }));
+const reserva = (datos: Record<string, unknown>) => html(h(BloqueEncabezado, { franja: "fondo", version: "reserva", datos: { nombre: "Peluquería Pelusa", descripcion: "Reserva tu hora.", acciones: [{ texto: "Escríbenos", href: "#contacto" }], ...datos } } as never));
+
+test("tanda2: el contrato suma reserva al final del encabezado", () => {
+  assert.equal(BLOQUES.encabezado[BLOQUES.encabezado.length - 1], "reserva");
+});
+
+test("tanda2: reserva — un botón por calendario (hasta 3) con «Ver horas disponibles»", () => {
+  const a = reserva({ calendarios: CAL });
+  assert.match(a, /data-version="reserva"/);
+  assert.equal([...a.matchAll(/data-calendario-boton=""/g)].length, 3);
+  assert.match(a, /<a[^>]*href="\/r\/c1"[^>]*>[^]*Calendario 1[^]*Ver horas disponibles/);
+  assert.doesNotMatch(a, /Calendario 4/);
+  assert.match(a, /<h1/);
+  assert.match(a.replace(/<[^>]+>/g, ""), /Peluquería Pelusa/);
+});
+
+test("tanda2: reserva sin calendarios — los botones de siempre", () => {
+  const a = reserva({});
+  assert.doesNotMatch(a, /data-calendario-boton/);
+  assert.match(a, /href="#contacto"/);
+});
+
+const ESTILO = { tema: TEMAS.find((t) => t.id === "clasico")!, paleta: PALETAS.find((p) => p.id === "clasica") };
+const AGENDA = { datos: { calendarios: [{ calendarioId: "c1", nombre: "Corte" }, { calendarioId: "c2", nombre: "Baño" }] }, enlaces: { reservar: "/r", calendario: (id: string) => `/r/${id}` } };
+const pagina = (version: string) => html(h(Pagina, { diseno: { bloques: [{ tipo: "encabezado", version, visible: true }, { tipo: "agenda", version: "boton", visible: true }] }, estilo: ESTILO, negocio: { nombre: "Pelusa", slug: "pelusa" }, bloques: { agenda: AGENDA } } as never));
+
+test("tanda2: el armazón arma los calendarios del encabezado «reserva» con la agenda", async () => {
+  await precargarPagina({ bloques: [{ tipo: "encabezado", version: "reserva", visible: true }, { tipo: "agenda", version: "boton", visible: true }] } as never);
+  const a = pagina("reserva");
+  const enc = a.slice(a.indexOf('data-bloque="encabezado"'), a.indexOf('data-bloque="agenda"'));
+  assert.match(enc, /href="\/r\/c1"[^]*Corte/);
+  assert.match(enc, /href="\/r\/c2"[^]*Baño/);
+});
+
+test("tanda2: con otra versión, el encabezado no recibe calendarios", async () => {
+  await precargarPagina({ bloques: [{ tipo: "encabezado", version: "centrado", visible: true }, { tipo: "agenda", version: "boton", visible: true }] } as never);
+  const a = pagina("centrado");
+  const enc = a.slice(a.indexOf('data-bloque="encabezado"'), a.indexOf('data-bloque="agenda"'));
+  assert.doesNotMatch(enc, /data-calendario-boton/);
+});

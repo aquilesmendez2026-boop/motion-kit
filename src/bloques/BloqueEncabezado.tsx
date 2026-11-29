@@ -1,6 +1,6 @@
 // El encabezado (la portada): logo, nombre y descripción en diez composiciones (centrado, editorial, partido, tarjeta,
-// gigante, banda, foto, logo, mínimo y neón; «neon» es de Ni Tan Mal: el logo, o el nombre, es un letrero que enciende
-// titilando y queda con brillo). Siempre se muestra. Detrás, la capa del tema (CapaTema); con el tema
+// gigante, banda, foto, logo, mínimo, neón y reserva; «neon» es de Ni Tan Mal: el logo, o el nombre, es un letrero que
+// enciende titilando y queda con brillo; «reserva» es de cba: un botón por calendario de la agenda). Siempre se muestra. Detrás, la capa del tema (CapaTema); con el tema
 // Hamburguesería y la entrada «escena», la hamburguesa que se arma (EscenaHamburguesa). Del front: bloques/Encabezado.tsx.
 import type { CSSProperties, ReactNode } from "react";
 import { MarcoBloque } from "../pagina/MarcoBloque";
@@ -10,13 +10,16 @@ import { claseBloque, useEstilosBloques, versionDe } from "./comun";
 import { CapaTema } from "./CapaTema";
 import { EscenaHamburguesa } from "./EscenaHamburguesa";
 import { SIN_FOTO, estilosEncabezado } from "./encabezado-css";
+import { Icono, icoCalendario, icoDerecha } from "./iconos";
 import type { PropsBloque } from "./tipos";
 
 export type Accion = { texto: string; href: string; externo?: boolean };
 /** Un dato corto de la franja de abajo de la composición «banda»: «Horario», «Dirección». */
 export type DatoPortada = { titulo: string; texto: string };
-export type DatosEncabezado = { nombre: string; logoUrl?: string; descripcion?: string; acciones?: Accion[]; banda?: DatoPortada[] };
-export const TEXTOS_ENCABEZADO = { logo: "Logo de", descripcionVacia: "Escribe una frase sobre tu negocio", descripcion: "Descripción de la portada", hamburguesa: "Una hamburguesa" };
+/** Un calendario de la agenda, ya con su enlace (la composición «reserva»; el armazón los arma con la agenda). */
+export type CalendarioPortada = { nombre: string; href: string; externo?: boolean };
+export type DatosEncabezado = { nombre: string; logoUrl?: string; descripcion?: string; acciones?: Accion[]; banda?: DatoPortada[]; calendarios?: CalendarioPortada[] };
+export const TEXTOS_ENCABEZADO = { logo: "Logo de", descripcionVacia: "Escribe una frase sobre tu negocio", descripcion: "Descripción de la portada", hamburguesa: "Una hamburguesa", verHoras: "Ver horas disponibles" };
 export interface PropsEncabezado extends PropsBloque<DatosEncabezado, Record<string, never>, typeof TEXTOS_ENCABEZADO> {
   /** El tema de la página: pone su capa detrás (y el brillo, en «clasico»). */
   tema?: string;
@@ -100,7 +103,7 @@ export function BloqueEncabezado({ version, datos, enlaces: _e, ejemplo: _ej, te
   useStyles("bloque-encabezado", estilosEncabezado());
   const v = versionDe("encabezado", version);
   const t = { ...TEXTOS_ENCABEZADO, ...textos };
-  const { nombre, logoUrl, descripcion, acciones = [], banda = [] } = datos;
+  const { nombre, logoUrl, descripcion, acciones = [], banda = [], calendarios = [] } = datos;
   const letras = marco.ajustes?.letras;
   const escena = tema === "hamburgueseria" && marco.ajustes?.entrada === "escena";
   const brillo = tema === "clasico";
@@ -230,6 +233,37 @@ export function BloqueEncabezado({ version, datos, enlaces: _e, ejemplo: _ej, te
           </div>
         )}
       </>,
+    );
+  }
+  if (v === "reserva") {
+    // Un botón por calendario (hasta tres) que lleva directo a sus horas; sin calendarios, los botones de siempre.
+    return enMarco(
+      { amplio: true, brillo, capa },
+      <div className="mk-bq-enc-pila mk-bq-enc-v-reserva" data-centro="">
+        {logo("6rem", "8rem")}
+        <Nombre nombre={nombre} letras={letras} centrado />
+        {desc(true)}
+        {calendarios.length > 0 ? (
+          <div className="mk-bq-enc-calendarios">
+            {calendarios.slice(0, 3).map((c, i) => (
+              <a key={`${i}-${c.nombre}`} className="mk-bq-enc-cal" href={c.href} data-calendario-boton="" {...(c.externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                <span className="mk-bq-enc-cal-ico">
+                  <Icono trazo={icoCalendario} tamano={17} />
+                </span>
+                <span className="mk-bq-enc-cal-texto">
+                  <span>{c.nombre}</span>
+                  <span>{t.verHoras}</span>
+                </span>
+                <span className="mk-bq-enc-cal-flecha">
+                  <Icono trazo={icoDerecha} tamano={16} />
+                </span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <Botones acciones={acciones} centrado />
+        )}
+      </div>,
     );
   }
   if (v === "neon") {

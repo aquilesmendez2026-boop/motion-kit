@@ -119,7 +119,8 @@ import { estilosEncabezado } from "../src/bloques/encabezado-css";
 const neon = (datos: Record<string, unknown>) => html(h(BloqueEncabezado, { franja: "fondo", version: "neon", datos: { nombre: "Café La Esquina", descripcion: "Café de especialidad.", acciones: [{ texto: "Reservar", href: "#agenda" }], ...datos } } as never));
 
 test("tanda1: el contrato suma neon al final del encabezado", () => {
-  assert.equal(BLOQUES.encabezado[BLOQUES.encabezado.length - 1], "neon");
+  const i = BLOQUES.encabezado.indexOf("neon" as never);
+  assert.equal(BLOQUES.encabezado[i - 1], "minimo", "neon va después de minimo (al final de la tanda 1)");
   assert.equal(BLOQUES.encabezado[0], "centrado");
 });
 
