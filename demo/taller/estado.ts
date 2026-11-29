@@ -54,7 +54,7 @@ export function leerEstado(query: string): EstadoTaller {
     if (punto < 1) continue;
     const [antes, clave] = [k.slice(0, punto), k.slice(punto + 1)];
     if (antes === "m") {
-      if (clave in MARCA && incluye(MARCA[clave as keyof typeof MARCA], v)) e.marca[clave as keyof typeof MARCA] = v;
+      if (Object.prototype.hasOwnProperty.call(MARCA, clave) && incluye(MARCA[clave as keyof typeof MARCA], v)) e.marca[clave as keyof typeof MARCA] = v;
       continue;
     }
     const valor = clave === "visible" || clave === "junto" ? (v === "1" ? true : v === "0" ? false : v) : v;

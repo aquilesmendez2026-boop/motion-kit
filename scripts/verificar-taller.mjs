@@ -49,9 +49,30 @@ if (!solo || solo === "escritorio") {
   revisar(await pagina.locator("[data-taller-bloque=contacto][aria-pressed=true]").count().then((n) => n === 1), "tocar contacto en la página lo elige en la barra");
 
   const antes = marco(pagina).url();
-  await vista.locator("[data-bloque=contacto] a").first().click().catch(() => undefined);
-  await pagina.waitForTimeout(300);
-  revisar(marco(pagina).url() === antes, "tocar un enlace dentro de la página no navega");
+  const ventanas = [];
+  ctx.on("page", (p) => ventanas.push(p.url()));
+  await vista.locator("[data-bloque=contacto] a[target=_blank]").first().click();
+  await vista.locator("[data-barra] nav a[href^='#']").first().click();
+  await pagina.waitForTimeout(400);
+  revisar(marco(pagina).url() === antes && ventanas.length === 0, `tocar un enlace dentro de la página no navega ni abre pestañas (${ventanas.length} pestañas)`);
+  const bloqueado = await marco(pagina).evaluate(() => {
+    let prevenido;
+    const oir = (ev) => (prevenido = ev.defaultPrevented);
+    addEventListener("click", oir);
+    document.querySelector("[data-bloque=precios] h2").click();
+    removeEventListener("click", oir);
+    return prevenido;
+  });
+  revisar(bloqueado === false, "un toque fuera de un enlace no se bloquea (preguntas, casillas)");
+
+  await pagina.locator("[data-taller-ajuste=fondo] select").first().waitFor();
+  await pagina.locator("[data-taller-bloque=precios]").click();
+  await pagina.locator("[data-taller-ajuste=fondo] select").selectOption("superficie");
+  await pagina.locator(".tl > .tl-barra button:has-text('Copiar el enlace')").click();
+  const copiado = await pagina.evaluate(() => navigator.clipboard.readText()).catch(() => "");
+  revisar(/precios\.fondo=superficie/.test(copiado), `«Copiar el enlace» copia lo último elegido (${copiado.split("#")[1] ?? copiado})`);
+  await pagina.locator("[data-taller-ajuste=fondo] select").selectOption("acento");
+  await pagina.locator("[data-taller-bloque=contacto]").click();
 
   await pagina.locator("[data-taller-ancho=telefono]").click();
   await pagina.waitForTimeout(300);
@@ -70,9 +91,25 @@ if (!solo || solo === "escritorio") {
   await pagina.locator("[data-taller-volver]").click();
   revisar(await esperar(pagina, () => document.querySelector("[data-bloque=precios]")?.getAttribute("data-version") === "boton"), "«Volver a empezar» deja la página de siempre");
 
+  // Partir de un diseño que esconde bloques: «Se ve» los enciende.
+  await pagina.locator(".tl > .tl-barra select").first().selectOption("comida-3");
+  await pagina.waitForTimeout(400);
+  const escondido = await pagina.locator("[data-taller-bloque][data-escondido]").first().getAttribute("data-taller-bloque");
+  await pagina.locator(`[data-taller-bloque=${escondido}]`).click();
+  await pagina.locator(".tl > .tl-barra [data-taller-ajustes] [role=switch]").first().click();
+  revisar(await esperar(pagina, (t) => document.querySelector(`[data-bloque=${t}]`), escondido), `con «comida-3», «Se ve» enciende ${escondido}, que el diseño escondía`);
+  await pagina.locator("[data-taller-volver]").click();
+
   const sinSalirse = await pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
   revisar(sinSalirse, "la barra y la página caben sin scroll de lado");
   revisar(errores.length === 0, `sin errores${errores.length ? ": " + errores[0] : ""}`);
+  await ctx.close();
+}
+
+if (!solo || solo === "escritorio") {
+  const { ctx, pagina, vista, errores } = await abrir("d=constructor&m.constructor=x&m.toString=x&tema=nada");
+  const n = await vista.locator("[data-bloque]").count();
+  revisar(n > 10 && errores.length === 0, `una dirección rara (d=constructor, m.constructor) no rompe la página (${n} bloques${errores.length ? ", " + errores[0] : ""})`);
   await ctx.close();
 }
 
@@ -85,7 +122,7 @@ if (!solo || solo === "telefono") {
   const caja = await ajustar.boundingBox();
   revisar(caja && caja.height >= 44 && caja.width >= 44, `teléfono: «Ajustar» se ve y mide 44 px (${caja?.width}×${caja?.height})`);
   const fijo = await vista.locator("[data-boton=fijo]").boundingBox().catch(() => null);
-  revisar(!fijo || caja.y + caja.height <= fijo.y, `teléfono: «Ajustar» no tapa el botón fijo de la página`);
+  revisar(Boolean(fijo) && caja.y + caja.height <= fijo.y, `teléfono: «Ajustar» no tapa el botón fijo de la página`);
   await ajustar.click();
   const hoja = pagina.locator("[role=dialog]");
   revisar(await hoja.waitFor({ state: "visible", timeout: 3000 }).then(() => true, () => false), "teléfono: «Ajustar» abre la hoja");
@@ -122,6 +159,11 @@ if (!solo || solo === "telefono") {
   await vista.locator("[data-bloque=precios]").click({ position: { x: 8, y: 8 } });
   const abierta = await hoja.waitFor({ state: "visible", timeout: 3000 }).then(() => true, () => false);
   revisar(abierta && (await hoja.locator("[data-taller-bloque=precios][aria-pressed=true]").count()) === 1 && (await hoja.locator("[data-taller-ajustes]").count()) === 1, "teléfono: tocar un bloque abre la hoja con ese bloque y sus controles");
+  const conTema = await hoja.locator("[data-taller-barra-hoja]").evaluate((h) => Boolean(h.closest("[data-mk-para=panel]")) && /Inter/.test(getComputedStyle(h).fontFamily));
+  revisar(conTema, "teléfono: la hoja lleva el mismo tema y letra que la barra");
+  await pagina.waitForTimeout(400);
+  const malosBloque = await hoja.locator("[data-taller-ajustes]").evaluate((h) => [...h.querySelectorAll("select, [role=switch]")].filter((el) => el.getBoundingClientRect().height < 43.5).map((el) => `${el.tagName.toLowerCase()} ${Math.round(el.getBoundingClientRect().height)} px`));
+  revisar(malosBloque.length === 0, `teléfono: los controles del bloque miden 44 px${malosBloque.length ? ": " + malosBloque.join(", ") : ""}`);
   revisar(errores.length === 0, `teléfono: sin errores${errores.length ? ": " + errores[0] : ""}`);
   await ctx.close();
 }

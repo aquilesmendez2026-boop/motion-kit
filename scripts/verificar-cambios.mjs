@@ -93,18 +93,18 @@ const REGLAS = [
   // El cómic del panel (motion-kit/comic) y su vitrina.
   [/^(src\/comic\/|src\/entradas\/comic|demo\/Comic)/, ["comic", "panel:vivo"]],
   // Los temas como datos (motion-kit/temas): su vitrina y el panel vivo, que los usa.
-  [/^(src\/temas\/|src\/entradas\/(temas|variables)|demo\/Temas|scripts\/temas-del-front)/, ["temas", "panel:vivo"]],
+  [/^(src\/temas\/|src\/entradas\/(temas|variables)|demo\/Temas|scripts\/temas-del-front)/, ["temas", "panel:vivo", "taller"]],
   // El catálogo de página y el marco de cada bloque (fase 4): su vitrina.
-  [/^(src\/pagina\/|src\/diseno\/|src\/entradas\/marco|demo\/Marco)/, ["marco", "bloques"]],
+  [/^(src\/pagina\/|src\/diseno\/|src\/entradas\/marco|demo\/Marco)/, ["marco", "bloques", "taller"]],
   // El armazón de la página (motion-kit/armazon): su vitrina y su prueba.
-  [/^(src\/armazon\/|src\/entradas\/armazon|demo\/Armazon)/, ["armazon"]],
+  [/^(src\/armazon\/|src\/entradas\/armazon|demo\/Armazon)/, ["armazon", "taller"]],
   // El taller de bloques (#taller, solo la demo); los datos de muestra los comparten el taller y la vitrina del armazón.
   [/^demo\/datos-muestra/, ["taller", "armazon"]],
   [/^demo\/(Taller|taller\/)/, ["taller"]],
   // Los bloques de la página (motion-kit/bloques): su vitrina.
   // (src/bloques/ cubre src/bloques/carta/: la carta de precios, motion-kit/carta, y su parte `carta`.)
   [/^(src\/bloques\/carta\/|src\/entradas\/carta|demo\/Carta)/, ["bloques:carta"]],
-  [/^(src\/bloques\/|src\/entradas\/bloques|demo\/Bloques)/, ["bloques"]],
+  [/^(src\/bloques\/|src\/entradas\/bloques|demo\/Bloques)/, ["bloques", "taller"]],
   // La página de muestra del growshop: usa encabezados, relatos, momentos y estilos.
   [/^(demo\/Growshop|demo\/growshop\/|src\/(encabezados|relatos|momentos|estilos|receta)\/)/, ["growshop"]],
   // Las piezas del panel (motion-kit/interfaz) y las que toman sus colores: la vitrina #panel y la de piezas.

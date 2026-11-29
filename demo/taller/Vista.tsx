@@ -15,7 +15,7 @@ const ESTILO = `
 `;
 
 /** La base del diseño: un diseño de dev o la página de siempre (POR_DEFECTO). */
-export const baseDe = (d: string | undefined) => (d && DISENOS[d] ? DISENOS[d] : POR_DEFECTO) as unknown as { bloques: BloqueGuardado[]; motionkit?: Record<string, unknown>; marca?: Record<string, unknown> };
+export const baseDe = (d: string | undefined) => (d && Object.prototype.hasOwnProperty.call(DISENOS, d) ? DISENOS[d] : POR_DEFECTO) as unknown as { bloques: BloqueGuardado[]; motionkit?: Record<string, unknown>; marca?: Record<string, unknown> };
 
 export function TallerVista() {
   const [query, setQuery] = useState(() => location.hash.split("?").slice(1).join("?").replace(/^vista&?/, ""));
@@ -35,12 +35,15 @@ export function TallerVista() {
       traer.current = Boolean(m.data.traer);
       setQuery(m.data.query);
     };
-    // Un toque elige el bloque y no sigue el enlace (el taller cambia cómo se ve, no navega).
+    // Un toque elige el bloque. Los enlaces no se siguen (el taller cambia cómo se ve, no navega); lo demás (preguntas que
+    // se abren, botones) funciona como en la página.
     const alTocar = (ev: MouseEvent) => {
-      const b = (ev.target as Element | null)?.closest?.("[data-bloque]");
-      if ((ev.target as Element | null)?.closest?.("a, button")) ev.preventDefault();
+      const t = ev.target as Element | null;
+      const enlace = t?.closest?.("a[href]");
+      if (enlace) ev.preventDefault();
+      const ancla = enlace?.getAttribute("href")?.match(/^#([\w-]+)$/)?.[1];
+      const b = t?.closest?.("[data-bloque]") ?? (ancla ? document.querySelector(`[data-bloque="${ancla}"]`) : null);
       if (!b) return;
-      ev.preventDefault();
       window.parent.postMessage({ taller: "elegir", tipo: b.getAttribute("data-bloque")! } satisfies MensajeTaller, location.origin);
     };
     addEventListener("message", alMensaje);

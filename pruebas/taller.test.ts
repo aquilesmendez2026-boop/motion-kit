@@ -43,3 +43,9 @@ test("taller: cambiar con undefined vuelve a lo de siempre", () => {
   assert.deepEqual(cambiar(sinFondo, "precios", "version", undefined).cambios, {});
   assert.deepEqual(cambiar(e, "precios", "fondo", "foto").cambios.precios?.fondo, "foto");
 });
+
+test("revisión: claves del prototipo en la dirección no rompen nada", () => {
+  const e = leerEstado("m.constructor=x&m.toString=x&constructor.version=x&__proto__.fondo=acento");
+  assert.deepEqual(e.marca, {});
+  assert.deepEqual(e.cambios, {});
+});

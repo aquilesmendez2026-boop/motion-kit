@@ -50,7 +50,7 @@ const CSS = `
   .tl-ancho{display:none}
   .tl-vista[data-ancho=telefono] iframe{width:100%;box-shadow:none}
   .tl-ajustar{display:inline-flex;align-items:center;position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:5;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:#1e3a8a;color:#fff;font:600 1rem Inter,system-ui,sans-serif;box-shadow:0 6px 20px rgb(0 0 0 / .25);cursor:pointer}
-  .tl-hoja .tl-barra{border:0;padding:0 16px 24px;overflow:visible}
+  .tl-hoja .tl-barra{border:0;padding:0 16px 24px;overflow:visible;font-family:Inter,system-ui,sans-serif;color:#111827}
 }
 `;
 
@@ -70,6 +70,10 @@ function Controles({ e, poner, elegir }: { e: EstadoTaller; poner: (e: EstadoTal
   const b = e.elegido ? diseno.bloques.find((x) => x.tipo === e.elegido) : undefined;
   const cambio = e.elegido ? (e.cambios[e.elegido] ?? {}) : {};
   const tipo = b?.tipo as keyof typeof BLOQUES | undefined;
+  /** El bloque como viene en el diseño de partida (sin los cambios del taller). */
+  const base = (t: string) => (baseDe(e.d).bloques.find((x) => x.tipo === t) ?? { visible: true, junto: false }) as { visible: boolean; junto?: boolean };
+  const q = escribirEstado(e);
+  const enlace = `${location.origin}${location.pathname}#taller${q ? "?" + q : ""}`;
   return (
     <>
       <div>
@@ -77,7 +81,7 @@ function Controles({ e, poner, elegir }: { e: EstadoTaller; poner: (e: EstadoTal
         <h1>Taller de bloques</h1>
       </div>
       <Grupo titulo="La página">
-        <Selector etiqueta="Partir de" value={e.d ?? ""} onChange={(x) => {
+        <Selector etiqueta="Partir de" value={e.d && Object.prototype.hasOwnProperty.call(DISENOS, e.d) ? e.d : ""} onChange={(x) => {
           const d = x.target.value || undefined;
           const base = d ? DISENOS[d] : undefined;
           poner({ ...leerEstado(""), ancho: e.ancho, ...(d ? { d } : {}), tema: base?.tema ?? "clasico", ...(base?.paleta ? { paleta: base.paleta } : {}) });
@@ -123,8 +127,8 @@ function Controles({ e, poner, elegir }: { e: EstadoTaller; poner: (e: EstadoTal
               </Selector>
             </div>
           ))}
-          {tipo !== "encabezado" && <Interruptor etiqueta="Se ve" activo={b.visible} alCambiar={(v) => poner(cambiar(e, tipo, "visible", v ? undefined : false))} />}
-          {!esFijo(tipo) && <Interruptor etiqueta="Junto al siguiente" activo={Boolean(b.junto)} alCambiar={(v) => poner(cambiar(e, tipo, "junto", v ? true : undefined))} />}
+          {tipo !== "encabezado" && <Interruptor etiqueta="Se ve" activo={b.visible} alCambiar={(v) => poner(cambiar(e, tipo, "visible", v === base(tipo).visible ? undefined : v))} />}
+          {!esFijo(tipo) && <Interruptor etiqueta="Junto al siguiente" activo={Boolean(b.junto)} alCambiar={(v) => poner(cambiar(e, tipo, "junto", v === Boolean(base(tipo).junto) ? undefined : v))} />}
                 </div>
               )}
             </li>
@@ -142,7 +146,7 @@ function Controles({ e, poner, elegir }: { e: EstadoTaller; poner: (e: EstadoTal
         ))}
       </Grupo>
       <div className="tl-fila">
-        <Copiar className="tl-boton" texto={location.href} aviso="Enlace copiado">Copiar el enlace</Copiar>
+        <Copiar className="tl-boton" texto={enlace} aviso="Enlace copiado">Copiar el enlace</Copiar>
         <button type="button" className="tl-boton tl-volver" data-taller-volver="" onClick={() => poner({ ...leerEstado(""), ancho: e.ancho })}>
           Volver a empezar
         </button>
@@ -207,9 +211,10 @@ export function Taller() {
         Ajustar
       </button>
       <BottomSheet open={hoja} onClose={() => setHoja(false)} label="Cómo se ve la página" maxHeight="85dvh" className="tl-hoja">
-        <div className="tl-barra" data-taller-barra-hoja="">
+        {/* La hoja va en un portal (fuera de .tl): lleva su propio tema y su letra. */}
+        <Tema tema={TEMA_BARRA.id} para="panel" className="tl-barra" data-taller-barra-hoja="">
           {controles}
-        </div>
+        </Tema>
       </BottomSheet>
     </Tema>
   );
