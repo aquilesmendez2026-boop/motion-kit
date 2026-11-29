@@ -41,6 +41,9 @@ Librería propia de efectos y animaciones para React, y estudio de encabezados p
   las `--mk-*` de un tema sin los datos de motion-kit.
 - `motion-kit/armazon`: la página pública entera (`Pagina`, `precargarPagina`) a partir del diseño y los datos; su
   vitrina es `#armazon` y su prueba visual `verificar-armazon`. Ver «El armazón de la página» en `docs/CATALOGO.md`.
+- `#taller` (solo la demo): el taller de bloques, la página entera con una barra lateral para cambiar cómo se ve cada
+  bloque (versión, ajustes, tema, paleta, ancho). Ahí se miran las versiones nuevas. Su prueba visual es
+  `verificar-taller`. Ver «El taller de bloques» en `docs/CATALOGO.md`.
 - `motion-kit/luz`: una sola luz para la página (`Luz`) y las superficies que le responden (`Materia`). Ver «Luz y
   materia» en `docs/CATALOGO.md`.
 - `npm run verificar` (con el servidor arriba): corre solo las pruebas visuales, y las partes, que tocan los archivos
@@ -61,5 +64,5 @@ Librería propia de efectos y animaciones para React, y estudio de encabezados p
 - `motion-kit/comic`: el cómic del panel (la mano, globos, carteles, `Guia`, `useCelebrar`). Ver «Guardar y cómic del
   panel» en `docs/CATALOGO.md`; su prueba visual es `verificar-comic` (con `#comic` y `#panel-piezas`). El panel
   vivo (`#panel`, todas las secciones) se prueba con `node scripts/verificar-panel.mjs vivo`.
-- Pruebas visuales: `node scripts/verificar-<efectos|piezas|estilos|encabezados|escena|lamente|relatos|biblioteca|pelicula|momentos|momentos2|momentos3|momentos4|fotos|dedo|director|luz|hilos|panel|comic|growshop|temas|marco|bloques|armazon>.mjs [url]` con el servidor
+- Pruebas visuales: `node scripts/verificar-<efectos|piezas|estilos|encabezados|escena|lamente|relatos|biblioteca|pelicula|momentos|momentos2|momentos3|momentos4|fotos|dedo|director|luz|hilos|panel|comic|growshop|temas|marco|bloques|armazon|taller>.mjs [url]` con el servidor
   arriba (usan Playwright).

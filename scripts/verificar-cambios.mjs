@@ -98,6 +98,9 @@ const REGLAS = [
   [/^(src\/pagina\/|src\/diseno\/|src\/entradas\/marco|demo\/Marco)/, ["marco", "bloques"]],
   // El armazón de la página (motion-kit/armazon): su vitrina y su prueba.
   [/^(src\/armazon\/|src\/entradas\/armazon|demo\/Armazon)/, ["armazon"]],
+  // El taller de bloques (#taller, solo la demo); los datos de muestra los comparten el taller y la vitrina del armazón.
+  [/^demo\/datos-muestra/, ["taller", "armazon"]],
+  [/^demo\/(Taller|taller\/)/, ["taller"]],
   // Los bloques de la página (motion-kit/bloques): su vitrina.
   // (src/bloques/ cubre src/bloques/carta/: la carta de precios, motion-kit/carta, y su parte `carta`.)
   [/^(src\/bloques\/carta\/|src\/entradas\/carta|demo\/Carta)/, ["bloques:carta"]],

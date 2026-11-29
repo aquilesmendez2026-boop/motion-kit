@@ -26,6 +26,7 @@ const CSS = `
 .tl{display:grid;grid-template-columns:minmax(18rem,22rem) 1fr;height:100dvh;background:#e5e7eb;color:#111827;font-family:Inter,system-ui,sans-serif}
 .tl-barra{overflow:auto;background:#fff;border-right:1px solid #d1d5db;padding:16px;display:flex;flex-direction:column;gap:16px}
 .tl-barra h1{font-size:1.15rem;margin:0}
+.tl-demo{display:inline-flex;align-items:center;min-height:44px;color:#1d4ed8}
 .tl-barra h2{font-size:.95rem;margin:0;color:#111827}
 .tl-grupo{display:flex;flex-direction:column;gap:10px}
 .tl-fila{display:flex;gap:8px;flex-wrap:wrap}
@@ -48,7 +49,7 @@ const CSS = `
   .tl>.tl-barra{display:none}
   .tl-ancho{display:none}
   .tl-vista[data-ancho=telefono] iframe{width:100%;box-shadow:none}
-  .tl-ajustar{display:inline-flex;align-items:center;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:#1e3a8a;color:#fff;font:600 1rem Inter,system-ui,sans-serif;box-shadow:0 6px 20px rgb(0 0 0 / .25);cursor:pointer}
+  .tl-ajustar{display:inline-flex;align-items:center;position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:5;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:#1e3a8a;color:#fff;font:600 1rem Inter,system-ui,sans-serif;box-shadow:0 6px 20px rgb(0 0 0 / .25);cursor:pointer}
   .tl-hoja .tl-barra{border:0;padding:0 16px 24px;overflow:visible}
 }
 `;
@@ -72,7 +73,7 @@ function Controles({ e, poner, elegir }: { e: EstadoTaller; poner: (e: EstadoTal
   return (
     <>
       <div>
-        <a href="#">← Demo</a>
+        <a className="tl-demo" href="#">← Demo</a>
         <h1>Taller de bloques</h1>
       </div>
       <Grupo titulo="La página">

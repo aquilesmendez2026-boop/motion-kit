@@ -76,6 +76,56 @@ if (!solo || solo === "escritorio") {
   await ctx.close();
 }
 
+if (!solo || solo === "telefono") {
+  const { ctx, pagina, vista, errores } = await abrir("", { ancho: 390, alto: 844 });
+  revisar(await pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), "teléfono: sin scroll de lado");
+  const anchoVista = await pagina.locator("[data-taller-vista]").evaluate((f) => f.getBoundingClientRect().width);
+  revisar(Math.abs(anchoVista - 390) < 1, `teléfono: la página ocupa el ancho (${anchoVista})`);
+  const ajustar = pagina.locator("[data-taller-ajustar]");
+  const caja = await ajustar.boundingBox();
+  revisar(caja && caja.height >= 44 && caja.width >= 44, `teléfono: «Ajustar» se ve y mide 44 px (${caja?.width}×${caja?.height})`);
+  const fijo = await vista.locator("[data-boton=fijo]").boundingBox().catch(() => null);
+  revisar(!fijo || caja.y + caja.height <= fijo.y, `teléfono: «Ajustar» no tapa el botón fijo de la página`);
+  await ajustar.click();
+  const hoja = pagina.locator("[role=dialog]");
+  revisar(await hoja.waitFor({ state: "visible", timeout: 3000 }).then(() => true, () => false), "teléfono: «Ajustar» abre la hoja");
+  await pagina.waitForTimeout(500);
+  const malos = await hoja.evaluate((h) => {
+    const lum = (c) => {
+      const m = c.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0];
+      const f = (x) => ((x /= 255) <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * f(m[0]) + 0.7152 * f(m[1]) + 0.0722 * f(m[2]);
+    };
+    const fondoDe = (el) => {
+      for (let x = el; x; x = x.parentElement) {
+        const c = getComputedStyle(x).backgroundColor;
+        if (c && !/rgba\(.*,\s*0\)$|transparent/.test(c)) return c;
+      }
+      return "rgb(255,255,255)";
+    };
+    const r = [];
+    for (const el of h.querySelectorAll("button, select, a, [role=switch], input")) {
+      const b = el.getBoundingClientRect();
+      if (!b.width || getComputedStyle(el).visibility === "hidden") continue;
+      if (b.height < 43.5) r.push(`${el.tagName.toLowerCase()} «${(el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 20)}» mide ${Math.round(b.height)} px`);
+      const [a, c] = [lum(getComputedStyle(el).color), lum(fondoDe(el))];
+      const contraste = (Math.max(a, c) + 0.05) / (Math.min(a, c) + 0.05);
+      if (el.textContent.trim() && contraste < 4.5) r.push(`«${el.textContent.trim().slice(0, 20)}» con contraste ${contraste.toFixed(2)}`);
+    }
+    return r;
+  });
+  revisar(malos.length === 0, `teléfono: los controles de la hoja miden 44 px y cumplen AA${malos.length ? ": " + malos.slice(0, 5).join("; ") : ""}`);
+  await pagina.keyboard.press("Escape");
+  const cerrada = await hoja.waitFor({ state: "detached", timeout: 3000 }).then(() => true, () => false);
+  const foco = await pagina.evaluate(() => document.activeElement?.hasAttribute("data-taller-ajustar"));
+  revisar(cerrada && foco, `teléfono: Escape cierra la hoja y el foco vuelve a «Ajustar» (${cerrada}, ${foco})`);
+  await vista.locator("[data-bloque=precios]").click({ position: { x: 8, y: 8 } });
+  const abierta = await hoja.waitFor({ state: "visible", timeout: 3000 }).then(() => true, () => false);
+  revisar(abierta && (await hoja.locator("[data-taller-bloque=precios][aria-pressed=true]").count()) === 1 && (await hoja.locator("[data-taller-ajustes]").count()) === 1, "teléfono: tocar un bloque abre la hoja con ese bloque y sus controles");
+  revisar(errores.length === 0, `teléfono: sin errores${errores.length ? ": " + errores[0] : ""}`);
+  await ctx.close();
+}
+
 await navegador.close();
 console.log(fallas ? `\n${fallas} fallas` : "\nTodo bien.");
 process.exit(fallas ? 1 : 0);
