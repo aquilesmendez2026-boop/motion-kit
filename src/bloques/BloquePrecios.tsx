@@ -39,8 +39,8 @@ export function BloquePrecios({ version, datos, enlaces, ejemplo, textos, ...mar
   useEstilosBloques();
   useStyles("bloque-precios", estilosPrecios());
   const v = versionDe("precios", version);
-  // Siempre se llama (las reglas de los hooks); el CSS del cartel solo se inserta si la versión es «cartel».
-  useStyles(v === "cartel" ? "bloque-precios-cartel" : "bloque-precios-sin-cartel", v === "cartel" ? estilosCartel() : "");
+  // Siempre (las reglas de los hooks y la forma que lee generar-css: así el cartel también va en estilos.css).
+  useStyles("bloque-precios-cartel", estilosCartel());
   const listas = datos.listas ?? [];
   if (listas.length === 0) return null;
   const t = { ...TEXTOS_PRECIOS, ...textos };

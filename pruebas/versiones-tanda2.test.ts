@@ -113,3 +113,38 @@ test("tanda2: con otra versión, el encabezado no recibe calendarios", async () 
   const enc = a.slice(a.indexOf('data-bloque="encabezado"'), a.indexOf('data-bloque="agenda"'));
   assert.doesNotMatch(enc, /data-calendario-boton/);
 });
+
+// ── Arreglos de la revisión final (Sonnet, 29-11) ────────────────────────────────────────────────────────────────────
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { estilosEncabezado } from "../src/bloques/encabezado-css";
+
+/** Todos los archivos .ts y .tsx de src. */
+const archivos = (d: string): string[] => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? archivos(join(d, f)) : /\.tsx?$/.test(f) ? [join(d, f)] : []));
+
+test("revisión: cada useStyles tiene la forma que lee generar-css (si no, su CSS no entra en estilos.css)", () => {
+  const malos: string[] = [];
+  // Los dos genéricos se juntan por otro camino (ver GENERICOS en scripts/generar-css.mjs).
+  for (const a of archivos("src").filter((f) => !["src/efectos/CapaEfecto.tsx", "src/temas/adornos.ts"].includes(f))) {
+    const s = readFileSync(a, "utf8").replace(/export function useStyles\(/g, "");
+    for (const m of s.matchAll(/useStyles\(([^)]*\)?)\)/g)) if (!/^\s*"[\w-]+"\s*,\s*[A-Za-z_$][\w$]*(?:\(\))?\s*$/.test(m[1])) malos.push(`${a}: useStyles(${m[1]})`);
+  }
+  assert.deepEqual(malos, []);
+});
+
+test("revisión: generar-css cuenta todas las llamadas a useStyles, no solo las que empiezan con un texto", () => {
+  const g = readFileSync("scripts/generar-css.mjs", "utf8");
+  assert.match(g, /const llamadas = [^\n]*matchAll\(\/useStyles\\\(\/g\)/);
+});
+
+test("revisión: la tabla del cartel tiene nombre, su esquina no es una cabecera vacía y se desliza con el teclado", () => {
+  const a = precios([{ listaId: "tam", titulo: "Por tamaño", formato: "tabla", completa: TABLA }]);
+  assert.match(a, /<div[^>]*class="mk-bq-cartel-tabla-caja"[^>]*role="region"[^>]*aria-label="Por tamaño"[^>]*tabindex="0"|<div[^>]*class="mk-bq-cartel-tabla-caja"[^>]*tabindex="0"[^>]*role="region"[^>]*aria-label="Por tamaño"/);
+  assert.match(a, /<table[^>]*aria-label="Por tamaño"/);
+  assert.doesNotMatch(a, /<th><\/th>|<th\/>/);
+});
+
+test("revisión: los botones de reserva no animan el color del borde (solo transform y opacity)", () => {
+  const regla = /\.mk-bq-enc-cal\{([^}]*)\}/.exec(estilosEncabezado())?.[1] ?? "";
+  assert.doesNotMatch(regla, /transition:[^;]*border-color/);
+});

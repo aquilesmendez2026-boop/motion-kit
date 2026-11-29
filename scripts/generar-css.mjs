@@ -6,7 +6,7 @@
 // Uso: node scripts/generar-css.mjs [--salida ruta]   (por defecto dist/estilos.css)
 import { build } from "esbuild";
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { CACHE } from "./ts.mjs";
 
@@ -18,6 +18,10 @@ const archivos = (d) => readdirSync(d).flatMap((f) => {
   return statSync(r).isDirectory() ? archivos(r) : /\.tsx?$/.test(f) ? [resolve(r)] : [];
 });
 
+// Los dos useStyles genéricos, que no se leen aquí: CapaEfecto (su CSS se junta por cada `<CapaEfecto nombre css>`) y
+// los adornos de los temas (un CSS por tema, armado al vuelo; no va en estilos.css).
+const GENERICOS = new Set(["src/efectos/CapaEfecto.tsx", "src/temas/adornos.ts"]);
+
 // archivo → [{ id, constante }]
 const usos = new Map();
 for (const a of archivos("src")) {
@@ -26,8 +30,10 @@ for (const a of archivos("src")) {
   // `useStyles("id", CSS)` o `useStyles("id", estilos())` (el CSS que se arma al montarse: aquí se llama la función).
   for (const m of s.matchAll(/useStyles\(\s*"([\w-]+)"\s*,\s*([A-Za-z_$][\w$]*)(?:\(\))?\s*\)/g)) lista.push({ id: m[1], constante: m[2] });
   for (const m of s.matchAll(/nombre="([\w-]+)"\s+css=\{([A-Za-z_$][\w$]*)\}/g)) lista.push({ id: `efecto-${m[1]}`, constante: m[2] });
-  // Ningún useStyles se queda fuera del archivo: si aparece una forma que no se sabe leer, el armado se detiene.
-  const llamadas = [...s.matchAll(/useStyles\(\s*"[\w-]+"/g)].length;
+  // Ningún useStyles se queda fuera del archivo: si aparece una forma que no se sabe leer (un id armado, un `?:`), el
+  // armado se detiene. Se cuentan todas las llamadas, salvo la genérica de los dos archivos de GENERICOS.
+  // En los genéricos, solo las de id fijo (la genérica se junta por otro camino).
+  const llamadas = GENERICOS.has(relative(".", a)) ? [...s.matchAll(/useStyles\(\s*"[\w-]+"/g)].length : [...s.replace(/export function useStyles\(/g, "").matchAll(/useStyles\(/g)].length;
   const leidas = lista.filter((u) => !u.id.startsWith("efecto-")).length;
   if (llamadas !== leidas) throw new Error(`${a}: hay ${llamadas} useStyles y se leyeron ${leidas}. Revisa la forma en scripts/generar-css.mjs.`);
   if (lista.length) usos.set(a, lista);

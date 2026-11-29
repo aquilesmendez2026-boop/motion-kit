@@ -31,7 +31,8 @@ ${MD}{.mk-bq-cartel-titulo{font-size:2rem}}
 .mk-bq-cartel-tabla{width:100%;border-collapse:separate;border-spacing:7px}
 .mk-bq-cartel-tabla th,.mk-bq-cartel-tabla td{border-radius:${esquina("lg", ".5rem")};text-align:center;vertical-align:middle}
 .mk-bq-cartel-tabla thead th{padding:1rem .625rem;background:${ACENTO};color:${SOBRE_ACENTO};font-size:.8125rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-family:${FUENTE_TITULO}}
-.mk-bq-cartel-tabla thead th:first-child{background:transparent}
+.mk-bq-cartel-tabla thead td{border:0;background:transparent}
+.mk-bq-cartel-tabla-caja:focus-visible{outline:2px solid ${ACENTO};outline-offset:4px}
 .mk-bq-cartel-tabla tbody th{padding:.875rem .75rem;background:color-mix(in srgb,${ACENTO} 12%,${FONDO});color:${TEXTO};font-weight:800;text-align:left}
 .mk-bq-cartel-tabla tbody th>span{display:inline-flex;align-items:center;gap:.5rem}
 .mk-bq-cartel-tabla td{padding:.875rem .5rem;border:1px solid ${BORDE};background:${SUPERFICIE};font-weight:700}
@@ -81,11 +82,12 @@ function Tabla({ lista }: { lista: ListaPrecios }) {
   const { columnas = [], filas = [] } = lista;
   if (columnas.length === 0) return null;
   return (
-    <div className="mk-bq-cartel-tabla-caja" {...animar(lista, 0)}>
-      <table className="mk-bq-cartel-tabla" style={{ minWidth: `${Math.max(320, (columnas.length + 1) * 110)}px` }}>
+    // La caja se desliza de lado en el teléfono: con tabindex se mueve también con el teclado.
+    <div className="mk-bq-cartel-tabla-caja" role="region" aria-label={lista.titulo} tabIndex={0} {...animar(lista, 0)}>
+      <table className="mk-bq-cartel-tabla" aria-label={lista.titulo} style={{ minWidth: `${Math.max(320, (columnas.length + 1) * 110)}px` }}>
         <thead>
           <tr>
-            <th />
+            <td />
             {columnas.map((c, i) => (
               <th key={i} scope="col">
                 {c}

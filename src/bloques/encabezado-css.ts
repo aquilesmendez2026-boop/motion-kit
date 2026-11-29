@@ -88,7 +88,7 @@ h1.mk-bq-enc-letrero{font-size:clamp(2.5rem,12cqi,6.5rem);text-shadow:0 0 .35em 
 .mk-bq-enc-v-reserva{box-sizing:border-box;width:100%;padding-block:1.5rem}
 ${MD}{.mk-bq-enc-v-reserva{padding-block:3rem;gap:1.5rem}}
 .mk-bq-enc-calendarios{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;width:100%;margin-top:.5rem}
-.mk-bq-enc-cal{display:flex;align-items:center;gap:.75rem;box-sizing:border-box;max-width:100%;min-height:44px;padding:.875rem 1.25rem;border:1.5px solid ${BORDE};border-radius:${esquina("2xl", "1rem")};background:${SUPERFICIE};color:${TEXTO};text-align:left;text-decoration:none;transition:transform .2s ease-out,border-color .2s ease-out}
+.mk-bq-enc-cal{display:flex;align-items:center;gap:.75rem;box-sizing:border-box;max-width:100%;min-height:44px;padding:.875rem 1.25rem;border:1.5px solid ${BORDE};border-radius:${esquina("2xl", "1rem")};background:${SUPERFICIE};color:${TEXTO};text-align:left;text-decoration:none;transition:transform .2s ease-out}
 .mk-marco[data-franja=superficie] .mk-bq-enc-cal{background:${FONDO}}
 .mk-bq-enc-cal:hover{border-color:${ACENTO};text-decoration:none}
 .mk-bq-enc-cal-ico{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:2.25rem;height:2.25rem;border-radius:9999px;background:color-mix(in srgb,${ACENTO} 12%,transparent);color:${ACENTO_TEXTO}}
