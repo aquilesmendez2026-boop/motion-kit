@@ -67,3 +67,30 @@ test("propios: lo mínimo (id, nombre y base) también vale, y la capa «ninguna
   assert.ok(r.ok);
   if (r.ok) assert.equal(r.tema.capa, "ninguna");
 });
+
+// ── Tarea 2: la página lo usa ────────────────────────────────────────────────────────────────────────────────────────
+import { createElement as h } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Pagina, precargarPagina } from "../src/armazon/Pagina";
+
+const DISENO = { bloques: [{ tipo: "encabezado", version: "centrado", visible: true }] };
+const pagina = async (dato: Record<string, unknown>) => {
+  await precargarPagina(DISENO as never);
+  const r = validarTemaPropio({ ...DATO, ...dato });
+  assert.ok(r.ok, JSON.stringify(!r.ok && r.errores));
+  return renderToStaticMarkup(h(Pagina, { diseno: DISENO, estilo: { tema: r.ok ? r.tema : undefined }, negocio: { nombre: "Café", slug: "cafe" } } as never));
+};
+
+test("propios: la página marca la base en data-tema (hereda sus reglas) y el id propio en data-mk-tema", async () => {
+  const a = await pagina({ base: "neon" });
+  const art = a.slice(0, a.indexOf(">"));
+  assert.match(art, /data-tema="neon"/);
+  assert.match(art, /data-mk-tema="propio-cafe-tostado"/);
+  assert.match(art, /--mk-acento:#9a3412/);
+});
+
+test("propios: el encabezado usa la capa elegida, o ninguna", async () => {
+  assert.match(await pagina({ base: "rock", capa: "papel" }), /data-capa="papel"/);
+  assert.doesNotMatch(await pagina({ base: "rock", capa: "ninguna" }), /data-capa=/);
+  assert.match(await pagina({ base: "rock", capa: undefined }), /data-capa="rock"/);
+});

@@ -130,7 +130,7 @@ export function Pagina({ diseno, estilo, negocio, bloques = {}, enlaces = {}, de
         const calendarios = b.version === "reserva" ? calendariosDeAgenda(bloques.agenda) : undefined;
         // «directo»: lo que transmite, la próxima y si «Ver en vivo» va al bloque de la página.
         const directo = b.version === "directo" ? { envivo: negocio.envivo, proxima: negocio.proxima, anclaEnVivo: conBloqueVivo } : {};
-        return { ...base, ...atributosEncabezado, tema: estilo.tema.id, alEditarDescripcion, ahora, datos: { nombre: negocio.nombre, logoUrl: negocio.logoUrl, descripcion: negocio.descripcion, acciones, banda, ...(calendarios?.length ? { calendarios } : {}), ...directo } } as BloqueProps;
+        return { ...base, ...atributosEncabezado, tema: estilo.tema.base ?? estilo.tema.id, capa: estilo.tema.capa, alEditarDescripcion, ahora, datos: { nombre: negocio.nombre, logoUrl: negocio.logoUrl, descripcion: negocio.descripcion, acciones, banda, ...(calendarios?.length ? { calendarios } : {}), ...directo } } as BloqueProps;
       }
       case "contacto":
         return { ...base, ...dado, datos: dado?.datos ?? negocio.contacto ?? {} } as BloqueProps;

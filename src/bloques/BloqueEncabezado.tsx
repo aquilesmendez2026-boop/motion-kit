@@ -28,6 +28,8 @@ export interface PropsEncabezado extends PropsBloque<DatosEncabezado, Record<str
   tema?: string;
   /** Solo en el editor del panel: la descripción se escribe tocándola. Se guarda al salir (o con Enter). */
   alEditarDescripcion?: (texto: string) => void;
+  /** La capa de atrás (una de CapaTema, o «ninguna»); sin ella, la del tema. La elige un tema propio. */
+  capa?: string;
   /** El reloj de «directo» (por defecto Date.now): la demo y las pruebas lo fijan. */
   ahora?: () => number;
 }
@@ -103,7 +105,7 @@ function FotoPortada({ url, redonda = true, llena = false, clase = "" }: { url?:
   return <div className={`mk-bq-enc-foto ${clase}`.trim()} data-portada-foto="" data-redonda={redonda ? "" : undefined} data-llena={llena ? "" : undefined} aria-hidden="true" style={{ backgroundImage: url ? `url("${url}")` : SIN_FOTO }} />;
 }
 
-export function BloqueEncabezado({ version, datos, enlaces: _e, ejemplo: _ej, textos, tema = "clasico", alEditarDescripcion, ahora = Date.now, ...marco }: PropsEncabezado) {
+export function BloqueEncabezado({ version, datos, enlaces: _e, ejemplo: _ej, textos, tema = "clasico", alEditarDescripcion, ahora = Date.now, capa: capaElegida, ...marco }: PropsEncabezado) {
   useEstilosBloques();
   useStyles("bloque-encabezado", estilosEncabezado());
   const v = versionDe("encabezado", version);
@@ -112,7 +114,7 @@ export function BloqueEncabezado({ version, datos, enlaces: _e, ejemplo: _ej, te
   const letras = marco.ajustes?.letras;
   const escena = tema === "hamburgueseria" && marco.ajustes?.entrada === "escena";
   const brillo = tema === "clasico";
-  const capa = <CapaTema tema={tema} nombre={nombre} />;
+  const capa = <CapaTema tema={capaElegida === "ninguna" ? "" : (capaElegida ?? tema)} nombre={nombre} />;
   const logo = (tamano: string, tamanoMd?: string) => logoUrl && <Logo nombre={nombre} logoUrl={logoUrl} tamano={tamano} tamanoMd={tamanoMd} prefijo={t.logo} />;
   const desc = (centrado = false) => <Descripcion texto={descripcion} centrado={centrado} alEditar={alEditarDescripcion} vacia={t.descripcionVacia} etiqueta={t.descripcion} />;
   const hamburguesa = (md: string) => (
