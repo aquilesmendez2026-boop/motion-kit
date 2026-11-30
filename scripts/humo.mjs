@@ -40,6 +40,7 @@ const VITRINAS = [
   ["#marco", "[data-prueba=marco]"],
   ["#formulario", "[data-prueba=formulario]"],
   ["#inspector", "[data-prueba=inspector]"],
+  ["#todas?tipo=precios", "[data-vitrina-tipo=precios]"],
   ["#bloques", "[data-prueba=bloques]"],
   ["#armazon?d=comida-3", "[data-prueba=armazon]"],
   ["#taller", "[data-prueba=taller]"],

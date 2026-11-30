@@ -1573,6 +1573,16 @@ cada bloque. Es donde se miran las versiones nuevas (diseño: `docs/superpowers/
   `demo/datos-muestra.ts`, compartidos con `#armazon`.
 - **Su prueba visual:** `verificar-taller` (partes `escritorio` y `telefono`).
 
+## La vitrina de versiones (29-11-2026)
+
+`motion-kit/vitrina`: `TodasLasVersiones`, todas las versiones de un tipo de bloque, una debajo de otra, con su nombre y
+su frase, dibujadas con el tema que se está armando. Es para «Crear tema» del Estudio y para elegir versiones.
+- Recibe el estilo de `Pagina` y lo corta de lo heredado.
+- Usa los datos de muestra (`EJEMPLOS`), sin enlaces.
+- Trae el selector de tipo (o `sinSelector`), y `nuevas` marca versiones con «NUEVA».
+- Cada tipo baja aparte (`precargarVitrina`).
+- En la demo, `#todas?tipo=<tipo>&tema=<id>`.
+
 ## Formularios de página (29-11-2026)
 
 `motion-kit/formulario` (3,8 KB): las piezas de formulario de las páginas internas (reservar, pedido, buzón, cotizar…),

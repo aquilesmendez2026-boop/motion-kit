@@ -102,6 +102,8 @@ const REGLAS = [
   [/^(src\/articulo\/|src\/entradas\/articulo)/, ["armazon"]],
   // Las piezas sueltas de la página (motion-kit/piezas-pagina): las usan los bloques y el armazón.
   [/^src\/entradas\/piezas-pagina/, ["bloques", "armazon"]],
+  // La vitrina de versiones (motion-kit/vitrina) y la página local #todas: las usan los bloques.
+  [/^(src\/vitrina\/|src\/entradas\/vitrina|demo\/PreciosTodas)/, ["bloques"]],
   // Los formularios de las páginas internas (motion-kit/formulario): su vitrina.
   [/^(src\/formulario\/|src\/entradas\/formulario|demo\/Formulario)/, ["formulario"]],
   // El taller de bloques (#taller, solo la demo); los datos de muestra los comparten el taller y la vitrina del armazón.

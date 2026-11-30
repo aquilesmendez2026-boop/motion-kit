@@ -41,6 +41,7 @@ export default defineConfig(({ command, mode }) => ({
               articulo: fileURLToPath(new URL("./src/entradas/articulo.ts", import.meta.url)),
               "piezas-pagina": fileURLToPath(new URL("./src/entradas/piezas-pagina.ts", import.meta.url)),
               formulario: fileURLToPath(new URL("./src/entradas/formulario.ts", import.meta.url)),
+              vitrina: fileURLToPath(new URL("./src/entradas/vitrina.ts", import.meta.url)),
               "bloques-todos": fileURLToPath(new URL("./src/entradas/bloques-todos.ts", import.meta.url)),
               carta: fileURLToPath(new URL("./src/entradas/carta.ts", import.meta.url)),
               receta: fileURLToPath(new URL("./src/receta/index.ts", import.meta.url)),

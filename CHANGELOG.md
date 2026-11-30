@@ -1,5 +1,18 @@
 # Cambios
 
+## 0.32.0 (29-11-2026)
+
+Para «Crear tema» del Estudio (pedido del front, que viene de Aquiles):
+
+- **Entrada nueva, `motion-kit/vitrina`:** `TodasLasVersiones({ estilo, colores?, tipo?, alCambiarTipo?, sinSelector?, portadaUrl?, nuevas? })`.
+  - Dibuja cada versión de un tipo de bloque con el tema que se está armando, con el mismo estilo que `Pagina`, y
+    corta lo heredado (el oscuro del Estudio no se cuela).
+  - Cada versión va con su nombre y su frase, con los datos de muestra y sin enlaces.
+  - Trae el selector de tipo, o lo deja al Estudio.
+  - Sin paleta, un tema sin colores propios usa la suya por defecto.
+  - Cada tipo baja aparte (`precargarVitrina`). Tope 15,7 KB; el Estudio la carga solo al abrir el editor.
+- Página local `#todas?tipo=<tipo>&tema=<id>`, sobre la misma pieza.
+
 ## 0.31.1 (29-11-2026)
 
 Pedidos del front después de pasar sus páginas internas a `motion-kit/formulario`:
